@@ -99,8 +99,24 @@ for(const [de,para] of [[12,20],[20,12]]){
  g=session(saved);assert.equal(g.run('game.du'),3);
  g.use('exit');g.use('loja');g.use('cash');assert.equal(g.run('game.du'),4);assert.match(g.node('speech').textContent,/débito no mesmo valor/);
  g.use('arquivo');assert.equal(g.run('game.du'),5);assert.match(g.node('lines').textContent,/Compare com o M14/);g.node('close').onclick();
- assert.equal(g.run('devAtiva()'),null);assert.equal(g.run('balance()'),30);
+ assert.equal(g.run('devAtiva()'),'dw');assert.equal(g.run('balance()'),30);
  g.node('book').onclick();assert.equal(g.node('outra2').hidden,false);g.node('close').onclick();
+}
+// Variante M18: débito da fábrica extinto por compensação; crédito restabelecido com a data original (§ 5º).
+{
+ const k='distrito-aventura-m17-v1';
+ const semM16=session({[k]:JSON.stringify({stage:1,pack:0,room:'loja',exp:4,docs:0,tr:0,dv:5,du:4,dw:3})});
+ assert.equal(semM16.run('game.dw'),0);assert.equal(semM16.run("spots.some(s=>s.id==='avaria18')"),false);
+ const saved={[k]:JSON.stringify({stage:1,pack:0,room:'loja',exp:4,docs:0,tr:0,dv:5,du:5,dw:0})};let g=session(saved);
+ assert.equal(g.run("spots.some(s=>s.id==='avaria18')"),true);
+ g.use('avaria18');assert.equal(g.run('game.dw'),1);assert.match(g.node('speech').textContent,/ainda não foi usado/);
+ g.use('cash');assert.equal(g.run('game.dw'),2);assert.match(g.node('lines').textContent,/R\$\s96,00/);g.node('close').onclick();
+ g.use('exit');g.use('fabrica');g.use('worker');assert.equal(g.run('game.dw'),3);assert.match(g.node('lines').textContent,/compensação/);assert.match(g.node('lines').textContent,/art\.\s54/);g.node('close').onclick();
+ g=session(saved);assert.equal(g.run('game.dw'),3);
+ g.use('exit');g.use('loja');g.use('cash');assert.equal(g.run('game.dw'),4);assert.match(g.node('speech').textContent,/ele é estornado/);
+ g.use('arquivo');assert.equal(g.run('game.dw'),5);assert.match(g.node('lines').textContent,/data original/);g.node('close').onclick();
+ assert.equal(g.run('devAtiva()'),null);assert.equal(g.run('balance()'),30);
+ g.node('book').onclick();assert.equal(g.node('outra3').hidden,false);g.node('close').onclick();
 }
 const expedicao=['m17','worker','ficha','tabela','worker','doca'];
 for(const price of [12,20]){
@@ -114,4 +130,4 @@ for(const price of [12,20]){
  assert.equal(g.run('game.stage'),7);assert.equal(g.node('modal').open,true);
  g.node('again').onclick();assert.equal(g.run('balance()'),30);assert.equal(g.run('game.stage'),0);
 }
-console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, troca no empório, devolução à fábrica (M14 e M16), pagamento único, retomada, preparo, entrega e novo plantão.');
+console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, troca no empório, devolução à fábrica (M14, M16 e M18), pagamento único, retomada, preparo, entrega e novo plantão.');
