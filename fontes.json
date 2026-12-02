@@ -1,0 +1,345 @@
+[
+  {
+    "nome": "LC 214/2025 • texto compilado",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+    "grupo": "Legislação primária",
+    "id": 0,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "LC 227/2026 • CGIBS, processo e distribuição",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+    "grupo": "Legislação primária",
+    "id": 1,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Emenda Constitucional nº 132",
+    "url": "https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    "grupo": "Legislação primária",
+    "id": 2,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Receita Federal do Brasil",
+    "url": "https://github.com/ReceitaFederal/",
+    "grupo": "GitHub oficial",
+    "id": 3,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "GitHub - ReceitaFederal/calculadora-rtc-simples-nacional",
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional",
+    "grupo": "GitHub oficial",
+    "id": 4,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "GitHub - thiagocajadev/simula-impostos-mvp: Simulador da reforma tributária brasileira (IBS, CBS e Imposto Seletivo). App desktop em Electron, React 19 e TypeScript, com download para Windows.",
+    "url": "https://github.com/thiagocajadev/simula-impostos-mvp",
+    "grupo": "GitHub comunitário",
+    "id": 5,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "GitHub - ReceitaFederal/calculadora-rtc-regime-regular",
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+    "grupo": "GitHub oficial",
+    "id": 6,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "GitHub - micdepieri/simulador-reforma-tributaria: Simulador do impacto da Reforma Tributária (EC 132/2023 + LC 214/2025) — transição 2026-2033, Simples × Presumido × Real, validado contra a Calculadora oficial da RFB",
+    "url": "https://github.com/micdepieri/simulador-reforma-tributaria",
+    "grupo": "GitHub comunitário",
+    "id": 7,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "GitHub - lferodrigues/calculadora-contabil",
+    "url": "https://github.com/lferodrigues/calculadora-contabil",
+    "grupo": "GitHub comunitário",
+    "id": 8,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "GitHub - nfephp-org/sped-nfe: API para geração e comunicação das NFe com as SEFAZ autorizadoras",
+    "url": "https://github.com/nfephp-org/sped-nfe",
+    "grupo": "GitHub comunitário",
+    "id": 9,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Receita Federal publica primeiro código-fonte aberto no GitHub e amplia transparência da Reforma Tributária — Receita Federal",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/receita-federal-publica-primeiro-codigo-fonte-aberto-no-github-e-amplia-transparencia-da-reforma-tributaria",
+    "grupo": "Receita Federal",
+    "id": 10,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Calculadora de tributos • simulador web oficial",
+    "url": "https://consumo.tributos.gov.br/servico/calcular-tributos-consumo/calculadora",
+    "grupo": "Receita Federal",
+    "id": 11,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "RTC — Portal da Nota Fiscal de Serviço eletrônica",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/rtc",
+    "grupo": "Documentos fiscais",
+    "id": 12,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Portal da Nota Fiscal Eletrônica - SVRS",
+    "url": "https://dfe-portal.svrs.rs.gov.br/Nfe/Documentos",
+    "grupo": "Documentos fiscais",
+    "id": 13,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Cronograma das Releases da Nota Técnica 009 — Portal da Nota Fiscal de Serviço eletrônica",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/atualizacoes-e-implantacoes/cronograma-das-releases-da-nota-tecnica-009",
+    "grupo": "Documentos fiscais",
+    "id": 14,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Portal dos Documentos Fiscais Eletrônicos - SVRS",
+    "url": "https://dfe-portal.svrs.rs.gov.br/Dfe/Documentos",
+    "grupo": "Documentos fiscais",
+    "id": 15,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Portal da Nota Fiscal da Energia Elétrica Eletrônica - SVRS",
+    "url": "https://dfe-portal.svrs.rs.gov.br/NF3e/Documentos",
+    "grupo": "Documentos fiscais",
+    "id": 16,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "NBS - Nomenclatura Brasileira de Serviços — Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+    "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/nbs-capa/",
+    "grupo": "Classificação",
+    "id": 17,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Painel de Códigos NBS — Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+    "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/painel-de-codigos-nbs/painel-de-codigos-nbs/",
+    "grupo": "Classificação",
+    "id": 18,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Download NCM - Nomenclatura Comum do MERCOSUL — Receita Federal",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias/download-ncm-nomenclatura-comum-do-mercosul",
+    "grupo": "Classificação",
+    "id": 19,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Entenda a Reforma Tributária do Consumo — Receita Federal",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda/entenda-a-reforma-tributaria-do-consumo/",
+    "grupo": "Transição",
+    "id": 20,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Como será a transição para o novo modelo de tributação? — Ministério da Fazenda",
+    "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/perguntas-e-respostas/como-sera-a-transicao-para",
+    "grupo": "Transição",
+    "id": 21,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Reforma Tributária: entenda as regras que passam a valer a partir de 2027 — Secretaria de Comunicação Social",
+    "url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/11/reforma-tributaria-entenda-as-regras-que-passam-a-valer-a-partir-de-2027-3",
+    "grupo": "Cidadania",
+    "id": 22,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Receita Federal • testes da plataforma de split payment",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/comunicado-5/",
+    "grupo": "Pagamentos",
+    "id": 23,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Receita Federal e Comitê Gestor do IBS publicam documentação técnica da Plataforma Pública do Split Payment — Ministério da Fazenda",
+    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/junho/receita-federal-e-comite-gestor-do-ibs-publicam-documentacao-tecnica-da-plataforma-publica-do-split-payment",
+    "grupo": "Pagamentos",
+    "id": 24,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Atos Conjuntos - CGIBS - Comitê Gestor do IBS",
+    "url": "https://cgibs.gov.br/atos-conjuntos",
+    "grupo": "Atos conjuntos",
+    "id": 25,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Atos Técnicos Conjuntos - CGIBS - Comitê Gestor do IBS",
+    "url": "https://www.cgibs.gov.br/atos-tecnicos-conjuntos",
+    "grupo": "Atos conjuntos",
+    "id": 26,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "CGIBS aprova ajustes ao Regulamento do Imposto Sobre Bens e Serviços e prorroga a DeRE em Reunião Ordinária - CGIBS - Comitê Gestor do IBS",
+    "url": "https://www.cgibs.gov.br/cgibs-aprova-ajustes-ao-regulamento-do-ibs-e-prorroga-a-dere-em-reuniao-em-joinville",
+    "grupo": "CGIBS",
+    "id": 27,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Resoluções - CGIBS - Comitê Gestor do IBS",
+    "url": "https://cgibs.gov.br/resolucoes",
+    "grupo": "CGIBS",
+    "id": 28,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Fazenda divulga estudo com simulação de impacto na alíquota de referência da CBS e do IBS — Ministério da Fazenda",
+    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2024/agosto/fazenda-divulga-estudo-com-simulacao-de-impacto-na-aliquota-de-referencia-da-cbs-e-do-ibs",
+    "grupo": "Estudo",
+    "id": 29,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Regulamentos - CGIBS - Comitê Gestor do IBS",
+    "url": "https://cgibs.gov.br/regulamentos",
+    "grupo": "IBS e DeRE",
+    "id": 30,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "DeRE: CGIBS e Receita Federal publicam versão 1.3.0 da documentação técnica e disponibilizam Manual do Usuário - CGIBS - Comitê Gestor do IBS",
+    "url": "https://cgibs.gov.br/dere-cgibs-e-receita-federal-publicam-versao-1-3-0-da-documentacao-tecnica-e-disponibilizam-manual-do-usuario",
+    "grupo": "IBS e DeRE",
+    "id": 31,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Cronograma dos documentos fiscais eletrônicos — Receita Federal",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma",
+    "grupo": "Cronograma",
+    "id": 32,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "IBS - Imposto sobre Bens e Serviços",
+    "url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Consolidada-Por-Assunto/Paginas/IBS.aspx",
+    "grupo": "Legislação estadual",
+    "id": 33,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Principais Marcos Regulatórios — Receita Federal",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/legislacao/principais-marcos-regulatorios",
+    "grupo": "Normas e acompanhamento",
+    "id": 34,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "GitHub - ReceitaFederal/calculadora-rtc-gerador-danfse · GitHub",
+    "url": "https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse",
+    "grupo": "GitHub oficial",
+    "id": 35,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Simples Nacional • Resolução CGSN 196",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria/",
+    "grupo": "Normas e acompanhamento",
+    "id": 36,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Decreto 12.955/2026 • Regulamento da CBS",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm",
+    "grupo": "Normas e acompanhamento",
+    "id": 37,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Decreto 13.075/2026 • alteração do regulamento",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13075.htm",
+    "grupo": "Normas e acompanhamento",
+    "id": 38,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "MP 1.399/2026 • desenho temporário do IS para 2027",
+    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria/",
+    "grupo": "Normas e acompanhamento",
+    "id": 39,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "MP 1.399 • tramitação no Congresso",
+    "url": "https://www.congressonacional.leg.br/materias/pesquisa/-/materia/176208/pdf",
+    "grupo": "Normas e acompanhamento",
+    "id": 40,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Senado recebe acórdão do TCU que propõe alíquota de 11,3% para a CBS — Senado Notícias",
+    "url": "https://www12.senado.leg.br/noticias/materias/2026/11/10/senado-recebe-acordao-do-tcu-que-propoe-aliquota-de-11-3-para-a-cbs",
+    "grupo": "Normas e acompanhamento",
+    "id": 41,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Presidente do TCU entrega ao Senado acórdão sobre alíquota de referência da CBS – Notícias | Portal TCU",
+    "url": "https://portal.tcu.gov.br/imprensa/noticias/presidente-do-tcu-entrega-ao-senado-acordao-sobre-aliquota-de-referencia-da-cbs",
+    "grupo": "Normas e acompanhamento",
+    "id": 42,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "Simples Nacional 2027: Entenda os novos prazos e faça sua escolha com consciência e tranquilidade — Receita Federal",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade",
+    "grupo": "Normas e acompanhamento",
+    "id": 43,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "LC 123/2006 • Simples Nacional",
+    "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+    "grupo": "Legislação e normas complementares",
+    "id": 44,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "LC 87/1996 • ICMS",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm",
+    "grupo": "Legislação e normas complementares",
+    "id": 45,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "LC 116/2003 • ISS",
+    "url": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
+    "grupo": "Legislação e normas complementares",
+    "id": 46,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "ANEEL • Manual de Contabilidade do Setor Elétrico",
+    "url": "https://www.gov.br/aneel/pt-br/centrais-de-conteudos/manuais-modelos-e-instrucoes/geracao/informacoes-economico-financeiras",
+    "grupo": "Legislação e normas complementares",
+    "id": 47,
+    "consulta": "2026-12-02"
+  },
+  {
+    "nome": "LC 238/2026 • alteração na LC 123; conferir limites do MEI por período",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+    "grupo": "Legislação e normas complementares",
+    "id": 48,
+    "consulta": "2026-12-02"
+  }
+]

@@ -1,0 +1,328 @@
+[
+  {
+    "id": "DF-01",
+    "local": "Mercado",
+    "titulo": "A entrega na rua de trás",
+    "tema": "Destino · LC 214, art. 11, I",
+    "pergunta": "Uma loja do Recife vende uma cadeira a uma cliente em Olinda. A entrega acontece no endereço combinado. Qual município identifica o local desta operação com bem móvel material?",
+    "documento": "Pedido • retirada ou entrega?",
+    "pista": "A transportadora entregou em Olinda. Não houve retirada na loja, importação nem operação com veículo.",
+    "opcoes": [
+      "Recife, onde fica a loja",
+      "Olinda, onde a cadeira foi entregue",
+      "A cidade do banco da cliente"
+    ],
+    "correta": 1,
+    "explicacao": "O comprovante de entrega resolve o caso. O art. 11 contém critérios próprios para outros bens e serviços.",
+    "fonte": 0,
+    "trilha": "Loja física"
+  },
+  {
+    "id": "DF-02",
+    "local": "Ótica",
+    "titulo": "Dois itens, um balcão",
+    "tema": "Classificação · art. 130 e Anexo III",
+    "pergunta": "Uma pessoa sai com uma armação e uma consulta oftalmológica. O cadastro recebeu uma classificação única. Qual correção você faria?",
+    "documento": "Comanda • duas operações",
+    "pista": "A armação foi vendida pela ótica. A consulta foi prestada e faturada pela clínica ao lado. Ambas são fictícias.",
+    "opcoes": [
+      "Aplicar a NBS da consulta aos dois itens",
+      "Conceder redução aos dois pelo endereço",
+      "Identificar a NCM do produto e a NBS do serviço e testar o enquadramento de cada um"
+    ],
+    "correta": 2,
+    "explicacao": "O produto exige identificação própria. Para a consulta, confronte a descrição do serviço e a NBS com o Anexo III. Uma eventual redução do produto precisa de fundamento próprio.",
+    "fonte": 0,
+    "trilha": "Loja física"
+  },
+  {
+    "id": "DF-03",
+    "local": "Clínica",
+    "titulo": "Quanto vale a redução?",
+    "tema": "Saúde · LC 214, art. 130",
+    "pergunta": "Um serviço de saúde já foi enquadrado no Anexo III. Nesta simulação, use base de R$ 1.000 e alíquota hipotética de 10% para um dos tributos. Após redução de 60% da alíquota, quanto resulta em reais?",
+    "documento": "Parecer • enquadramento confirmado",
+    "pista": "A base já está apurada. A taxa de 10% foi inventada para estudar o mecanismo. Digite o valor em reais.",
+    "opcoes": [],
+    "correta": 40,
+    "explicacao": "Restam 40% da alíquota. 10% × 0,40 = 4%. Aplicando 4% sobre R$ 1.000, o resultado é R$ 40. O benefício atua sobre a alíquota.",
+    "fonte": 0,
+    "trilha": "Saúde"
+  },
+  {
+    "id": "DF-04",
+    "local": "Tesouraria",
+    "titulo": "O extrato que não fecha",
+    "tema": "Split payment · LC 214, arts. 31 e seguintes",
+    "pergunta": "Em um teste simulado de liquidação, o cliente paga R$ 1.100. O prestador de pagamentos segrega R$ 100 de tributos. Sem tarifas ou outros ajustes, quanto deve aparecer como crédito bancário do fornecedor?",
+    "documento": "Liquidação • lote de teste",
+    "pista": "A conta transitória tem R$ 1.100 a conciliar. Há uma única transação com identificador comum ao documento e ao pagamento.",
+    "opcoes": [],
+    "correta": 1000,
+    "explicacao": "R$ 1.000 vão ao banco do fornecedor. Os outros R$ 100 devem ser reconciliados com o registro da segregação. A disponibilidade financeira e o total liquidado são medidas diferentes.",
+    "fonte": 24,
+    "trilha": "Finanças e energia"
+  },
+  {
+    "id": "DF-05",
+    "local": "Hospital",
+    "titulo": "O crédito da clínica",
+    "tema": "Crédito · LC 214, arts. 47 e 48",
+    "pergunta": "O hospital do regime regular recebeu material de uso empresarial. A equipe só tem o pedido de compra. Qual evidência falta antes de decidir pela apropriação?",
+    "documento": "Compras • situação do pedido",
+    "pista": "O item chegou. Não foram apresentados o documento fiscal eletrônico nem os dados sobre extinção do débito. Analise também as exceções legais.",
+    "opcoes": [
+      "Localizar o documento idôneo e testar extinção, dispensas e vedações aplicáveis",
+      "Apropriar pelo valor estimado do pedido",
+      "Usar o centro de custo como prova do crédito"
+    ],
+    "correta": 0,
+    "explicacao": "O art. 47 disciplina a apropriação e a comprovação documental. O art. 48 prevê hipótese de dispensa do requisito de extinção. Um pedido isolado não demonstra o direito.",
+    "fonte": 0,
+    "trilha": "Saúde"
+  },
+  {
+    "id": "DF-06",
+    "local": "Oficina",
+    "titulo": "Uma decisão do Simples",
+    "tema": "Simples Nacional · opção de recolhimento",
+    "pergunta": "Uma oficina optante do Simples estuda fornecer peças a hospitais. O sócio pergunta como comparar as alternativas de IBS e CBS. Por onde começar?",
+    "documento": "Carteira • perfil dos compradores",
+    "pista": "Há clientes finais e empresas do regime regular. Levante compras creditáveis, vendas, perfil de adquirentes e prazo de opção.",
+    "opcoes": [
+      "Escolher pelo número de clientes",
+      "Comparar o recolhimento no Simples com a opção regular de IBS/CBS e os créditos em cada cenário",
+      "Aplicar automaticamente o regime tributário do maior cliente"
+    ],
+    "correta": 1,
+    "explicacao": "A empresa pode avaliar a opção regular de IBS/CBS preservando o Simples para os demais tributos. A decisão exige dados e o calendário de opção do período.",
+    "fonte": 36,
+    "trilha": "Serviços e pequenos negócios"
+  },
+  {
+    "id": "DF-07",
+    "local": "Distribuidora",
+    "titulo": "Um código na conta de luz",
+    "tema": "Energia · NF3e e tabela vigente",
+    "pergunta": "A equipe recebe uma planilha de setembro e um novo pacote da SVRS. Um mesmo tratamento aparece com descrição diferente. Qual evidência anexar ao teste de faturamento?",
+    "documento": "Arquivo • versão divergente",
+    "pista": "O exemplo reproduz um conflito entre cadastro interno e tabela publicada. É preciso reconstruir o tratamento de uma competência específica.",
+    "opcoes": [
+      "O último arquivo recebido por e-mail",
+      "A versão com mais linhas",
+      "A tabela aplicável à data, o leiaute da NF3e e o fundamento do tratamento"
+    ],
+    "correta": 2,
+    "explicacao": "Documente a versão, a competência, o CST, a classificação e o retorno do teste. A simples alteração de uma descrição interna não resolve divergências de vigência.",
+    "fonte": 16,
+    "trilha": "Finanças e energia"
+  },
+  {
+    "id": "DF-08",
+    "local": "Central fiscal",
+    "titulo": "O chamado de dezembro",
+    "tema": "Transição · Ato Conjunto 4/2026, alterado pelo 7/2026",
+    "pergunta": "Em 1º de dezembro de 2026, um contribuinte de IBS/CBS não contribuinte de ICMS movimenta bem material na hipótese específica do art. 1º, § 4º do Ato 4. Qual documento o cronograma associa ao caso?",
+    "documento": "Chamado • perfil já confirmado",
+    "pista": "A questão trata da hipótese específica do cronograma da Receita. Há datas diferentes para serviços, Simples e eventos da DeRE.",
+    "opcoes": [
+      "NF-e modelo 55",
+      "DeRE de qualquer setor",
+      "NFCom"
+    ],
+    "correta": 0,
+    "explicacao": "O marco de 1º de dezembro alcança a NF-e modelo 55 na hipótese descrita. Copiar essa data para os demais perfis produziria chamados indevidos.",
+    "fonte": 32,
+    "trilha": "Finanças e energia"
+  },
+  {
+    "id": "DF-09",
+    "local": "Mercado",
+    "titulo": "A cesta da família",
+    "tema": "Consumo · LC 214, art. 125 e Anexo I",
+    "pergunta": "Um gerente quer marcar todo alimento do mercado com alíquota zero porque vende itens de cesta básica. Qual controle precisa existir?",
+    "documento": "Gôndola • cadastro por item",
+    "pista": "Há produtos variados, com descrições comerciais parecidas. O benefício depende da lista legal aplicável.",
+    "opcoes": [
+      "Registrar o CEP de cada comprador",
+      "Conferir descrição e classificação de cada item no anexo aplicável",
+      "Aplicar a regra ao CNPJ do mercado inteiro"
+    ],
+    "correta": 1,
+    "explicacao": "A cesta básica nacional tem lista própria. Cashback envolve devolução personalizada a famílias elegíveis. Confundir os mecanismos altera o preço simulado.",
+    "fonte": 0,
+    "trilha": "Loja física"
+  },
+  {
+    "id": "DF-10",
+    "local": "Controladoria",
+    "titulo": "Fechar o mês sem apagar o passado",
+    "tema": "Transição · EC 132, ADCT",
+    "pergunta": "A equipe prepara o fechamento de 2030. Um roteiro sugere desligar todas as conciliações de ICMS e ISS logo na virada do ano. Qual plano faz sentido?",
+    "documento": "Plano de corte • exercício de 2030",
+    "pista": "O ano escolhido está no intervalo de substituição gradual de ICMS e ISS por IBS. Os saldos anteriores também precisam de rastreabilidade.",
+    "opcoes": [
+      "Encerrar os controles antigos em 2027",
+      "Transferir todo ICMS para CBS",
+      "Conciliar os tributos em coexistência e manter memórias por período"
+    ],
+    "correta": 2,
+    "explicacao": "Entre 2029 e 2032 a substituição é gradual. A virada de sistemas deve respeitar o período e a natureza de cada saldo. A referência geral de implantação integral do novo modelo de consumo é 2033.",
+    "fonte": 21,
+    "trilha": "Finanças e energia"
+  },
+  {
+    "id": "DF-11",
+    "trilha": "Fábrica",
+    "local": "Expedição",
+    "titulo": "O lote de maracujá",
+    "tema": "Cadastro de mercadoria · NCM",
+    "pergunta": "Você libera o primeiro lote de polpa congelada para um empório. Que duas evidências ajudam a validar a NCM antes de emitir a nota?",
+    "documento": "Lote M17 · ficha incompleta",
+    "pista": "A polpa é produzida na fábrica. A etiqueta só informa “Maracujá do bairro”. A equipe dispõe da composição, do processo e da tabela de classificação.",
+    "opcoes": [
+      "Ficha técnica com composição e processamento",
+      "Endereço do caixa do empório",
+      "Descrições e notas da nomenclatura aplicável",
+      "Preço praticado pela concorrência"
+    ],
+    "correta": [
+      0,
+      2
+    ],
+    "explicacao": "A ficha identifica o produto real. As descrições e notas permitem testar seu enquadramento. Classificar pela marca ou pelo preço deixaria a expedição sem fundamento.",
+    "fonte": 19
+  },
+  {
+    "id": "DF-12",
+    "trilha": "Loja física",
+    "local": "Empório",
+    "titulo": "O desconto no balcão",
+    "tema": "Base de cálculo · LC 214, art. 12, §§ 2º e 3º",
+    "pergunta": "O restaurante compra a polpa do lote M17 por R$ 300 antes do desconto. Há R$ 30 de desconto incondicional na nota. Qual é a base em reais neste exercício?",
+    "documento": "Venda M17 · balcão do empório",
+    "pista": "O desconto é definitivo e consta na nota. O valor inicial já exclui os tributos que não integram a base. Não há frete, acréscimos ou outros ajustes.",
+    "opcoes": [],
+    "correta": 270,
+    "explicacao": "R$ 300 − R$ 30 = R$ 270. O desconto está documentado e independe de evento posterior. Uma promessa de desconto para a próxima compra exigiria outra análise.",
+    "fonte": 0
+  },
+  {
+    "id": "DF-13",
+    "trilha": "Restaurante",
+    "local": "Cozinha",
+    "titulo": "O suco da casa",
+    "tema": "Alimentação · LC 214, art. 273",
+    "pergunta": "A polpa M17 chegou à cozinha. No regime regular, marque os itens desta comanda alcançados pelo regime específico de bares e restaurantes.",
+    "documento": "Comanda M17 · mesa 4",
+    "pista": "A cozinha preparou a refeição e bateu o suco ali. O refrigerante foi comprado pronto e servido lacrado. A cerveja é alcoólica. Venda direta ao cliente no salão.",
+    "opcoes": [
+      "Prato do dia preparado na cozinha",
+      "Refrigerante em lata revendido sem preparo",
+      "Suco não alcoólico preparado na casa",
+      "Cerveja"
+    ],
+    "correta": [
+      0,
+      2
+    ],
+    "explicacao": "A refeição e o suco preparado entram neste caso. O art. 273 exclui bebidas alcoólicas e produtos alimentícios ou bebidas não alcoólicas comprados de terceiros e fornecidos sem preparo. A equipe precisa separar as linhas da comanda.",
+    "fonte": 0
+  },
+  {
+    "id": "DF-14",
+    "trilha": "Fábrica",
+    "local": "Compras industriais",
+    "titulo": "O insumo entrou. E o crédito?",
+    "tema": "Crédito · LC 214, arts. 47 e 48",
+    "pergunta": "O almoxarifado recebeu embalagens. Compras trouxe só uma cotação. Que providência permite avançar com a análise do crédito no regime regular?",
+    "documento": "Entrada de material · lote E6",
+    "pista": "As embalagens serão usadas na produção. Não há documento fiscal eletrônico apresentado, nem evidência da situação do débito.",
+    "opcoes": [
+      "Apropriar pelo preço da cotação",
+      "Obter o documento fiscal idôneo e verificar condições legais, dispensas e vedações",
+      "Esperar a venda de toda a produção como único requisito"
+    ],
+    "correta": 1,
+    "explicacao": "A cotação explica o preço negociado. A apropriação depende de comprovação fiscal e das condições aplicáveis, inclusive as dos arts. 47 e 48. Vincule o documento ao recebimento do lote.",
+    "fonte": 0
+  },
+  {
+    "id": "DF-15",
+    "trilha": "Fábrica",
+    "local": "Controladoria industrial",
+    "titulo": "Do débito ao saldo",
+    "tema": "Não cumulatividade · LC 214, arts. 47 e seguintes",
+    "pergunta": "Na apuração didática de CBS de uma fábrica, os débitos são R$ 1.800. Os créditos de CBS já apropriados e disponíveis são R$ 650. Quanto resta após a compensação?",
+    "documento": "Memória de apuração · somente CBS",
+    "pista": "Mesmo tributo e período. Os créditos foram validados. Sem saldo anterior, antecipação, retenção ou outro ajuste.",
+    "opcoes": [],
+    "correta": 1150,
+    "explicacao": "R$ 1.800 − R$ 650 = R$ 1.150. A memória concilia o débito de saída com o crédito admitido. Somar créditos de IBS a esta conta misturaria tributos distintos.",
+    "fonte": 0
+  },
+  {
+    "id": "DF-16",
+    "trilha": "Loja física",
+    "local": "Loja de calçados",
+    "titulo": "Compra online, retirada na loja",
+    "tema": "Destino · LC 214, art. 11, I",
+    "pergunta": "A cliente mora em Olinda, compra pelo aplicativo e retira pessoalmente o tênis na loja do Recife. Para esse bem móvel, onde ocorreu a entrega?",
+    "documento": "Pedido omnicanal · retirada confirmada",
+    "pista": "O comprovante assinado registra a entrega à compradora no balcão do Recife. Não houve entrega posterior pelo vendedor.",
+    "opcoes": [
+      "Olinda, pelo endereço residencial",
+      "Cidade da operadora do cartão",
+      "Recife, pelo comprovante de retirada"
+    ],
+    "correta": 2,
+    "explicacao": "A entrega à compradora aconteceu no Recife. Compare com a missão da cadeira entregue em Olinda: mudar o fato da entrega muda a resposta.",
+    "fonte": 0
+  },
+  {
+    "id": "DF-17",
+    "trilha": "Loja física",
+    "local": "Caixa da loja",
+    "titulo": "O desconto que ainda depende de uma meta",
+    "tema": "Preço · LC 214, art. 12, § 3º",
+    "pergunta": "Na compra de hoje, a loja promete devolver R$ 20 se o cliente voltar e atingir uma meta no mês seguinte. O caixa quer reduzir a base atual como desconto incondicional. Qual decisão cabe?",
+    "documento": "Oferta de fidelidade · condição futura",
+    "pista": "O cliente ainda não cumpriu a meta. O valor está condicionado a outra compra.",
+    "opcoes": [
+      "Reduzir agora porque foi anunciado",
+      "Manter a base atual e documentar a condição futura",
+      "Dividir o desconto entre todos os clientes de hoje"
+    ],
+    "correta": 1,
+    "explicacao": "A redução depende de evento posterior. Falta uma condição legal para tratá-la como desconto incondicional da venda de hoje.",
+    "fonte": 0
+  },
+  {
+    "id": "DF-18",
+    "trilha": "Restaurante",
+    "local": "Salão",
+    "titulo": "A gorjeta da mesa oito",
+    "tema": "Gorjeta · LC 214, art. 274, parágrafo único, I",
+    "pergunta": "A mesa pagou R$ 200 de refeição mais R$ 20 de gorjeta. A gorjeta cumpre os requisitos legais de exclusão. Quanto fica na base deste exercício?",
+    "documento": "Fechamento de mesa · repasse identificado",
+    "pista": "Os R$ 20 representam 10% da refeição e foram integralmente repassados ao empregado. Os R$ 200 já estão líquidos de quaisquer outras exclusões. Sem outros ajustes.",
+    "opcoes": [],
+    "correta": 200,
+    "explicacao": "Dos R$ 220 recebidos, R$ 20 atendem aos requisitos de exclusão. A base fica em R$ 200. O controle do repasse é uma evidência importante no fechamento do salão.",
+    "fonte": 0
+  },
+  {
+    "id": "DF-19",
+    "trilha": "Restaurante",
+    "local": "Delivery",
+    "titulo": "O repasse do aplicativo",
+    "tema": "Entrega por plataforma · LC 214, art. 274, parágrafo único, II",
+    "pergunta": "O pedido soma R$ 90. Desse total, R$ 12 correspondem à entrega e intermediação pela plataforma e não foram repassados ao restaurante. Qual valor fica após essa exclusão, sem outros ajustes?",
+    "documento": "Demonstrativo da plataforma · pedido 84",
+    "pista": "A memória separa o valor dos serviços da plataforma e a parcela do restaurante. Considere atendidas as condições do art. 274.",
+    "opcoes": [],
+    "correta": 78,
+    "explicacao": "R$ 90 − R$ 12 = R$ 78. A conciliação deve identificar a parcela não repassada referente à entrega e à intermediação. Outras diferenças no extrato pedem justificativa própria.",
+    "fonte": 0
+  }
+]
