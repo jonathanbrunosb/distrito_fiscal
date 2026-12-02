@@ -1,6 +1,7 @@
 [
   {
     "id": "DF-01",
+    "trilha": "Loja física",
     "local": "Mercado",
     "titulo": "A entrega na rua de trás",
     "tema": "Destino · LC 214, art. 11, I",
@@ -15,10 +16,24 @@
     "correta": 1,
     "explicacao": "O comprovante de entrega resolve o caso. O art. 11 contém critérios próprios para outros bens e serviços.",
     "fonte": 0,
-    "trilha": "Loja física"
+    "tipo": "escolha",
+    "papel": "Faturamento do mercado",
+    "documento_modelo": "comprovante",
+    "revisar": "Releia o pedido: o que decide é onde a cadeira foi entregue, não onde fica a loja.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-02",
+    "trilha": "Loja física",
     "local": "Ótica",
     "titulo": "Dois itens, um balcão",
     "tema": "Classificação · art. 130 e Anexo III",
@@ -33,10 +48,24 @@
     "correta": 2,
     "explicacao": "O produto exige identificação própria. Para a consulta, confronte a descrição do serviço e a NBS com o Anexo III. Uma eventual redução do produto precisa de fundamento próprio.",
     "fonte": 0,
-    "trilha": "Loja física"
+    "tipo": "escolha",
+    "papel": "Atendimento da ótica",
+    "documento_modelo": "comanda",
+    "revisar": "São dois itens de naturezas diferentes, faturados por estabelecimentos diferentes. Cada um precisa da própria classificação.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-03",
+    "trilha": "Saúde",
     "local": "Clínica",
     "titulo": "Quanto vale a redução?",
     "tema": "Saúde · LC 214, art. 130",
@@ -47,10 +76,25 @@
     "correta": 40,
     "explicacao": "Restam 40% da alíquota. 10% × 0,40 = 4%. Aplicando 4% sobre R$ 1.000, o resultado é R$ 40. O benefício atua sobre a alíquota.",
     "fonte": 0,
-    "trilha": "Saúde"
+    "tipo": "valor",
+    "papel": "Análise fiscal da clínica",
+    "documento_modelo": "memoria",
+    "revisar": "A redução atua sobre a alíquota. Calcule quanto resta da alíquota hipotética e aplique sobre a base.",
+    "rotulos": [
+      "Operação fictícia",
+      "Hipótese de cálculo"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-04",
+    "trilha": "Finanças e energia",
     "local": "Tesouraria",
     "titulo": "O extrato que não fecha",
     "tema": "Split payment · LC 214, arts. 31 e seguintes",
@@ -61,10 +105,25 @@
     "correta": 1000,
     "explicacao": "R$ 1.000 vão ao banco do fornecedor. Os outros R$ 100 devem ser reconciliados com o registro da segregação. A disponibilidade financeira e o total liquidado são medidas diferentes.",
     "fonte": 24,
-    "trilha": "Finanças e energia"
+    "tipo": "valor",
+    "papel": "Tesouraria",
+    "documento_modelo": "extrato",
+    "revisar": "Separe o valor segregado de tributos do valor que chega à conta do fornecedor.",
+    "rotulos": [
+      "Operação fictícia",
+      "Hipótese de cálculo"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-05",
+    "trilha": "Saúde",
     "local": "Hospital",
     "titulo": "O crédito da clínica",
     "tema": "Crédito · LC 214, arts. 47 e 48",
@@ -79,10 +138,24 @@
     "correta": 0,
     "explicacao": "O art. 47 disciplina a apropriação e a comprovação documental. O art. 48 prevê hipótese de dispensa do requisito de extinção. Um pedido isolado não demonstra o direito.",
     "fonte": 0,
-    "trilha": "Saúde"
+    "tipo": "escolha",
+    "papel": "Compras do hospital",
+    "documento_modelo": "ficha",
+    "revisar": "Um pedido de compra não comprova o crédito. Procure o documento fiscal e as condições legais.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-06",
+    "trilha": "Serviços e pequenos negócios",
     "local": "Oficina",
     "titulo": "Uma decisão do Simples",
     "tema": "Simples Nacional · opção de recolhimento",
@@ -97,10 +170,24 @@
     "correta": 1,
     "explicacao": "A empresa pode avaliar a opção regular de IBS/CBS preservando o Simples para os demais tributos. A decisão exige dados e o calendário de opção do período.",
     "fonte": 36,
-    "trilha": "Serviços e pequenos negócios"
+    "tipo": "escolha",
+    "papel": "Assessoria contábil da oficina",
+    "documento_modelo": "ficha",
+    "revisar": "A decisão depende de comparar cenários com dados de compras, vendas e perfil dos adquirentes.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-07",
+    "trilha": "Finanças e energia",
     "local": "Distribuidora",
     "titulo": "Um código na conta de luz",
     "tema": "Energia · NF3e e tabela vigente",
@@ -115,10 +202,24 @@
     "correta": 2,
     "explicacao": "Documente a versão, a competência, o CST, a classificação e o retorno do teste. A simples alteração de uma descrição interna não resolve divergências de vigência.",
     "fonte": 16,
-    "trilha": "Finanças e energia"
+    "tipo": "escolha",
+    "papel": "Faturamento da distribuidora",
+    "documento_modelo": "ficha",
+    "revisar": "A evidência precisa reconstruir o tratamento de uma competência específica, com a tabela aplicável à data.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-08",
+    "trilha": "Finanças e energia",
     "local": "Central fiscal",
     "titulo": "O chamado de dezembro",
     "tema": "Transição · Ato Conjunto 4/2026, alterado pelo 7/2026",
@@ -133,10 +234,24 @@
     "correta": 0,
     "explicacao": "O marco de 1º de dezembro alcança a NF-e modelo 55 na hipótese descrita. Copiar essa data para os demais perfis produziria chamados indevidos.",
     "fonte": 32,
-    "trilha": "Finanças e energia"
+    "tipo": "escolha",
+    "papel": "Atendimento da central fiscal",
+    "documento_modelo": "ficha",
+    "revisar": "Releia a hipótese do chamado: contribuinte de IBS/CBS não contribuinte de ICMS, bem material, 1º de dezembro de 2026.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "01/12/2026, conforme o enunciado",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-09",
+    "trilha": "Loja física",
     "local": "Mercado",
     "titulo": "A cesta da família",
     "tema": "Consumo · LC 214, art. 125 e Anexo I",
@@ -151,10 +266,24 @@
     "correta": 1,
     "explicacao": "A cesta básica nacional tem lista própria. Cashback envolve devolução personalizada a famílias elegíveis. Confundir os mecanismos altera o preço simulado.",
     "fonte": 0,
-    "trilha": "Loja física"
+    "tipo": "escolha",
+    "papel": "Cadastro de produtos do mercado",
+    "documento_modelo": "ficha",
+    "revisar": "O benefício segue a lista legal item a item, não o CNPJ do mercado nem o comprador.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-10",
+    "trilha": "Finanças e energia",
     "local": "Controladoria",
     "titulo": "Fechar o mês sem apagar o passado",
     "tema": "Transição · EC 132, ADCT",
@@ -169,7 +298,21 @@
     "correta": 2,
     "explicacao": "Entre 2029 e 2032 a substituição é gradual. A virada de sistemas deve respeitar o período e a natureza de cada saldo. A referência geral de implantação integral do novo modelo de consumo é 2033.",
     "fonte": 21,
-    "trilha": "Finanças e energia"
+    "tipo": "escolha",
+    "papel": "Controladoria",
+    "documento_modelo": "memoria",
+    "revisar": "Em 2030 os tributos antigos e o IBS coexistem. Verifique o que precisa continuar conciliado.",
+    "rotulos": [
+      "Operação fictícia",
+      "Regra com efeitos futuros"
+    ],
+    "competencia": "Exercício de 2030, conforme o enunciado",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-11",
@@ -191,7 +334,21 @@
       2
     ],
     "explicacao": "A ficha identifica o produto real. As descrições e notas permitem testar seu enquadramento. Classificar pela marca ou pelo preço deixaria a expedição sem fundamento.",
-    "fonte": 19
+    "fonte": 19,
+    "tipo": "multipla",
+    "papel": "Expedição da fábrica",
+    "documento_modelo": "etiqueta",
+    "revisar": "Escolha somente evidências que descrevem o produto e a regra de classificação. Endereço e preço não classificam mercadoria.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-12",
@@ -205,7 +362,22 @@
     "opcoes": [],
     "correta": 270,
     "explicacao": "R$ 300 − R$ 30 = R$ 270. O desconto está documentado e independe de evento posterior. Uma promessa de desconto para a próxima compra exigiria outra análise.",
-    "fonte": 0
+    "fonte": 0,
+    "tipo": "valor",
+    "papel": "Caixa do empório",
+    "documento_modelo": "comprovante",
+    "revisar": "O desconto incondicional documentado na nota reduz a base uma única vez.",
+    "rotulos": [
+      "Operação fictícia",
+      "Hipótese de cálculo"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-13",
@@ -227,7 +399,21 @@
       2
     ],
     "explicacao": "A refeição e o suco preparado entram neste caso. O art. 273 exclui bebidas alcoólicas e produtos alimentícios ou bebidas não alcoólicas comprados de terceiros e fornecidos sem preparo. A equipe precisa separar as linhas da comanda.",
-    "fonte": 0
+    "fonte": 0,
+    "tipo": "multipla",
+    "papel": "Gerência do restaurante",
+    "documento_modelo": "comanda",
+    "revisar": "Separe o que foi preparado na casa do que foi revendido pronto e do que é alcoólico.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-14",
@@ -245,7 +431,21 @@
     ],
     "correta": 1,
     "explicacao": "A cotação explica o preço negociado. A apropriação depende de comprovação fiscal e das condições aplicáveis, inclusive as dos arts. 47 e 48. Vincule o documento ao recebimento do lote.",
-    "fonte": 0
+    "fonte": 0,
+    "tipo": "escolha",
+    "papel": "Compras industriais",
+    "documento_modelo": "etiqueta",
+    "revisar": "A cotação explica o preço negociado, mas não comprova o crédito.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-15",
@@ -259,7 +459,22 @@
     "opcoes": [],
     "correta": 1150,
     "explicacao": "R$ 1.800 − R$ 650 = R$ 1.150. A memória concilia o débito de saída com o crédito admitido. Somar créditos de IBS a esta conta misturaria tributos distintos.",
-    "fonte": 0
+    "fonte": 0,
+    "tipo": "valor",
+    "papel": "Controladoria industrial",
+    "documento_modelo": "memoria",
+    "revisar": "Compense débitos e créditos do mesmo tributo e do mesmo período, sem misturar IBS.",
+    "rotulos": [
+      "Operação fictícia",
+      "Hipótese de cálculo"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-16",
@@ -277,7 +492,21 @@
     ],
     "correta": 2,
     "explicacao": "A entrega à compradora aconteceu no Recife. Compare com a missão da cadeira entregue em Olinda: mudar o fato da entrega muda a resposta.",
-    "fonte": 0
+    "fonte": 0,
+    "tipo": "escolha",
+    "papel": "Atendimento da loja de calçados",
+    "documento_modelo": "comprovante",
+    "revisar": "Compare com o caso da cadeira: aqui a entrega à compradora ocorreu no balcão.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-17",
@@ -295,7 +524,21 @@
     ],
     "correta": 1,
     "explicacao": "A redução depende de evento posterior. Falta uma condição legal para tratá-la como desconto incondicional da venda de hoje.",
-    "fonte": 0
+    "fonte": 0,
+    "tipo": "escolha",
+    "papel": "Caixa da loja",
+    "documento_modelo": "comprovante",
+    "revisar": "Pergunte se o desconto já é definitivo na venda de hoje ou se depende de um evento futuro.",
+    "rotulos": [
+      "Operação fictícia"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-18",
@@ -309,7 +552,22 @@
     "opcoes": [],
     "correta": 200,
     "explicacao": "Dos R$ 220 recebidos, R$ 20 atendem aos requisitos de exclusão. A base fica em R$ 200. O controle do repasse é uma evidência importante no fechamento do salão.",
-    "fonte": 0
+    "fonte": 0,
+    "tipo": "valor",
+    "papel": "Fechamento do salão",
+    "documento_modelo": "comanda",
+    "revisar": "Separe a refeição da gorjeta que cumpre os requisitos de exclusão.",
+    "rotulos": [
+      "Operação fictícia",
+      "Hipótese de cálculo"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   },
   {
     "id": "DF-19",
@@ -323,6 +581,21 @@
     "opcoes": [],
     "correta": 78,
     "explicacao": "R$ 90 − R$ 12 = R$ 78. A conciliação deve identificar a parcela não repassada referente à entrega e à intermediação. Outras diferenças no extrato pedem justificativa própria.",
-    "fonte": 0
+    "fonte": 0,
+    "tipo": "valor",
+    "papel": "Conciliação do delivery",
+    "documento_modelo": "extrato",
+    "revisar": "Exclua somente a parcela da plataforma especificada no enunciado.",
+    "rotulos": [
+      "Operação fictícia",
+      "Hipótese de cálculo"
+    ],
+    "competencia": "Não especificada no enunciado; texto legal consultado em 02/12/2026",
+    "editorial": {
+      "edicao": "2026-12-02",
+      "status": "Gabarito herdado da edição inicial",
+      "consulta_fonte": "2026-12-02",
+      "revisor": null
+    }
   }
 ]

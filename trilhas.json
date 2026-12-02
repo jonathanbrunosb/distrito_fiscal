@@ -1,0 +1,8 @@
+[
+  {"id": "loja-fisica", "nome": "Loja física", "ordem": 1, "descricao": "Entrega ou retirada, cadastro de itens e descontos no balcão."},
+  {"id": "fabrica", "nome": "Fábrica", "ordem": 2, "descricao": "Classificação do lote, crédito de insumos e apuração da CBS."},
+  {"id": "restaurante", "nome": "Restaurante", "ordem": 3, "descricao": "Comanda, gorjeta e repasse do aplicativo de entrega."},
+  {"id": "servicos", "nome": "Serviços e pequenos negócios", "ordem": 4, "descricao": "A escolha de uma oficina optante do Simples Nacional."},
+  {"id": "saude", "nome": "Saúde", "ordem": 5, "descricao": "Redução de alíquota e a evidência que sustenta o crédito."},
+  {"id": "financas-energia", "nome": "Finanças e energia", "ordem": 6, "descricao": "Liquidação financeira, versões da NF3e, cronograma e fechamento na transição."}
+]

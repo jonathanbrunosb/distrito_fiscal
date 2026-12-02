@@ -1,0 +1,177 @@
+{
+ "edicao": "2026-12-02",
+ "origem": "Kit Distrito Fiscal multissetorial, casos.json e fontes.json originais",
+ "casos": {
+  "DF-01": {
+   "trilha": "Loja física",
+   "correta": 1,
+   "fonte": 0,
+   "n_opcoes": 3
+  },
+  "DF-02": {
+   "trilha": "Loja física",
+   "correta": 2,
+   "fonte": 0,
+   "n_opcoes": 3
+  },
+  "DF-03": {
+   "trilha": "Saúde",
+   "correta": 40,
+   "fonte": 0,
+   "n_opcoes": 0
+  },
+  "DF-04": {
+   "trilha": "Finanças e energia",
+   "correta": 1000,
+   "fonte": 24,
+   "n_opcoes": 0
+  },
+  "DF-05": {
+   "trilha": "Saúde",
+   "correta": 0,
+   "fonte": 0,
+   "n_opcoes": 3
+  },
+  "DF-06": {
+   "trilha": "Serviços e pequenos negócios",
+   "correta": 1,
+   "fonte": 36,
+   "n_opcoes": 3
+  },
+  "DF-07": {
+   "trilha": "Finanças e energia",
+   "correta": 2,
+   "fonte": 16,
+   "n_opcoes": 3
+  },
+  "DF-08": {
+   "trilha": "Finanças e energia",
+   "correta": 0,
+   "fonte": 32,
+   "n_opcoes": 3
+  },
+  "DF-09": {
+   "trilha": "Loja física",
+   "correta": 1,
+   "fonte": 0,
+   "n_opcoes": 3
+  },
+  "DF-10": {
+   "trilha": "Finanças e energia",
+   "correta": 2,
+   "fonte": 21,
+   "n_opcoes": 3
+  },
+  "DF-11": {
+   "trilha": "Fábrica",
+   "correta": [
+    0,
+    2
+   ],
+   "fonte": 19,
+   "n_opcoes": 4
+  },
+  "DF-12": {
+   "trilha": "Loja física",
+   "correta": 270,
+   "fonte": 0,
+   "n_opcoes": 0
+  },
+  "DF-13": {
+   "trilha": "Restaurante",
+   "correta": [
+    0,
+    2
+   ],
+   "fonte": 0,
+   "n_opcoes": 4
+  },
+  "DF-14": {
+   "trilha": "Fábrica",
+   "correta": 1,
+   "fonte": 0,
+   "n_opcoes": 3
+  },
+  "DF-15": {
+   "trilha": "Fábrica",
+   "correta": 1150,
+   "fonte": 0,
+   "n_opcoes": 0
+  },
+  "DF-16": {
+   "trilha": "Loja física",
+   "correta": 2,
+   "fonte": 0,
+   "n_opcoes": 3
+  },
+  "DF-17": {
+   "trilha": "Loja física",
+   "correta": 1,
+   "fonte": 0,
+   "n_opcoes": 3
+  },
+  "DF-18": {
+   "trilha": "Restaurante",
+   "correta": 200,
+   "fonte": 0,
+   "n_opcoes": 0
+  },
+  "DF-19": {
+   "trilha": "Restaurante",
+   "correta": 78,
+   "fonte": 0,
+   "n_opcoes": 0
+  }
+ },
+ "fontes": {
+  "0": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm",
+  "1": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+  "2": "https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+  "3": "https://github.com/ReceitaFederal/",
+  "4": "https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional",
+  "5": "https://github.com/thiagocajadev/simula-impostos-mvp",
+  "6": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+  "7": "https://github.com/micdepieri/simulador-reforma-tributaria",
+  "8": "https://github.com/lferodrigues/calculadora-contabil",
+  "9": "https://github.com/nfephp-org/sped-nfe",
+  "10": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/receita-federal-publica-primeiro-codigo-fonte-aberto-no-github-e-amplia-transparencia-da-reforma-tributaria",
+  "11": "https://consumo.tributos.gov.br/servico/calcular-tributos-consumo/calculadora",
+  "12": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/rtc",
+  "13": "https://dfe-portal.svrs.rs.gov.br/Nfe/Documentos",
+  "14": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/atualizacoes-e-implantacoes/cronograma-das-releases-da-nota-tecnica-009",
+  "15": "https://dfe-portal.svrs.rs.gov.br/Dfe/Documentos",
+  "16": "https://dfe-portal.svrs.rs.gov.br/NF3e/Documentos",
+  "17": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/nbs-capa/",
+  "18": "https://www.gov.br/mdic/pt-br/assuntos/sdic/comercio-e-servicos/nbs-nomenclatura-brasileira-de-servicos/painel-de-codigos-nbs/painel-de-codigos-nbs/",
+  "19": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias/download-ncm-nomenclatura-comum-do-mercosul",
+  "20": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda/entenda-a-reforma-tributaria-do-consumo/",
+  "21": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/perguntas-e-respostas/como-sera-a-transicao-para",
+  "22": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/11/reforma-tributaria-entenda-as-regras-que-passam-a-valer-a-partir-de-2027-3",
+  "23": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/comunicado-5/",
+  "24": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/junho/receita-federal-e-comite-gestor-do-ibs-publicam-documentacao-tecnica-da-plataforma-publica-do-split-payment",
+  "25": "https://cgibs.gov.br/atos-conjuntos",
+  "26": "https://www.cgibs.gov.br/atos-tecnicos-conjuntos",
+  "27": "https://www.cgibs.gov.br/cgibs-aprova-ajustes-ao-regulamento-do-ibs-e-prorroga-a-dere-em-reuniao-em-joinville",
+  "28": "https://cgibs.gov.br/resolucoes",
+  "29": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2024/agosto/fazenda-divulga-estudo-com-simulacao-de-impacto-na-aliquota-de-referencia-da-cbs-e-do-ibs",
+  "30": "https://cgibs.gov.br/regulamentos",
+  "31": "https://cgibs.gov.br/dere-cgibs-e-receita-federal-publicam-versao-1-3-0-da-documentacao-tecnica-e-disponibilizam-manual-do-usuario",
+  "32": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma",
+  "33": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Consolidada-Por-Assunto/Paginas/IBS.aspx",
+  "34": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/legislacao/principais-marcos-regulatorios",
+  "35": "https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse",
+  "36": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comite-gestor-do-simples-nacional-publica-novas-regras-para-o-simples-nacional-e-para-a-transicao-da-reforma-tributaria/",
+  "37": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm",
+  "38": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13075.htm",
+  "39": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria/",
+  "40": "https://www.congressonacional.leg.br/materias/pesquisa/-/materia/176208/pdf",
+  "41": "https://www12.senado.leg.br/noticias/materias/2026/11/10/senado-recebe-acordao-do-tcu-que-propoe-aliquota-de-11-3-para-a-cbs",
+  "42": "https://portal.tcu.gov.br/imprensa/noticias/presidente-do-tcu-entrega-ao-senado-acordao-sobre-aliquota-de-referencia-da-cbs",
+  "43": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade",
+  "44": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+  "45": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm",
+  "46": "https://planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
+  "47": "https://www.gov.br/aneel/pt-br/centrais-de-conteudos/manuais-modelos-e-instrucoes/geracao/informacoes-economico-financeiras",
+  "48": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+ }
+}

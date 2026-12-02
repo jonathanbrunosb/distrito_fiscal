@@ -1,0 +1,6 @@
+# LF em todos os textos: o build gera o mesmo index.html em qualquer sistema.
+* text=auto eol=lf
+*.webp binary
+*.png binary
+# index.html é gerado por build.py; diffs dele não são úteis na revisão.
+index.html -diff linguist-generated=true

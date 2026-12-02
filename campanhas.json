@@ -1,0 +1,22 @@
+[
+  {
+    "id": "maracuja",
+    "nome": "Caminho do maracujá",
+    "lote": "M17",
+    "resumo": "Acompanhe o mesmo lote de polpa congelada em três papéis: libere a mercadoria na fábrica, confira a venda no empório e classifique a comanda no restaurante.",
+    "etapas": [
+      {"caso": "DF-11", "local": "Fábrica", "papel": "Expedição da fábrica", "missao": "Validar a NCM e liberar o lote de polpa.", "proximo_destino": "Empório: conferir o preço e o desconto da venda."},
+      {"caso": "DF-12", "local": "Empório", "papel": "Caixa do empório", "missao": "Conferir o preço e o desconto incondicional na nota.", "proximo_destino": "Restaurante: identificar o tratamento das linhas da comanda."},
+      {"caso": "DF-13", "local": "Restaurante", "papel": "Gerência do restaurante", "missao": "Separar o que foi preparado na casa nas linhas da comanda.", "proximo_destino": null}
+    ],
+    "conclusao": {
+      "titulo": "O que mudou no caminho do lote M17",
+      "pontos": [
+        {"etapa": "Fábrica · produto industrializado", "texto": "A polpa é uma mercadoria produzida na fábrica. A decisão foi de cadastro: a NCM se valida com a ficha técnica, que descreve composição e processo, e com as descrições e notas da nomenclatura. Marca e preço não classificam o produto."},
+        {"etapa": "Empório · venda de mercadoria", "texto": "Na venda, a pergunta passou a ser o valor da operação. O desconto incondicional que consta na nota reduz a base uma única vez: R$ 300 − R$ 30 = R$ 270. Uma promessa de desconto futuro exigiria outra análise."},
+        {"etapa": "Restaurante · alimentação preparada", "texto": "Na cozinha, a polpa virou suco preparado na casa. Neste caso, o regime específico de bares e restaurantes alcança a refeição e o suco preparado. Ficam fora a bebida alcoólica e o que foi comprado de terceiros e servido sem preparo."}
+      ],
+      "sintese": "A mesma mercadoria recebeu tratamentos diferentes conforme a operação: classificar o produto, apurar o valor da venda e separar o que foi preparado. Os três casos mantêm o mesmo ID nas trilhas setoriais, por isso o progresso conta nos dois percursos."
+    }
+  }
+]

@@ -1,0 +1,3 @@
+# Somente para testes de navegador (verificar.py). O jogo não tem dependências.
+# Versão testada com Chromium 158 (build 1243) em 02/12/2026.
+playwright==1.63.0

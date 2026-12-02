@@ -1,1 +1,22 @@
+# Saídas geradas
+dist/
+saidas-teste/
+test-results/
+playwright-report/
+
+# Material de pesquisa fora do versionamento (ver DOSSIE.md)
 privado/
+
+# Python e ambientes locais
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
