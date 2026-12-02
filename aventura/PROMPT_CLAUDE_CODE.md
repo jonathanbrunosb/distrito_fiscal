@@ -1,0 +1,10 @@
+# Distrito Fiscal • diretriz de construção
+Abra o index.html e jogue o primeiro pedido antes de editar. Este repositório implementa uma aventura 2D com personagem controlável, câmera, caminhada por toque, portas, interiores, personagens ilustrados, objetos, carteira, mochila e recibo. O percurso de referência começa na rua e termina na mesa do bistrô.
+
+A unidade de desenvolvimento é uma atividade no mundo. Para cada missão, escreva quem precisa de ajuda, qual objeto muda de mãos, o que o jogador faz com ele e o que muda no cenário, nas pessoas ou na carteira. A informação fiscal aparece na consequência e pode ser consultada depois no caderno. Não reconverta o percurso em formulário, grade de questões, prova ou escolha entre respostas certas e erradas.
+
+Preserve o fluxo fábrica → guia M17 → compra de uma entre duas embalagens → desconto no recibo → preparo → entrega. Faça o jogador alcançar o objeto para usá-lo. Garanta que ele possa voltar à rua, visitar os locais fora de ordem e receber indicações naturais dos personagens. Preserve retomada, valores da carteira, pagamento único e controles por toque e teclado.
+
+Na próxima expansão, use o catálogo de casos da edição anterior como material editorial. Para uma troca na loja, por exemplo, o jogador traz o produto ao balcão, localiza a nota e acompanha o estorno; para a fábrica, identifica uma embalagem pelo lote, confere a etiqueta e leva a peça à expedição. Aprove cada cena jogando-a, com testes de início, interação, saída, retorno e consequência visível. Renderize valores e fontes pela interface e revise regras na redação vigente antes de criar novos efeitos tributários.
+
+Arquivos: tela.html define palco e controles; jogo.js contém movimento, câmera, objetos e estado; assets/ contém cenários e personagens; build.py gera um HTML portátil sem dependências; teste.cjs verifica o percurso em ambiente simulado. Execute python build.py e node teste.cjs. A raiz pode ser servida por hospedagem estática. Antes de publicar, valide legibilidade, toque e movimento em Safari iOS e Chrome Android.
