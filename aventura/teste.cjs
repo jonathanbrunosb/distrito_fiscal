@@ -64,21 +64,27 @@ for(const [de,para] of [[12,20],[20,12]]){
  g.use(de===12?'small':'large');assert.equal(g.run('game.tr'),4);
  for(const id of ['exit','bistro','blend'])g.use(id);assert.equal(g.run('game.stage'),4);assert.equal(g.run('balance()'),32-para);
 }
-// Devolução entre empresas: empório (regime regular) devolve à fábrica a caixa avariada do lote M14.
+// Devolução entre empresas (art. 57 dos regulamentos): nota emitida pelo empório, fábrica estorna o débito,
+// empório estorna o crédito e arquiva os documentos.
 {
  const k='distrito-aventura-m17-v1';
- const antes=session({[k]:JSON.stringify({stage:0,pack:0,room:'loja',exp:2,docs:1,tr:0,dev:2})});
- assert.equal(antes.run('game.dev'),0);assert.equal(antes.run("spots.some(s=>s.id==='avaria')"),false);
- const saved={[k]:JSON.stringify({stage:1,pack:0,room:'loja',exp:4,docs:0,tr:0,dev:0})};let g=session(saved);
- g.use('avaria');assert.equal(g.run('game.dev'),1);assert.equal(g.run("spots.some(s=>s.id==='avaria')"),false);
- g.use('cash');assert.equal(g.run('game.dev'),1);
- g.use('exit');g.use('fabrica');g.use('worker');assert.equal(g.run('game.dev'),2);assert.equal(g.node('modal').open,true);
- g.node('close').onclick();
- g=session(saved);assert.equal(g.run('game.dev'),2);assert.equal(g.run('game.room'),'fabrica');
- g.use('exit');g.use('loja');g.use('cash');assert.equal(g.run('game.dev'),3);
+ const antes=session({[k]:JSON.stringify({stage:0,pack:0,room:'loja',exp:2,docs:1,tr:0,dv:2})});
+ assert.equal(antes.run('game.dv'),0);assert.equal(antes.run("spots.some(s=>s.id==='avaria')"),false);
+ // Saves da versão anterior (campo dev 0–3) são migrados.
+ for(const [dev,dv] of [[0,0],[1,1],[2,3],[3,5]]){const m=session({[k]:JSON.stringify({stage:1,pack:0,room:'loja',exp:4,docs:0,tr:0,dev})});assert.equal(m.run('game.dv'),dv);}
+ const saved={[k]:JSON.stringify({stage:1,pack:0,room:'loja',exp:4,docs:0,tr:0,dv:0})};let g=session(saved);
+ g.use('avaria');assert.equal(g.run('game.dv'),1);
+ g.use('exit');g.use('fabrica');g.use('worker');assert.equal(g.run('game.dv'),1);
+ g.use('exit');g.use('loja');g.use('cash');assert.equal(g.run('game.dv'),2);assert.equal(g.node('modal').open,true);g.node('close').onclick();
+ g.use('cash');assert.equal(g.run('game.dv'),2);
+ g.use('exit');g.use('fabrica');g.use('worker');assert.equal(g.run('game.dv'),3);g.node('close').onclick();
+ g=session(saved);assert.equal(g.run('game.dv'),3);assert.equal(g.run('game.room'),'fabrica');
+ g.use('exit');g.use('loja');assert.equal(g.run("spots.some(s=>s.id==='arquivo')"),false);
+ g.use('cash');assert.equal(g.run('game.dv'),4);assert.equal(g.run("spots.some(s=>s.id==='arquivo')"),true);
+ g.use('arquivo');assert.equal(g.run('game.dv'),5);assert.equal(g.node('modal').open,true);g.node('close').onclick();
  assert.equal(g.run('game.stage'),1);assert.equal(g.run('balance()'),30);
- g.node('book').onclick();assert.equal(g.node('outra').hidden,false);g.node('outra').onclick();
- g.node('close').onclick();g.use('small');assert.equal(g.run('game.stage'),2);
+ g.node('book').onclick();assert.equal(g.node('outra').hidden,false);g.node('outra').onclick();g.node('close').onclick();
+ g.use('small');assert.equal(g.run('game.stage'),2);
 }
 const expedicao=['m17','worker','ficha','tabela','worker','doca'];
 for(const price of [12,20]){

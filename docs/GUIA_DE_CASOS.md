@@ -30,7 +30,7 @@ Regras da diretriz (`aventura/PROMPT_CLAUDE_CODE.md`):
 | Lote na expedição (fábrica) | Clara, que precisa despachar a encomenda do Bento | Achar a caixa M17 entre M15 e M19, levar ao balcão, reunir a ficha técnica (quadro) e a tabela de nomenclatura (mesa) em qualquer ordem, levar a caixa etiquetada à doca | Etiqueta completa, caixa embarcada, guia M17 na mochila; painel com a fonte da NCM | DF-11 |
 | O primeiro pedido (empório e bistrô) | Bento e a cliente da mesa da janela | Escolher a embalagem, pagar com desconto, bater o suco, servir | Carteira, recibo, entrega | DF-12, DF-13 |
 | Troca no empório (opcional) | O próprio jogador, que mudou de ideia sobre o tamanho | Depois de pagar, pegar a outra embalagem na prateleira, levar as duas ao caixa, localizar a nota da compra no caderno e entregá-la à Lia | Estorno do valor da venda original na carteira, nova venda com o mesmo desconto, diferença paga ou devolvida; painel "Troca no empório" no caderno | DF-12 |
-| Devolução ao fornecedor (opcional) | Lia, que recebeu da fábrica uma caixa do lote M14 avariada | Depois de ter a guia M17, pegar a caixa avariada no empório, levá-la à Clara na fábrica, que localiza a venda pela nota, e entregar o comprovante à Lia | Comprovante e painel "Devolução ao fornecedor • M14" no caderno; a carteira do jogador não muda (o dinheiro é do empório) | DF-14 |
+| Devolução ao fornecedor (opcional) | Lia, que recebeu da fábrica uma caixa do lote M14 avariada | Depois de ter a guia M17: pegar a caixa avariada; a Lia emite a nota de devolução (o empório emite documento fiscal); levar caixa e nota à Clara, que estorna o débito ainda não extinto; voltar à Lia, que estorna o crédito apropriado e ainda não usado; guardar nota e comprovante no arquivo de notas | Três painéis (nota de devolução, recebimento na fábrica, resumo) e acesso pelo caderno; a carteira do jogador não muda | DF-14 |
 
 A missão da expedição não cria regra tributária nova: reproduz o gabarito verificado de DF-11 (ficha técnica + descrições e notas da nomenclatura; marca, preço e endereço não classificam). Os dados da ficha (composição e processo) são fictícios e o jogo não exibe um código NCM.
 
@@ -48,14 +48,18 @@ Fora do escopo da cena, por não terem sido conferidos: regras do documento fisc
 
 #### Fundamento da devolução entre empresas
 
-Conferido em 02/12/2026 no Planalto:
+Conferido em 02/12/2026:
 
-| Dispositivo | Texto (literal) | Uso no jogo |
+| Fonte | Texto (literal) | Uso no jogo |
 |---|---|---|
-| LC 214/2025, art. 47, § 12 (incluído pela LC 227/2026) | Quando o adquirente é contribuinte do regime regular, "o regulamento disciplinará os procedimentos e requisitos a serem observados, que poderão consistir em": I "para o adquirente, constituição de débito ou estorno de crédito"; II "para o fornecedor, apropriação de crédito ou estorno de débito" | O painel diz que o regulamento **pode exigir** ajuste dos dois lados e contrasta com o § 8º (consumidor: só o fornecedor ajusta) |
-| Decreto nº 12.955/2026 (regulamento da CBS), art. 13, § 6º | "A base de cálculo relativa à devolução ou ao cancelamento será a mesma utilizada na operação original." | Confirma no regulamento a base da devolução (R$ 80,00) já tirada da LC 214, art. 12, § 7º |
+| LC 214/2025, art. 47, § 12 (incluído pela LC 227/2026), Planalto | Adquirente do regime regular: "o regulamento disciplinará os procedimentos e requisitos"; I "para o adquirente, constituição de débito ou estorno de crédito"; II "para o fornecedor, apropriação de crédito ou estorno de débito" | Os dois lados ajustam, em contraste com o § 8º |
+| Resolução CGIBS nº 6/2026 (regulamento do IBS), art. 57, PDF oficial do CGIBS, lido na íntegra | § 2º: "deverá ser emitido documento fiscal no valor da operação devolvida ou cancelada"; efeitos, na ordem, para o adquirente: "a) estorno do crédito a apropriar; b) estorno do crédito apropriado ainda não utilizado; c) geração de um débito no mesmo valor, na hipótese de crédito já apropriado e utilizado"; para o fornecedor: "a) estorno da parcela não extinta do débito decorrente da operação devolvida ou cancelada" (demais alíneas dependem da modalidade de extinção, art. 26). § 6º, I: na devolução, o documento é emitido "a) pelo adquirente, se for emitente de documento fiscal; b) pelo fornecedor, se o adquirente não for emitente de documento fiscal". § 10: "manter à disposição da fiscalização a documentação que comprove o cancelamento ou a devolução da operação" | Lia emite a nota (R$ 80,00); fábrica estorna o débito não extinto; empório estorna o crédito apropriado e não usado; documentos arquivados |
+| Decreto nº 12.955/2026 (regulamento da CBS), art. 57, Planalto | Mesma estrutura (caput, § 1º, § 2º, § 6º, § 10), conferida por trechos literais curtos | Citado como "mesma estrutura" |
+| Decreto nº 12.955/2026, art. 13, § 6º | "A base de cálculo relativa à devolução ou ao cancelamento será a mesma utilizada na operação original." | Base de R$ 80,00 |
 
-**Não conferido literalmente** (a leitura do Decreto nº 12.955/2026 retornou só um resumo da seção "Da devolução e do cancelamento", art. 57): quem emite o documento da devolução, requisitos, prazos e a forma concreta do ajuste de cada lado. O jogo não representa esses pontos. Reconferir o art. 57 do Decreto e a regulamentação do IBS antes de detalhar a cena.
+Hipóteses fictícias declaradas na cena: o empório emite documento fiscal; o crédito da compra do M14 estava apropriado e ainda não usado; o débito da venda da fábrica ainda não estava extinto. Não há valores de tributo, porque o jogo não fixa alíquota.
+
+Pendências: leitura literal completa do art. 57 do Decreto nº 12.955/2026 (CBS); conferir se a Resolução CGIBS nº 13/2026 alterou o art. 57 da Resolução nº 6; arts. 26 e 487 (modalidades de extinção), que a cena não representa.
 
 Escolha de personagens: o comprador é o empório (regime regular, já apresentado na troca). O bistrô não foi usado como comprador porque bares e restaurantes têm regime específico (LC 214/2025, art. 273), e a combinação com as regras de devolução não foi conferida.
 
@@ -63,7 +67,7 @@ Escolha de personagens: o comprador é o empório (regime regular, já apresenta
 
 | Missão | Atividade no mundo | Material do caderno | Pendência antes de implementar |
 |---|---|---|---|
-| Detalhar a devolução entre empresas | Mostrar o documento da devolução e o ajuste efetivo de cada lado | DF-14, DF-15 | Conferir literalmente o art. 57 do Decreto nº 12.955/2026 e a regra equivalente do IBS |
+| Devolução com crédito já usado | Variante da M14 em que o crédito do empório já foi usado e a devolução gera débito no mesmo valor | DF-14, DF-15 | Regra já lida (art. 57, § 2º, I, c); falta decidir a cena e conferir a Resolução CGIBS nº 13/2026 |
 
 ## Contrato de um caso (`casos.json`)
 

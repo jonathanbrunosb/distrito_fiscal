@@ -6,7 +6,7 @@ O site tem duas partes:
 
 | Página | O que é |
 |---|---|
-| **Aventura** (`index.html`) | *O primeiro pedido.* Você caminha pela Rua da Ponte e, na fábrica, ajuda a Clara a despachar o lote M17: acha a caixa pelo lote, reúne a ficha técnica e a tabela de nomenclatura para completar a etiqueta e leva a caixa à doca. Com a guia M17, escolhe uma entre duas embalagens de polpa no empório da Lia, paga com desconto no caixa (e, se mudar de ideia, troca o tamanho levando a nota à Lia; também pode ajudar a Lia a devolver à fábrica uma caixa avariada), bate o suco no liquidificador do Bento e serve a mesa da janela. A informação fiscal aparece na consequência (recibo e entrega) e fica no caderno. |
+| **Aventura** (`index.html`) | *O primeiro pedido.* Você caminha pela Rua da Ponte e, na fábrica, ajuda a Clara a despachar o lote M17: acha a caixa pelo lote, reúne a ficha técnica e a tabela de nomenclatura para completar a etiqueta e leva a caixa à doca. Com a guia M17, escolhe uma entre duas embalagens de polpa no empório da Lia, paga com desconto no caixa (e, se mudar de ideia, troca o tamanho levando a nota à Lia; também pode ajudar a Lia a devolver à fábrica uma caixa avariada, com nota de devolução, estornos dos dois lados e arquivo), bate o suco no liquidificador do Bento e serve a mesa da janela. A informação fiscal aparece na consequência (recibo e entrega) e fica no caderno. |
 | **Caderno de casos** (`casos.html`) | Os 19 casos da edição anterior em seis trilhas, com documento, decisão, explicação e fonte pública. Serve para estudar o fundamento depois de jogar. A etiqueta da expedição leva ao caso DF-11, o recibo e a troca ao DF-12, a devolução à fábrica ao DF-14 e a entrega ao DF-13. |
 
 ## Jogar
