@@ -34,10 +34,11 @@ jobs:
           python scripts/validar_conteudo.py
           python -m unittest discover -s tests -v
 
-      - name: Build e conferência do index versionado
+      - name: Build e conferência das páginas versionadas
         run: |
           python build.py
-          git diff --exit-code -- index.html
+          git diff --exit-code -- index.html casos.html
+          node aventura/teste.cjs
 
       - name: Montar dist/
         run: python scripts/preparar_pages.py
@@ -46,7 +47,7 @@ jobs:
         run: |
           python -m pip install -r requirements-dev.txt
           python -m playwright install --with-deps chromium
-          python verificar.py --html dist/index.html --prefixo /${{ github.event.repository.name }}/
+          python verificar.py --pasta dist --prefixo /${{ github.event.repository.name }}/
 
       - name: Enviar artefato do Pages (somente dist/)
         uses: actions/upload-pages-artifact@v4

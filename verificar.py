@@ -1,10 +1,12 @@
 """Testes de navegador do Distrito Fiscal (Playwright + Chromium).
 
+Testa as duas páginas: index.html (aventura) e casos.html (caderno de casos).
+
 Uso, na raiz do projeto, depois de python build.py:
     python -m pip install -r requirements-dev.txt
     python -m playwright install chromium
-    python verificar.py                      # testa index.html
-    python verificar.py --html dist/index.html
+    python verificar.py                      # páginas da raiz
+    python verificar.py --pasta dist         # exatamente o que será publicado
 
 A variável CHROMIUM pode apontar para um Chromium já instalado.
 Capturas de tela ficam em saidas-teste/ (ignorada pelo Git).
@@ -438,23 +440,36 @@ def sem_rede(ex: Execucao):
     ctx.close()
 
 
-def http_subdiretorio(ex: Execucao, html: Path, prefixo: str):
+def http_subdiretorio(ex: Execucao, publicada: Path, prefixo: str):
     base = Path(tempfile.mkdtemp(prefix="df-http-"))
     try:
         pasta = base / prefixo.strip("/")
         pasta.mkdir(parents=True)
-        shutil.copy(html, pasta / "index.html")
+        for nome in ("index.html", "casos.html"):
+            shutil.copy(publicada / nome, pasta / nome)
         class Silencioso(SimpleHTTPRequestHandler):
             def log_message(self, *args):
                 pass
         manipulador = partial(Silencioso, directory=str(base))
         servidor = ThreadingHTTPServer(("127.0.0.1", 0), manipulador)
         threading.Thread(target=servidor.serve_forever, daemon=True).start()
-        url = f"http://127.0.0.1:{servidor.server_address[1]}/{prefixo.strip('/')}/"
+        raiz = f"http://127.0.0.1:{servidor.server_address[1]}/{prefixo.strip('/')}/"
+        url = raiz + "casos.html"
         try:
             ctx, p = ex.contexto(390, toque=True)
             respostas = []
             p.on("response", lambda r: respostas.append((r.status, r.url)))
+            # A raiz do site abre a aventura; o link "Casos" leva ao caderno.
+            p.goto(raiz)
+            expect(p.locator("#quest")).to_have_text("Busque a encomenda na fábrica")
+            clicar(p, p.locator("header a#casos"))
+            expect(p.locator("main h1")).to_have_text("Distrito Fiscal")
+            assert p.url.startswith(url), p.url
+            clicar(p, p.locator('header nav a[href="index.html"]'))
+            expect(p.locator("#quest")).to_be_visible()
+            # Endereço antigo de caso, publicado na primeira edição, segue para o caderno.
+            p.goto(raiz + "#/caso/DF-18/restaurante")
+            expect(p.locator("main h1")).to_have_text(POR_ID["DF-18"]["titulo"])
             ir(p, url)
             clicar(p, p.locator('a.trilha[href="#/trilha/restaurante"]'))
             clicar(p, p.locator('a.tile[data-caso="DF-19"]'))
@@ -474,7 +489,7 @@ def http_subdiretorio(ex: Execucao, html: Path, prefixo: str):
             expect(p.locator("#aviso")).to_contain_text("Endereço não encontrado")
             ruins = [r for r in respostas if r[0] >= 400]
             assert not ruins, ruins
-            assert all(u.startswith(url) for _, u in respostas), respostas
+            assert all(u.startswith(raiz) for _, u in respostas), respostas
             sem_erros(p)
             ctx.close()
         finally:
@@ -576,24 +591,283 @@ def teclado_e_acessibilidade(ex: Execucao):
     ctx.close()
 
 
+# ---------- Aventura (index.html) ----------
+
+CHAVE_AVENTURA = "distrito-aventura-m17-v1"
+
+
+def av_abrir(pagina, url):
+    pagina.goto(url)
+    expect(pagina.locator("#quest")).not_to_be_empty()
+    expect(pagina.locator("button.target").first).to_be_visible()
+
+
+def av_estado(pagina):
+    return pagina.evaluate("({stage: game.stage, room: game.room, pack: game.pack, saldo: balance(), x})")
+
+
+def av_usar(pagina, rotulo):
+    """Toca no objeto, espera o personagem chegar e a ação acontecer."""
+    alvo = pagina.locator("button.target", has_text=rotulo).first
+    expect(alvo).to_be_visible()
+    # Objeto fora da tela (câmera no celular): caminha na direção dele tocando no chão.
+    for _ in range(8):
+        campo, caixa = pagina.locator("#field").bounding_box(), alvo.bounding_box()
+        centro = caixa["x"] + caixa["width"] / 2
+        if campo["x"] + 4 <= centro <= campo["x"] + campo["width"] - 4:
+            break
+        borda = campo["x"] + (12 if centro < campo["x"] else campo["width"] - 12)
+        y = campo["y"] + campo["height"] * 0.92
+        pagina.touchscreen.tap(borda, y) if pagina.toque else pagina.mouse.click(borda, y)
+        pagina.wait_for_function("destination === null", timeout=8000)
+    clicar(pagina, alvo)
+    pagina.wait_for_function("destination === null && pending === null", timeout=8000)
+
+
+def av_fala(pagina, trecho):
+    expect(pagina.locator("#speech")).to_contain_text(trecho)
+
+
+def av_carteira(pagina, reais_):
+    expect(pagina.locator("#cash")).to_have_text(re.compile(r"R\$\s" + re.escape(reais_)))
+
+
+def aventura_pedido(ex: Execucao, largura, toque, preco):
+    ctx, p = ex.contexto(largura, toque=toque)
+    av_abrir(p, ex.aventura)
+    expect(p.locator("#quest")).to_have_text("Busque a encomenda na fábrica")
+    av_carteira(p, "30,00")
+    av_fala(p, "fábrica")
+    # Fora de ordem: empório e bistrô antes da fábrica dão indicações, sem cobrar nada.
+    av_usar(p, "Empório")
+    expect(p.locator("#flag")).to_have_text("Empório da Ponte")
+    av_usar(p, "500 g")
+    av_fala(p, "ficou com Clara na fábrica")
+    av_usar(p, "Lia")
+    av_fala(p, "Quando escolher a embalagem")
+    av_usar(p, "Rua")
+    av_usar(p, "Bistrô")
+    av_usar(p, "Bancada")
+    av_fala(p, "Preciso da polpa")
+    assert av_estado(p)["stage"] == 0 and av_estado(p)["saldo"] == 30
+    av_usar(p, "Rua")
+    # Fábrica: examinar o lote e receber a guia M17.
+    av_usar(p, "Fábrica")
+    av_usar(p, "Examinar lote")
+    av_fala(p, "M17")
+    av_usar(p, "Clara")
+    av_fala(p, "lote M17")
+    expect(p.locator("#quest")).to_have_text("Escolha a polpa no empório")
+    av_usar(p, "Rua")
+    # Empório: trocar de embalagem antes de pagar é permitido.
+    av_usar(p, "Empório")
+    outra = "1 kg" if preco == 12 else "500 g"
+    av_usar(p, outra)
+    av_usar(p, "500 g" if preco == 12 else "1 kg")
+    av_fala(p, f"R$ {preco}")
+    av_carteira(p, "30,00")
+    av_usar(p, "Lia")
+    pago = preco - 2
+    av_fala(p, "R$ 2 de desconto")
+    av_carteira(p, f"{30 - pago},00")
+    expect(p.locator("#quest")).to_have_text("Leve a polpa até o liquidificador do bistrô")
+    # Pagamento único: voltar ao caixa mostra o recibo e não cobra de novo.
+    av_usar(p, "Lia")
+    modal = p.locator("#modal")
+    expect(modal).to_be_visible()
+    expect(p.locator("#title")).to_have_text("Nota do empório • M17")
+    expect(p.locator("#lines")).to_contain_text(f"Total pago: R$ {pago},00")
+    assert p.locator("#law").get_attribute("href").startswith("https://www.planalto.gov.br/")
+    expect(p.locator("#caso")).to_have_attribute("href", "casos.html#/caso/DF-12/maracuja")
+    clicar(p, p.locator("#close"))
+    expect(modal).to_be_hidden()
+    av_carteira(p, f"{30 - pago},00")
+    # Retomada: recarregar mantém a etapa, a sala, a embalagem e a carteira.
+    p.reload()
+    expect(p.locator("#flag")).to_have_text("Empório da Ponte")
+    assert av_estado(p) == dict(av_estado(p), stage=3, room="loja", pack=preco, saldo=30 - pago)
+    # Bistrô: preparo em três pulsos, jarra, mesa.
+    av_usar(p, "Rua")
+    av_usar(p, "Bistrô")
+    av_usar(p, "Bancada")
+    expect(p.locator("#quest")).to_have_text("Bata o suco no liquidificador")
+    for _ in range(3):
+        av_usar(p, "Bater")
+    av_fala(p, "Suco pronto")
+    av_usar(p, "Pegar jarra")
+    expect(p.locator("#quest")).to_have_text("Sirva o suco na mesa da janela")
+    sem_rolagem_horizontal(p, f"aventura @ {largura}px")
+    av_usar(p, "Mesa")
+    expect(p.locator("#title")).to_have_text("Pedido entregue")
+    expect(p.locator("#lines")).to_contain_text(f"Seu saldo final: R$ {30 - pago},00")
+    expect(p.locator("#caso")).to_have_attribute("href", "casos.html#/caso/DF-13/maracuja")
+    p.screenshot(path=str(ex.saida / f"aventura-{largura}px-entrega.png"))
+    assert av_estado(p)["stage"] == 7
+    # O link de estudo abre o caso correspondente no caderno.
+    clicar(p, p.locator("#caso"))
+    expect(p.locator("main h1")).to_have_text(POR_ID["DF-13"]["titulo"])
+    expect(p.locator(".lote-painel")).to_contain_text("etapa 3 de 3")
+    p.go_back()
+    expect(p.locator("#title")).to_be_attached()
+    p.wait_for_function("typeof game === 'object' && game.stage === 7")
+    # Novo plantão zera o pedido e devolve a carteira de R$ 30.
+    p.evaluate("panel('Pedido entregue', 'reaberto')")
+    clicar(p, p.locator("#again"))
+    expect(p.locator("#quest")).to_have_text("Busque a encomenda na fábrica")
+    av_carteira(p, "30,00")
+    assert av_estado(p)["room"] == "rua"
+    sem_erros(p)
+    ctx.close()
+
+
+def aventura_controles(ex: Execucao):
+    ctx, p = ex.contexto(1280)
+    av_abrir(p, ex.aventura)
+    # Tab até a porta da fábrica e Enter.
+    for _ in range(20):
+        p.keyboard.press("Tab")
+        if p.evaluate("document.activeElement.classList.contains('target') && document.activeElement.textContent") == "Fábrica":
+            break
+    else:
+        raise AssertionError("porta da fábrica inalcançável pelo teclado")
+    assert p.evaluate("getComputedStyle(document.activeElement).outlineStyle") != "none", "foco sem contorno"
+    p.keyboard.press("Enter")
+    p.wait_for_function("game.room === 'fabrica' && destination === null")
+    # Setas movem; E interage com o objeto mais próximo.
+    x0 = av_estado(p)["x"]
+    p.keyboard.down("ArrowRight")
+    p.wait_for_timeout(500)
+    p.keyboard.up("ArrowRight")
+    assert av_estado(p)["x"] > x0 + 3, "seta para a direita não moveu o personagem"
+    p.keyboard.press("e")  # perto do lote: E examina a etiqueta
+    p.wait_for_function("destination === null && pending === null")
+    expect(p.locator("#speaker")).to_have_text("Etiqueta da caixa")
+    p.keyboard.down("ArrowRight")
+    p.wait_for_function("x > 50")
+    p.keyboard.up("ArrowRight")
+    p.keyboard.press("e")  # perto de Clara: E recebe a guia
+    p.wait_for_function("destination === null && pending === null")
+    assert av_estado(p)["stage"] == 1, "E não entregou a guia com Clara"
+    # Mochila e caderno abrem e fecham com Esc.
+    clicar(p, p.locator("#bag"))
+    expect(p.locator("#lines")).to_contain_text("Guia de retirada do lote M17")
+    p.keyboard.press("Escape")
+    expect(p.locator("#modal")).to_be_hidden()
+    sem_erros(p)
+    ctx.close()
+
+    ctx, p = ex.contexto(390, toque=True)
+    av_abrir(p, ex.aventura)
+    caixa = p.locator("#field").bounding_box()
+    x0 = av_estado(p)["x"]
+    p.touchscreen.tap(caixa["x"] + caixa["width"] * 0.9, caixa["y"] + caixa["height"] * 0.9)
+    p.wait_for_function("destination === null")
+    assert av_estado(p)["x"] > x0 + 3, "toque no chão não moveu o personagem"
+    # Botões ◀ ▶ funcionam com toque contínuo.
+    x1 = av_estado(p)["x"]
+    caixa = p.locator("#left").bounding_box()
+    p.mouse.move(caixa["x"] + 10, caixa["y"] + 10)
+    p.mouse.down()
+    p.wait_for_timeout(500)
+    p.mouse.up()
+    assert av_estado(p)["x"] < x1 - 3, "botão ◀ não moveu o personagem"
+    sem_erros(p)
+    ctx.close()
+
+
+def aventura_armazenamento(ex: Execucao):
+    ctx, p = ex.contexto(390, toque=True)
+    p.add_init_script("""Object.defineProperty(window, 'localStorage', {
+        configurable: true, get() { throw new DOMException('bloqueado', 'SecurityError'); } });""")
+    av_abrir(p, ex.aventura)
+    av_usar(p, "Fábrica")
+    av_usar(p, "Clara")
+    assert av_estado(p)["stage"] == 1
+    sem_erros(p)
+    ctx.close()
+
+    ctx, p = ex.contexto()
+    av_abrir(p, ex.aventura)
+    for bruto in ('{{nao-json', '{"stage":9,"pack":0,"room":"rua"}', '{"stage":3,"pack":0,"room":"loja"}',
+                  '{"stage":2,"pack":15,"room":"loja"}', '{"stage":1,"pack":0,"room":"cofre"}', '[]'):
+        p.evaluate("([k, v]) => localStorage.setItem(k, v)", [CHAVE_AVENTURA, bruto])
+        p.reload()
+        expect(p.locator("#quest")).to_have_text("Busque a encomenda na fábrica")
+        assert av_estado(p)["saldo"] == 30, bruto
+    p.evaluate("([k, v]) => localStorage.setItem(k, v)", [CHAVE_AVENTURA, '{"stage":3,"pack":20,"room":"bistro"}'])
+    p.reload()
+    expect(p.locator("#flag")).to_have_text("Bistrô do Cais")
+    av_carteira(p, "12,00")
+    sem_erros(p)
+    ctx.close()
+
+
+def aventura_telas(ex: Execucao):
+    ctx, p = ex.contexto(390, toque=True, offline=True)
+    pedidos = []
+    p.on("request", lambda r: pedidos.append(r.url))
+    av_abrir(p, ex.aventura)
+    p.wait_for_function("document.getElementById('player').naturalWidth > 0")
+    assert p.evaluate("getComputedStyle(document.getElementById('world')).backgroundImage").startswith('url("data:image/webp')
+    av_usar(p, "Fábrica")
+    av_usar(p, "Clara")
+    externos = [u for u in pedidos if not u.startswith(("file:", "data:"))]
+    assert not externos, f"requisições externas: {externos}"
+    sem_erros(p)
+    ctx.close()
+
+    for largura in (320, 360, 390, 640, 768, 1280):
+        toque = largura < 700
+        ctx, p = ex.contexto(largura, toque=toque)
+        av_abrir(p, ex.aventura)
+        sem_rolagem_horizontal(p, f"aventura rua @ {largura}px")
+        pequenos = p.evaluate("""() => [...document.querySelectorAll('button, .tools a')]
+            .filter(e => e.offsetParent && e.getBoundingClientRect().height < 44).map(e => e.textContent.trim())""")
+        assert not pequenos, f"alvos menores que 44 px @ {largura}px: {pequenos}"
+        av_usar(p, "Empório")
+        sem_rolagem_horizontal(p, f"aventura empório @ {largura}px")
+        if largura in (360, 1280):
+            p.screenshot(path=str(ex.saida / f"aventura-{largura}px-emporio.png"))
+        sem_erros(p)
+        ctx.close()
+
+    ctx, p = ex.contexto(390, toque=True, reduced_motion="reduce")
+    av_abrir(p, ex.aventura)
+    clicar(p, p.locator("button.target", has_text="Empório").first)
+    p.wait_for_timeout(200)
+    assert p.evaluate("document.getAnimations().length") == 0, "animação ativa com movimento reduzido"
+    p.wait_for_function("destination === null && pending === null")
+    sem_erros(p)
+    ctx.close()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--html", default="index.html", help="arquivo HTML a testar (padrão: index.html)")
+    parser.add_argument("--pasta", default=".", help="pasta com index.html e casos.html (padrão: raiz)")
     parser.add_argument("--prefixo", default="/distrito-fiscal/", help="subdiretório do teste HTTP")
     parser.add_argument("--saida", default="saidas-teste", help="pasta para capturas de tela")
     args = parser.parse_args()
-    html = (RAIZ / args.html).resolve() if not Path(args.html).is_absolute() else Path(args.html)
-    if not html.exists():
-        print(f"{html} não existe. Rode python build.py antes.", file=sys.stderr)
-        return 1
+    pasta = Path(args.pasta) if Path(args.pasta).is_absolute() else (RAIZ / args.pasta).resolve()
+    for nome in ("index.html", "casos.html"):
+        if not (pasta / nome).exists():
+            print(f"{pasta / nome} não existe. Rode python build.py antes.", file=sys.stderr)
+            return 1
     saida = (RAIZ / args.saida)
     saida.mkdir(exist_ok=True)
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
-        ex = Execucao(browser, html.as_uri(), saida)
-        print(f"Testando {html} com Chromium {browser.version}")
+        ex = Execucao(browser, (pasta / "casos.html").as_uri(), saida)
+        ex.aventura = (pasta / "index.html").as_uri()
+        print(f"Testando {pasta} com Chromium {browser.version}")
         try:
+            print("— Aventura (index.html)")
+            ex.cenario("aventura: pedido completo no celular, embalagem de R$ 12, fora de ordem e retomada", lambda: aventura_pedido(ex, 390, True, 12))
+            ex.cenario("aventura: pedido completo no computador, embalagem de R$ 20 e novo plantão", lambda: aventura_pedido(ex, 1280, False, 20))
+            ex.cenario("aventura: teclado (Tab, Enter, setas, E) e toque no chão", lambda: aventura_controles(ex))
+            ex.cenario("aventura: armazenamento bloqueado ou inválido", lambda: aventura_armazenamento(ex))
+            ex.cenario("aventura: sem rede, larguras 320–1280 px, alvos de toque e movimento reduzido", lambda: aventura_telas(ex))
+            print("— Caderno de casos (casos.html)")
             ex.cenario("regras de correção e formato brasileiro de valores", lambda: regras_puras(ex))
             ex.cenario("história: celular escolhe Restaurante e passa à missão seguinte", lambda: historia_restaurante(ex))
             ex.cenario("história: lote M17 da fábrica ao restaurante, progresso compartilhado", lambda: historia_lote_m17(ex))
@@ -602,9 +876,10 @@ def main() -> int:
             ex.cenario("localStorage bloqueado", lambda: armazenamento_bloqueado(ex))
             ex.cenario("dados antigos, desconhecidos e inválidos no localStorage", lambda: dados_antigos_e_invalidos(ex))
             ex.cenario("fluxo jogável sem rede (file://)", lambda: sem_rede(ex))
-            ex.cenario(f"HTTP em subdiretório {args.prefixo}, voltar e recarregar", lambda: http_subdiretorio(ex, html, args.prefixo))
             ex.cenario("larguras 320–1280 px (inclui zoom 200%/400%) e alvos de toque", lambda: larguras_e_toque(ex))
             ex.cenario("teclado, foco, rótulos e movimento reduzido", lambda: teclado_e_acessibilidade(ex))
+            print("— Site publicado")
+            ex.cenario(f"HTTP em subdiretório {args.prefixo}: aventura, caderno, links, voltar e recarregar", lambda: http_subdiretorio(ex, pasta, args.prefixo))
         except Exception:
             traceback.print_exc()
             for ctx in browser.contexts:

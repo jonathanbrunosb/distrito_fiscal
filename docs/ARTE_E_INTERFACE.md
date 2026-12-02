@@ -1,5 +1,56 @@
 # Arte e interface
 
+O site tem duas páginas com identidades próximas: a **aventura** (`index.html`, fundo verde-escuro, cena ilustrada) e o **caderno de casos** (`casos.html`, papel creme). As duas usam verde-petróleo, terracota/ocre e tipografia Georgia nos títulos.
+
+## Aventura: "O primeiro pedido"
+
+### Cenas e personagens
+
+| Ativo | Arquivo | Uso |
+|---|---|---|
+| Rua da Ponte | `aventura/assets/rua.webp` (1672×941) | Fachadas da Fábrica, Empório e Bistrô; portas clicáveis |
+| Fábrica de polpas | `fabrica.webp` (724×724) | Clara, lote M17 |
+| Empório da Ponte | `loja.webp` (724×724) | Lia, prateleira com duas embalagens, caixa |
+| Bistrô do Cais | `bistro.webp` (724×724) | Bento, liquidificador, mesa da janela |
+| Jogador (entregador) | `player.webp` | Controlado por toque, mouse e teclado |
+| Clara · expedição | `worker.webp` | Entrega a guia do lote M17 |
+| Lia · empório | `grocer.webp` | Vende a polpa e aplica o desconto no caixa |
+| Bento · cozinha | `chef.webp` | Recebe a polpa e prepara o suco |
+| Rosa · mesa da janela | (sem sprite) | Cliente final; aparece só no diálogo |
+
+Os personagens foram recortados da folha de personagens original. Todas as falas estão em texto no diálogo (`role="status"`), anunciadas por leitores de tela.
+
+### Fluxo e estados (`game.stage`)
+
+| Etapa | Objetivo exibido | O que muda |
+|---|---|---|
+| 0 | Busque a encomenda na fábrica | Carteira R$ 30,00 |
+| 1 | Escolha a polpa no empório | Guia M17 na mochila (Clara) |
+| 2 | Leve sua compra ao caixa | Embalagem escolhida (R$ 12 ou R$ 20); pode trocar |
+| 3 | Leve a polpa até o liquidificador do bistrô | Pagamento único com R$ 2 de desconto na nota; recibo no caderno |
+| 4 | Bata o suco no liquidificador | Polpa na jarra; três pulsos |
+| 5 | Pegue o suco preparado | Suco pronto |
+| 6 | Sirva o suco na mesa da janela | Jarra na mão |
+| 7 | Plantão concluído • recibo no caderno | Entrega; "Novo plantão" reinicia |
+
+Progresso em `localStorage`, chave `distrito-aventura-m17-v1`, formato `{stage, pack, room}`. Valores inválidos ou incoerentes reiniciam o pedido sem erro.
+
+### Consequência fiscal e estudo
+
+- **Recibo do empório:** preço, desconto definitivo na nota, total pago e link para a LC 214/2025 (art. 12). Link "Estudar o caso DF-12" abre `casos.html#/caso/DF-12/maracuja`.
+- **Entrega:** a polpa virou bebida preparada na casa. Link "Estudar o caso DF-13".
+
+### Acessibilidade e controles
+
+- Todo objeto é um botão com nome visível, alcançável por Tab; Enter leva o personagem até ele e executa a ação.
+- Setas/WASD andam; E usa o objeto mais próximo; Esc fecha diálogos (`<dialog>` nativo).
+- Toque no chão para caminhar; ◀ ▶ com toque contínuo. Alvos com pelo menos 44 px.
+- Câmera acompanha o jogador no celular; objetos fora da tela aparecem ao caminhar na direção deles.
+- `prefers-reduced-motion`: sem passo animado, sem pulsos na carteira ou no liquidificador.
+- Testado sem rolagem horizontal em 320, 360, 390, 640, 768 e 1280 px.
+
+## Caderno de casos
+
 ## Identidade visual
 
 | Elemento | Valor | Uso |
@@ -79,11 +130,11 @@ Cada caso declara `documento_modelo`. Tudo é HTML legível; nenhuma informaçã
 
 ## Ativos futuros (não existem no repositório)
 
-Personagens e sprites são evolução opcional. Não referencie arquivos que ainda não existam.
+Não referencie arquivos que ainda não existam. Os quatro personagens da aventura já existem em pose neutra; as variações abaixo são evolução opcional.
 
 | Ativo | Especificação | Fala textual equivalente (obrigatória) |
 |---|---|---|
-| Personagem por papel (caixa, expedição, gerência, controladoria) | Ilustração no estilo do bairro, fundo transparente, WebP até 80 KB | — |
+| Rosa (cliente da mesa da janela) | Mesmo estilo e altura dos demais, WebP com transparência, até 30 KB | — |
 | Pose: apresentação | Olhar ao jogador, documento na mão | "Chegou um caso para você conferir." |
 | Pose: exame de documento | Lupa ou óculos sobre o papel | "Vamos ver o que o documento diz." |
 | Pose: dúvida | Mão no queixo | "Algo não fecha. Vale reler a evidência." |

@@ -38,12 +38,15 @@ jobs:
       - name: Build
         run: python build.py
 
-      - name: index.html versionado corresponde ao código-fonte
+      - name: Páginas versionadas correspondem ao código-fonte
         run: |
-          git diff --exit-code -- index.html || {
-            echo "::error file=index.html::index.html desatualizado. Rode 'python build.py' e versione o resultado."
+          git diff --exit-code -- index.html casos.html || {
+            echo "::error::index.html ou casos.html desatualizado. Rode 'python build.py' e versione o resultado."
             exit 1
           }
+
+      - name: Teste da aventura em ambiente simulado (Node)
+        run: node aventura/teste.cjs
 
       - name: Montar dist/
         run: python scripts/preparar_pages.py
@@ -53,8 +56,8 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m playwright install --with-deps chromium
 
-      - name: Testes de navegador (dist/index.html)
-        run: python verificar.py --html dist/index.html --prefixo /${{ github.event.repository.name }}/
+      - name: "Testes de navegador (dist/: aventura e caderno de casos)"
+        run: python verificar.py --pasta dist --prefixo /${{ github.event.repository.name }}/
 
       - name: Guardar capturas de tela
         if: always()

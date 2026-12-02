@@ -8,23 +8,24 @@
 | Testes de dados e build | `python -m unittest discover -s tests` |
 | Gerar o jogo | `python build.py` |
 | Servir por HTTP | `python -m http.server 8000 --bind 127.0.0.1` e abrir `http://127.0.0.1:8000` |
+| Teste simulado da aventura (opcional, Node) | `node aventura/teste.cjs` |
 | Testes de navegador | `python -m pip install -r requirements-dev.txt`, `python -m playwright install chromium`, `python verificar.py` |
-| Pasta pública | `python scripts/preparar_pages.py` (gera `dist/index.html`) |
+| Pasta pública | `python scripts/preparar_pages.py` (gera `dist/index.html` e `dist/casos.html`) |
 
 Para testar no celular pela rede local, sirva com `--bind 0.0.0.0` e abra `http://<ip-do-computador>:8000` no aparelho, na mesma rede Wi-Fi. Faça isso só em rede confiável e encerre o servidor depois.
 
-`python verificar.py --html dist/index.html --prefixo /<repositorio>/` testa exatamente o arquivo publicado, servido sob o mesmo subdiretório do GitHub Pages.
+`python verificar.py --pasta dist --prefixo /<repositorio>/` testa exatamente as páginas publicadas, servidas sob o mesmo subdiretório do GitHub Pages, incluindo os links entre aventura e caderno.
 
 ## Integração contínua
 
 | Workflow | Gatilho | O que faz |
 |---|---|---|
-| `validar.yml` | Pull request, push na `main`, manual | Checkout limpo → validação → unittest → build → confere se `index.html` versionado corresponde ao código → `dist/` → Playwright com dependências do sistema → `verificar.py` no `dist/index.html`. Guarda capturas por 7 dias. |
-| `pages.yml` | Manual (`workflow_dispatch`), somente na branch padrão | Mesmas verificações, testa `dist/index.html` e publica **apenas `dist/`**. |
+| `validar.yml` | Pull request, push na `main`, manual | Checkout limpo → validação → unittest → build → confere se `index.html` e `casos.html` versionados correspondem ao código → teste Node da aventura → `dist/` → Playwright com dependências do sistema → `verificar.py --pasta dist`. Guarda capturas por 7 dias. |
+| `pages.yml` | Manual (`workflow_dispatch`), somente na branch padrão | Mesmas verificações, testa `dist/` e publica **apenas `dist/`** (`index.html` e `casos.html`). |
 
 No `pages.yml`, o padrão é nenhuma permissão. O job de build tem só `contents: read`. Apenas o job `publicar` recebe `pages: write` e `id-token: write`, no ambiente `github-pages`. A concorrência `pages` impede dois deploys simultâneos sem cancelar um deploy em andamento.
 
-Se `index.html` estiver desatualizado, a validação falha com instrução para rodar `python build.py` e versionar o resultado.
+Se `index.html` ou `casos.html` estiver desatualizado, a validação falha com instrução para rodar `python build.py` e versionar o resultado.
 
 ## Primeira publicação
 

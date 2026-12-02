@@ -1,5 +1,9 @@
 'use strict';
+// Endereços da edição de casos (#/caso/..., #/trilha/...) seguem para o Caderno de casos.
+if(typeof location!=='undefined'&&/^#\/(caso|trilha|percurso|caderno|setores)\b/.test(location.hash))location.replace('casos.html'+location.hash);
 const $ = id => document.getElementById(id);
+const nbsp=t=>String(t).replace(/R\$ /g,'R$\u00a0');
+const calmo=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const art=JSON.parse($('assets').textContent);
 const world=$('world'),field=$('field'),player=$('player');
 const scenes=['rua','fabrica','loja','bistro'];
@@ -15,7 +19,7 @@ const objectives=['Busque a encomenda na fábrica','Escolha a polpa no empório'
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const balance=()=>30-(game.stage>=3?game.pack-2:0);
 function save(){try{localStorage.setItem(key,JSON.stringify(game));}catch{}}
-function say(who,line){$('speaker').textContent=who;$('speech').textContent=line;}
+function say(who,line){$('speaker').textContent=who;$('speech').textContent=nbsp(line);}
 function advance(n){game.stage=n;save();draw();}
 function enter(room,spawn=50){game.room=room;x=spawn;y=88;pending=destination=null;held.clear();save();draw();say(names[scenes.indexOf(room)],({rua:'A fábrica, o empório e o bistrô ficam nesta rua. Pode explorar.',fabrica:'Clara organiza os pedidos junto ao balcão de expedição.',loja:'Lia arrumou as polpas na prateleira. Hoje cada embalagem sai com R$ 2 de desconto no caixa.',bistro:'Bento aponta para a bancada. A mesa da janela já fez o pedido.'})[room]);}
 function spot(id,label,at,top,action,prop=''){spots.push({id,label,at,top,action,prop});}
@@ -30,16 +34,16 @@ function choose(price){
 function checkout(){
  if(game.stage<2)return say('Lia • caixa','Quando escolher a embalagem, traga a polpa até aqui.');
  if(game.stage>=3)return receipt();
- advance(3);$('cash').animate?.([{opacity:.3},{opacity:1}],550);say('Lia • caixa','Pronto! A etiqueta marcava '+money(game.pack)+'. Dei R$ 2 de desconto nesta venda e registrei na nota. Você pagou '+money(game.pack-2)+'. O bistrô fica à direita.');
+ advance(3);if(!calmo())$('cash').animate?.([{opacity:.3},{opacity:1}],550);say('Lia • caixa','Pronto! A etiqueta marcava '+money(game.pack)+'. Dei R$ 2 de desconto nesta venda e registrei na nota. Você pagou '+money(game.pack-2)+'. O bistrô fica à direita.');
 }
 function blend(){
  if(game.stage<3)return say('Bento • cozinha','A bancada está pronta. Preciso da polpa comprada no empório.');
  if(game.stage===3){advance(4);return say('Bento • cozinha','Polpa na jarra! Acione o liquidificador para bater com água.');}
- if(game.stage===4){drink++;const prop=$('objects').querySelector?.('.prop');prop?.animate?.([{rotate:'-8deg'},{rotate:'8deg'},{rotate:'0deg'}],250);if(drink<3)return say('Bento • cozinha',drink===1?'A polpa começou a se soltar. Mais um pulso!':'Quase pronto. Bata mais uma vez para misturar.');advance(5);return say('Bento • cozinha','Suco pronto! Pegue a jarra e leve até a mesa da janela.');}
+ if(game.stage===4){drink++;const prop=$('objects').querySelector?.('.prop');if(!calmo())prop?.animate?.([{rotate:'-8deg'},{rotate:'8deg'},{rotate:'0deg'}],250);if(drink<3)return say('Bento • cozinha',drink===1?'A polpa começou a se soltar. Mais um pulso!':'Quase pronto. Bata mais uma vez para misturar.');advance(5);return say('Bento • cozinha','Suco pronto! Pegue a jarra e leve até a mesa da janela.');}
  if(game.stage===5){advance(6);return say('Na sua mochila','Você está com a jarra. A cliente espera na mesa da janela.');}
  say('Bento • cozinha','A cozinha agradece a entrega!');
 }
-function serve(){if(game.stage!==6)return say('Rosa • mesa da janela',game.stage===7?'O suco ficou ótimo. Obrigada!':'Um suco de maracujá feito aqui, por favor.');advance(7);say('Rosa • mesa da janela','Que cheiro bom! Você trouxe o lote da fábrica, passou pelo empório e me serviu o suco. Obrigada!');panel('Pedido entregue','Mesa da janela • suco de maracujá\n\nVocê acompanhou o lote M17 até a mesa. No empório, o desconto de R$ 2 foi registrado na compra. No bistrô, a polpa virou uma bebida preparada na casa.\n\nSeu saldo final: '+money(balance())+'. O recibo ficou no caderno.');}
+function serve(){if(game.stage!==6)return say('Rosa • mesa da janela',game.stage===7?'O suco ficou ótimo. Obrigada!':'Um suco de maracujá feito aqui, por favor.');advance(7);say('Rosa • mesa da janela','Que cheiro bom! Você trouxe o lote da fábrica, passou pelo empório e me serviu o suco. Obrigada!');panel('Pedido entregue','Mesa da janela • suco de maracujá\n\nVocê acompanhou o lote M17 até a mesa. No empório, o desconto de R$ 2 foi registrado na compra. No bistrô, a polpa virou uma bebida preparada na casa.\n\nSeu saldo final: '+money(balance())+'. O recibo ficou no caderno.',false,'DF-13');}
 function draw(){
  spots=[];$('objects').replaceChildren();const room=game.room;
  world.classList.toggle('inside',room!=='rua');world.style.backgroundImage='url("'+art[room]+'")';
@@ -66,8 +70,9 @@ window.addEventListener('keydown',e=>{if($('modal').open)return;if(keys[e.key]){
 window.addEventListener('keyup',e=>held.delete(keys[e.key]));window.addEventListener('blur',()=>held.clear());
 for(const dir of ['left','right']){const b=$(dir);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.add(dir);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>held.delete(dir);}
 $('act').onclick=interact;
-function panel(title,text,source=false){held.clear();destination=pending=null;$('title').textContent=title;$('lines').textContent=text;$('law').hidden=!source;$('again').hidden=game.stage!==7;if(!$('modal').open)$('modal').showModal();}
-function receipt(){panel('Nota do empório • M17','1 embalagem de polpa: '+money(game.pack)+'\nDesconto definitivo na nota: − R$ 2,00\nTotal pago: '+money(game.pack-2)+'\n\nNeste exemplo simplificado, sem outros ajustes, o desconto registrado na nota, independente de evento futuro, reduz a base da operação para '+money(game.pack-2)+'.',true);}
+const estudos={'DF-12':'Estudar o caso DF-12: o desconto no balcão','DF-13':'Estudar o caso DF-13: o suco da casa'};
+function panel(title,text,source=false,caso=''){held.clear();destination=pending=null;$('title').textContent=title;$('lines').textContent=nbsp(text);$('law').hidden=!source;const c=$('caso');c.hidden=!caso;if(caso){c.textContent=estudos[caso];c.href='casos.html#/caso/'+caso+'/maracuja';}$('again').hidden=game.stage!==7;if(!$('modal').open)$('modal').showModal();}
+function receipt(){panel('Nota do empório • M17','1 embalagem de polpa: '+money(game.pack)+'\nDesconto definitivo na nota: − R$ 2,00\nTotal pago: '+money(game.pack-2)+'\n\nNeste exemplo simplificado, sem outros ajustes, o desconto registrado na nota, independente de evento futuro, reduz a base da operação para '+money(game.pack-2)+'.',true,'DF-12');}
 $('law').href='https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm';
 $('book').onclick=()=>game.stage>=3?receipt():panel('Caderno de entregas','Pedido de Bento • lote M17\n\n'+objectives[game.stage]+'. O recibo aparece aqui depois da compra.');
 $('bag').onclick=()=>panel('Sua mochila',(['Carteira com R$ 30. Bento deixou um pedido na fábrica.','Guia de retirada do lote M17.', 'Guia M17 e polpa reservada para o caixa.','Polpa de maracujá paga • M17.','Guia M17. A polpa já está no liquidificador.','Guia M17. A jarra espera na bancada.','Jarra de suco fresco para a mesa da janela.','Comprovante da entrega à mesa da janela.'])[game.stage]+'\n\nCarteira: '+money(balance()));

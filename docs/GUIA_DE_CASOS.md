@@ -1,6 +1,34 @@
-# Guia de casos
+# Guia de casos e missões
 
-Como incluir, alterar e revisar casos sem quebrar gabaritos, fontes nem o progresso dos jogadores.
+Como incluir missões na aventura e casos no caderno sem quebrar gabaritos, fontes nem o progresso dos jogadores.
+
+## Missões da aventura
+
+A unidade de desenvolvimento é uma **atividade no mundo**, não uma pergunta. Para cada missão, preencha:
+
+| Campo | Exemplo do pedido atual |
+|---|---|
+| Quem precisa de ajuda | Bento, que encomendou polpa para o suco |
+| Objeto que muda de mãos | Guia do lote M17 → embalagem de polpa → jarra de suco |
+| O que o jogador faz com ele | Busca na fábrica, escolhe uma entre duas embalagens, paga no caixa, bate no liquidificador, serve |
+| O que muda no mundo | Carteira (R$ 30 → R$ 20 ou R$ 12), mochila, objetivo, falas, recibo no caderno |
+| Consequência fiscal | Desconto definitivo registrado na nota reduz a base (DF-12); bebida preparada na casa (DF-13) |
+| Caso de estudo | Link do recibo ou da entrega para `casos.html#/caso/<ID>/...` |
+
+Regras da diretriz (`aventura/PROMPT_CLAUDE_CODE.md`):
+
+- Não reconverter o percurso em formulário, grade de questões ou prova. O jogador alcança o objeto para usá-lo.
+- O jogador pode voltar à rua, visitar locais fora de ordem e recebe indicações naturais dos personagens.
+- Preservar retomada, valores da carteira, pagamento único e controles por toque e teclado.
+- Renderizar valores e fontes pela interface. Revisar a regra na redação vigente **antes** de criar um efeito tributário novo.
+- Aprovar cada cena jogando-a, com testes de início, interação, saída, retorno e consequência visível (`verificar.py` e `aventura/teste.cjs`).
+
+### Próximas missões (backlog, não implementadas)
+
+| Missão | Atividade no mundo | Material do caderno | Pendência antes de implementar |
+|---|---|---|---|
+| Troca no empório | O jogador traz o produto ao balcão, Lia localiza a nota e o estorno aparece na carteira | Backlog "Devolução em loja"; DF-12 e DF-17 para contraste | Confirmar na redação vigente da LC 214/2025 o tratamento da devolução e o documento que a comprova |
+| Lote na expedição | O jogador identifica uma embalagem pelo lote, confere a etiqueta e leva a peça à expedição | DF-11 (ficha técnica e nomenclatura para a NCM) | Nenhuma regra nova: reutiliza o gabarito verificado de DF-11; definir a cena e os objetos |
 
 ## Contrato de um caso (`casos.json`)
 

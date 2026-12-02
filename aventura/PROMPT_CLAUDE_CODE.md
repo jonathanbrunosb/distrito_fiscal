@@ -1,3 +1,5 @@
+> **Nota de integração (02/12/2026).** Neste repositório a aventura fica em `aventura/` e o `build.py` da raiz gera `index.html` (aventura) e `casos.html` (caderno com os 19 casos da edição anterior). Comandos na raiz: `python build.py`, `node aventura/teste.cjs` e `python verificar.py`. O texto abaixo é a diretriz original do pacote.
+
 # Distrito Fiscal • diretriz de construção
 Abra o index.html e jogue o primeiro pedido antes de editar. Este repositório implementa uma aventura 2D com personagem controlável, câmera, caminhada por toque, portas, interiores, personagens ilustrados, objetos, carteira, mochila e recibo. O percurso de referência começa na rua e termina na mesa do bistrô.
 

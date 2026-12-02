@@ -209,7 +209,7 @@
   const app = document.getElementById('app');
   function nova(titulo) {
     app.replaceChildren();
-    document.title = titulo ? titulo + ' · Distrito Fiscal' : 'Distrito Fiscal · Caderno de campo';
+    document.title = titulo ? titulo + ' · Distrito Fiscal' : 'Distrito Fiscal · Caderno de casos';
     for (const a of document.querySelectorAll('.topo nav a')) a.removeAttribute('aria-current');
   }
   function marcarNav(rota) {
@@ -235,7 +235,8 @@
       el('div', null,
         el('small', { class: 'kicker', text: 'Caderno de campo · Recife e Olinda' }), h1,
         el('p', { text: 'Assuma o caixa de uma loja, libere um lote na fábrica ou feche a conta do salão. Cada caso traz um documento, uma decisão e a fonte para conferir.' }),
-        el('p', { class: 'sub', text: geral.resolvidos + ' de ' + geral.total + ' casos resolvidos neste aparelho.' })),
+        el('p', { class: 'sub', text: geral.resolvidos + ' de ' + geral.total + ' casos resolvidos neste aparelho.' }),
+        el('p', null, 'Prefere andar pelo bairro? ', link('Jogue a aventura do lote M17', 'index.html'), '.')),
       el('figure', null, arte)));
 
     const k = campanhas[0];

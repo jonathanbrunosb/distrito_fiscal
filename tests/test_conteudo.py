@@ -204,12 +204,38 @@ class Build(unittest.TestCase):
         import build
         self.assertEqual(build.compilar()[0], build.compilar()[0])
 
-    def test_index_versionado_esta_atualizado(self):
+    def test_paginas_versionadas_estao_atualizadas(self):
         import build
-        atual = (RAIZ / "index.html").read_bytes()
-        self.assertEqual(atual, build.compilar()[0].encode("utf-8"),
-                         "index.html está desatualizado: rode python build.py")
+        saidas, _ = build.paginas()
+        self.assertEqual(sorted(saidas), sorted(build.PAGINAS))
+        for nome, html in saidas.items():
+            atual = (RAIZ / nome).read_bytes()
+            self.assertEqual(atual, html.encode("utf-8"), f"{nome} está desatualizado: rode python build.py")
 
+    def test_aventura_embute_cenarios_personagens_e_links(self):
+        import build
+        html = build.compilar_aventura()
+        self.assertNotRegex(html, r"__(ASSETS|GAME|VERSAO)__")
+        self.assertEqual(html.count("data:image/webp;base64,"), len(build.ASSETS_AVENTURA))
+        self.assertEqual(html.count("</script>"), 2)
+        self.assertNotIn("fetch(", html)
+        self.assertIn('href="casos.html"', html)
+        assets = re.search(r'<script id="assets" type="application/json">(.*?)</script>', html, re.S).group(1)
+        self.assertNotIn("<", assets)
+        self.assertEqual(sorted(json.loads(assets)), sorted(build.ASSETS_AVENTURA))
+
+    def test_aventura_mantem_fluxo_e_valores_do_pedido(self):
+        js = (RAIZ / "aventura" / "jogo.js").read_text(encoding="utf-8")
+        # Carteira de R$ 30, duas embalagens (R$ 12 e R$ 20), desconto de R$ 2 no caixa.
+        self.assertIn("const balance=()=>30-(game.stage>=3?game.pack-2:0);", js)
+        self.assertIn("choose(12)", js)
+        self.assertIn("choose(20)", js)
+        self.assertIn("'distrito-aventura-m17-v1'", js)
+        for cena in ("rua", "fabrica", "loja", "bistro"):
+            self.assertIn(f"'{cena}'", js)
+        # Links de estudo apontam para casos existentes.
+        for cid in re.findall(r"'(DF-\d{2})':'Estudar", js):
+            self.assertTrue((RAIZ / "casos.json").read_text(encoding="utf-8").count(f'"{cid}"'), cid)
 
 if __name__ == "__main__":
     unittest.main()
