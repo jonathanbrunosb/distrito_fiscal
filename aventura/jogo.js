@@ -17,7 +17,8 @@ const key='distrito-aventura-m17-v1';
 // du: mesma sequência para a caixa M16 (crédito já usado), disponível depois de concluir a M14.
 // dw: mesma sequência para a caixa M18 (débito extinto por compensação), disponível depois da M16.
 // dx: mesma sequência para a caixa M20 (débito extinto por pagamento), disponível depois da M18.
-function fresh(){return {stage:0,pack:0,room:'rua',exp:0,docs:0,tr:0,dv:0,du:0,dw:0,dx:0};}
+// dy: mesma sequência para a caixa M22 (débito recolhido pelo adquirente), disponível depois da M20.
+function fresh(){return {stage:0,pack:0,room:'rua',exp:0,docs:0,tr:0,dv:0,du:0,dw:0,dx:0,dy:0};}
 function restore(){
  try{const s=JSON.parse(localStorage.getItem(key));if(s&&Number.isInteger(s.stage)&&s.stage>=0&&s.stage<=7&&scenes.includes(s.room)&&[0,12,20].includes(s.pack)&&(s.stage<2?s.pack===0:s.pack>0)){
   const exp=s.stage>=1?4:(Number.isInteger(s.exp)&&s.exp>=0&&s.exp<=3?s.exp:0);
@@ -28,7 +29,8 @@ function restore(){
   const du=dv===5&&Number.isInteger(s.du)&&s.du>=0&&s.du<=5?s.du:0;
   const dw=du===5&&Number.isInteger(s.dw)&&s.dw>=0&&s.dw<=5?s.dw:0;
   const dx=dw===5&&Number.isInteger(s.dx)&&s.dx>=0&&s.dx<=5?s.dx:0;
-  return {stage:s.stage,pack:s.pack,room:s.room,exp,docs,tr,dv,du,dw,dx};}}catch{}
+  const dy=dx===5&&Number.isInteger(s.dy)&&s.dy>=0&&s.dy<=5?s.dy:0;
+  return {stage:s.stage,pack:s.pack,room:s.room,exp,docs,tr,dv,du,dw,dx,dy};}}catch{}
  return fresh();
 }
 let game=restore(),pending=null,destination=null,spots=[],x=48,y=86,face=1,last=0,held=new Set(),drink=0;
@@ -89,6 +91,7 @@ function mochilaExpedicao(){
 // M16: débito extinto no split payment e crédito do empório já apropriado e usado.
 // M18: débito extinto por compensação e crédito do empório apropriado e ainda não usado.
 // M20: débito extinto por pagamento e crédito do empório apropriado e ainda não usado.
+// M22: débito recolhido pelo próprio empório (art. 36) e crédito do empório já apropriado e usado (art. 487, I, b).
 const DEVOL={
  dv:{id:'avaria',lote:'M14',qtd:10,valor:80,caso:'DF-14',rotulo:'Caixa avariada',
   pegar:'Esta caixa do lote M14 chegou da fábrica ontem e as polpas descongelaram no caminho. Antes de devolver, traga a caixa ao caixa: a nota de devolução sai daqui.',
@@ -109,13 +112,19 @@ const DEVOL={
   resumo:'Empório (comprou): crédito apropriado e ainda não usado → estornado\nFábrica (vendeu): débito extinto por compensação → crédito restabelecido, com a data original',
   compara:' Compare: no M14 o débito não estava extinto; no M16 foi extinto no split payment.'},
  dx:{id:'avaria20',lote:'M20',qtd:8,valor:64,caso:'DF-15',rotulo:'Caixa M20 avariada',
-  pegar:'A última caixa com problema: o lote M20 também descongelou. Dessa compra o crédito já foi apropriado, mas ainda não foi usado. A nota de devolução sai daqui do caixa.',
+  pegar:'A quarta caixa com problema: o lote M20 também descongelou. Dessa compra o crédito já foi apropriado, mas ainda não foi usado. A nota de devolução sai daqui do caixa.',
   lia:'o crédito da compra do M20 já tinha sido apropriado, mas ainda não tinha sido usado, então ele é estornado.',
   fabrica:'Na apuração da fábrica, que vendeu: o débito daquela venda foi extinto por pagamento da própria fábrica. Por isso a fábrica apropria um crédito (art. 57, § 2º, II, b, 3). É uma apropriação, não um restabelecimento: a data original só é preservada no restabelecimento (§ 5º), e o prazo de 5 anos conta do período seguinte ao da apropriação (art. 54).',
   resumo:'Empório (comprou): crédito apropriado e ainda não usado → estornado\nFábrica (vendeu): débito extinto por pagamento → apropria crédito',
-  compara:' Compare com o M18: lá o débito foi compensado e o crédito da fábrica foi restabelecido com a data original.'}
+  compara:' Compare com o M18: lá o débito foi compensado e o crédito da fábrica foi restabelecido com a data original.'},
+ dy:{id:'avaria22',lote:'M22',qtd:6,valor:48,caso:'DF-04',rotulo:'Caixa M22 avariada',
+  pegar:'A última caixa com problema: o lote M22. Essa compra foi paga por um meio que não permitia o split payment, então o próprio empório recolheu o IBS da operação. O crédito dela já foi usado. A nota de devolução sai daqui do caixa.',
+  lia:'o crédito da compra do M22 já tinha sido apropriado e usado, então a devolução gera um débito no mesmo valor na apuração do empório.',
+  fabrica:'Na apuração da fábrica, que vendeu: o débito daquela venda foi extinto pelo recolhimento do próprio empório, que pagou por um meio sem split payment (regulamento do IBS, art. 26, IV, e art. 36). Por isso a fábrica registra um crédito a apropriar, apropriado à medida que o débito novo do empório for extinto (art. 487, I, b).',
+  resumo:'Empório (comprou): crédito já apropriado e usado → débito no mesmo valor\nFábrica (vendeu): débito recolhido pelo empório → crédito a apropriar, à medida que o débito novo do empório for extinto',
+  compara:' Compare com o M16: lá houve split payment e a fábrica recebe transferência.'}
 };
-function devAtiva(){if(game.stage<1)return null;if(game.dv<5)return 'dv';if(game.du<5)return 'du';if(game.dw<5)return 'dw';if(game.dx<5)return 'dx';return null;}
+function devAtiva(){if(game.stage<1)return null;if(game.dv<5)return 'dv';if(game.du<5)return 'du';if(game.dw<5)return 'dw';if(game.dx<5)return 'dx';if(game.dy<5)return 'dy';return null;}
 function pegarAvaria(){
  const k=devAtiva();if(!k||game[k]!==0)return;
  game[k]=1;save();draw();say('Lia • empório',DEVOL[k].pegar);
@@ -203,7 +212,7 @@ const LEI={href:'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.
 const CGIBS={href:'https://cgibs.gov.br/regulamentos',texto:'Consultar os regulamentos do IBS (CGIBS) ↗'};
 const LEI_TROCA={href:LEI.href,texto:'Consultar a LC 214/2025 • arts. 12, 17 e 47 ↗'};
 const NCM={href:'https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias/download-ncm-nomenclatura-comum-do-mercosul',texto:'Consultar a NCM na Receita Federal ↗'};
-function panel(title,text,fonte=null,caso=''){held.clear();destination=pending=null;$('entregar').hidden=true;$('outra').hidden=true;$('outra2').hidden=true;$('outra3').hidden=true;$('outra4').hidden=true;$('title').textContent=title;$('lines').textContent=nbsp(text);const l=$('law');l.hidden=!fonte;if(fonte){l.href=fonte.href;l.textContent=fonte.texto;}const c=$('caso');c.hidden=!caso;if(caso){c.textContent=estudos[caso];c.href='casos.html#/caso/'+caso+'/'+({'DF-14':'fabrica','DF-15':'fabrica','DF-04':'financas-energia'}[caso]||'maracuja');}$('again').hidden=game.stage!==7;if(!$('modal').open)$('modal').showModal();}
+function panel(title,text,fonte=null,caso=''){held.clear();destination=pending=null;$('entregar').hidden=true;$('outra').hidden=true;$('outra2').hidden=true;$('outra3').hidden=true;$('outra4').hidden=true;$('outra5').hidden=true;$('title').textContent=title;$('lines').textContent=nbsp(text);const l=$('law');l.hidden=!fonte;if(fonte){l.href=fonte.href;l.textContent=fonte.texto;}const c=$('caso');c.hidden=!caso;if(caso){c.textContent=estudos[caso];c.href='casos.html#/caso/'+caso+'/'+({'DF-14':'fabrica','DF-15':'fabrica','DF-04':'financas-energia'}[caso]||'maracuja');}$('again').hidden=game.stage!==7;if(!$('modal').open)$('modal').showModal();}
 function trocar(){
  if(game.stage!==3||game.tr!==2)return;
  const antes=game.pack,depois=32-antes;game.pack=depois;game.tr=4;save();draw();
@@ -216,8 +225,8 @@ function notaTroca(){const antes=32-game.pack,depois=game.pack;
 function receipt(){if(game.tr===4)return notaTroca();const entregar=game.stage===3&&game.tr===2;panel('Nota do empório • M17','1 embalagem de polpa: '+money(game.pack)+'\nDesconto definitivo na nota: − R$ 2,00\nTotal pago: '+money(game.pack-2)+'\n\nNeste exemplo simplificado, sem outros ajustes, o desconto registrado na nota, independente de evento futuro, reduz a base da operação para '+money(game.pack-2)+'.',LEI,'DF-12');$('entregar').hidden=!entregar;}
 function etiqueta(){panel('Etiqueta do lote M17','Caixa M17 • polpa de maracujá congelada\n\nA etiqueta dizia só “Maracujá do bairro”. Para conferir a NCM antes da nota, a Clara usou a ficha técnica, com composição e processo, e as descrições e notas da nomenclatura. Marca, preço ou endereço do comprador não classificam a mercadoria.\n\nA caixa embarcou na doca e a guia M17 está na sua mochila.',NCM,'DF-11');}
 $('outra').onclick=()=>devolucao('dv');
-$('outra2').onclick=()=>devolucao('du');$('outra3').onclick=()=>devolucao('dw');$('outra4').onclick=()=>devolucao('dx');
-$('book').onclick=()=>{caderno();if(game.dv>=2)$('outra').hidden=false;if(game.du>=2)$('outra2').hidden=false;if(game.dw>=2)$('outra3').hidden=false;if(game.dx>=2)$('outra4').hidden=false;};
+$('outra2').onclick=()=>devolucao('du');$('outra3').onclick=()=>devolucao('dw');$('outra4').onclick=()=>devolucao('dx');$('outra5').onclick=()=>devolucao('dy');
+$('book').onclick=()=>{caderno();if(game.dv>=2)$('outra').hidden=false;if(game.du>=2)$('outra2').hidden=false;if(game.dw>=2)$('outra3').hidden=false;if(game.dx>=2)$('outra4').hidden=false;if(game.dy>=2)$('outra5').hidden=false;};
 const caderno=()=>game.stage>=3?receipt():game.stage>=1?etiqueta():panel('Caderno de entregas','Pedido de Bento • lote M17\n\n'+objetivo()+'. A etiqueta conferida e o recibo aparecem aqui.');
 $('bag').onclick=()=>panel('Sua mochila',([mochilaExpedicao(),'Guia de retirada do lote M17.', 'Guia M17 e polpa reservada para o caixa.',(game.tr===1?'Polpa de '+tamanho(game.pack)+' paga e a embalagem de '+tamanho(32-game.pack)+' que você quer trocar.':game.tr===2?'Polpa de '+tamanho(game.pack)+' paga e a outra embalagem. A nota da compra está no caderno.':game.tr===4?'Polpa de '+tamanho(game.pack)+', trocada no empório • M17.':'Polpa de maracujá paga • M17.'),'Guia M17. A polpa já está no liquidificador.','Guia M17. A jarra espera na bancada.','Jarra de suco fresco para a mesa da janela.','Comprovante da entrega à mesa da janela.'])[game.stage]+(()=>{const k=devAtiva();if(!k)return '';const l=DEVOL[k].lote;return ['','\nCaixa avariada do lote '+l+': falta a nota de devolução, que a Lia emite.','\nCaixa avariada do '+l+' e a nota de devolução, para a Clara.','\nComprovante da fábrica ('+l+'), para a Lia ajustar o empório.','\nNota de devolução e comprovante do '+l+', para o arquivo de notas.',''][game[k]];})()+'\n\nCarteira: '+money(balance()));
 $('entregar').onclick=trocar;
