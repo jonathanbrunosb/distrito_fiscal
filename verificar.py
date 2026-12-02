@@ -767,18 +767,19 @@ def aventura_controles(ex: Execucao):
     p.keyboard.press("Enter")
     p.wait_for_function("game.room === 'fabrica' && destination === null")
     # Setas movem; E interage com o objeto mais próximo.
-    x0 = av_estado(p)["x"]
+    # Espera por posição, não por tempo: a velocidade por quadro varia entre máquinas.
     p.keyboard.down("ArrowRight")
-    p.wait_for_timeout(500)
+    p.wait_for_function("x > 20", timeout=5000)
     p.keyboard.up("ArrowRight")
-    assert av_estado(p)["x"] > x0 + 3, "seta para a direita não moveu o personagem"
-    p.keyboard.press("e")  # perto da Clara: E conversa com ela
+    assert 20 < av_estado(p)["x"] < 34, f"posição inesperada: {av_estado(p)['x']}"
+    p.keyboard.press("e")  # perto da Clara (x=28): E conversa com ela
     p.wait_for_function("destination === null && pending === null")
     expect(p.locator("#speaker")).to_have_text("Clara • expedição")
     p.keyboard.down("ArrowRight")
-    p.wait_for_function("x > 57")
+    p.wait_for_function("x > 55")
     p.keyboard.up("ArrowRight")
-    p.keyboard.press("e")  # perto da caixa M17: E pega a caixa
+    assert av_estado(p)["x"] < 67, f"posição inesperada: {av_estado(p)['x']}"
+    p.keyboard.press("e")  # perto da caixa M17 (x=60): E pega a caixa
     p.wait_for_function("destination === null && pending === null")
     assert p.evaluate("game.exp") == 1, "E não pegou a caixa do lote M17"
     # Mochila e caderno abrem e fecham com Esc.
