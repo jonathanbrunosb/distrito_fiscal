@@ -19,23 +19,67 @@ const world=$('world'),field=$('field'),player=$('player');
 const scenes=['rua','fabrica','loja','bistro'];
 const names=['Rua da Ponte','Fábrica de polpas','Empório da Ponte','Bistrô do Cais'];
 const key='distrito-aventura-m17-v1';
-function fresh(){return {stage:0,pack:0,room:'rua'};}
+// exp: missão da expedição (0 achar a caixa M17, 1 levar à Clara, 2 trazer documentos, 3 levar à doca, 4 despachada).
+// docs: documentos em mãos (1 ficha técnica, 2 tabela de nomenclatura). Saves sem esses campos continuam válidos.
+function fresh(){return {stage:0,pack:0,room:'rua',exp:0,docs:0};}
 function restore(){
- try{const s=JSON.parse(localStorage.getItem(key));if(s&&Number.isInteger(s.stage)&&s.stage>=0&&s.stage<=7&&scenes.includes(s.room)&&[0,12,20].includes(s.pack)&&(s.stage<2?s.pack===0:s.pack>0))return s;}catch{}
+ try{const s=JSON.parse(localStorage.getItem(key));if(s&&Number.isInteger(s.stage)&&s.stage>=0&&s.stage<=7&&scenes.includes(s.room)&&[0,12,20].includes(s.pack)&&(s.stage<2?s.pack===0:s.pack>0)){
+  const exp=s.stage>=1?4:(Number.isInteger(s.exp)&&s.exp>=0&&s.exp<=3?s.exp:0);
+  const docs=exp<3&&Number.isInteger(s.docs)&&s.docs>=0&&s.docs<=3?s.docs:0;
+  return {stage:s.stage,pack:s.pack,room:s.room,exp,docs};}}catch{}
  return fresh();
 }
 let game=restore(),pending=null,destination=null,spots=[],x=48,y=86,face=1,last=0,held=new Set(),drink=0;
+const objetivosExpedicao=['Busque a encomenda na fábrica','Leve a caixa M17 ao balcão da Clara','Traga a ficha técnica e a tabela de nomenclatura','Leve a caixa etiquetada à doca de expedição'];
+const nDocs=()=>(game.docs&1)+(game.docs>>1&1);
+function objetivo(){if(game.stage>0)return objectives[game.stage];return objetivosExpedicao[game.exp]+(game.exp===2?' ('+nDocs()+'/2)':'');}
 const objectives=['Busque a encomenda na fábrica','Escolha a polpa no empório','Leve sua compra ao caixa','Leve a polpa até o liquidificador do bistrô','Bata o suco no liquidificador','Pegue o suco preparado','Sirva o suco na mesa da janela','Plantão concluído • recibo no caderno'];
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const balance=()=>30-(game.stage>=3?game.pack-2:0);
 function save(){try{localStorage.setItem(key,JSON.stringify(game));}catch{}}
 function say(who,line){$('speaker').textContent=who;$('speech').textContent=nbsp(line);}
 function advance(n){game.stage=n;save();draw();}
-function enter(room,spawn=50){game.room=room;x=spawn;y=88;pending=destination=null;held.clear();save();draw();say(names[scenes.indexOf(room)],({rua:'A fábrica, o empório e o bistrô ficam nesta rua. Pode explorar.',fabrica:'Clara organiza os pedidos junto ao balcão de expedição.',loja:'Lia arrumou as polpas na prateleira. Hoje cada embalagem sai com R$ 2 de desconto no caixa.',bistro:'Bento aponta para a bancada. A mesa da janela já fez o pedido.'})[room]);}
+function enter(room,spawn=50){game.room=room;x=spawn;y=88;pending=destination=null;held.clear();save();draw();say(names[scenes.indexOf(room)],({rua:'A fábrica, o empório e o bistrô ficam nesta rua. Pode explorar.',fabrica:'Clara confere os lotes no balcão de expedição. O pallet tem caixas de vários lotes.',loja:'Lia arrumou as polpas na prateleira. Hoje cada embalagem sai com R$ 2 de desconto no caixa.',bistro:'Bento aponta para a bancada. A mesa da janela já fez o pedido.'})[room]);}
 function spot(id,label,at,top,action,prop=''){spots.push({id,label,at,top,action,prop});}
 function npc(asset,at,top){const img=document.createElement('img');img.className='sprite';img.alt='';img.src=art[asset];img.style.left=at+'%';img.style.top=top+'%';$('objects').append(img);}
 function doors(){[['fabrica','Fábrica',19],['loja','Empório',50],['bistro','Bistrô',83]].forEach(([room,label,at])=>spot(room,label,at,65,()=>enter(room,15)));}
 function exitDoor(){const at={fabrica:19,loja:50,bistro:83}[game.room];spot('exit','← Rua',10,91,()=>enter('rua',at));}
+// Missão da expedição: achar a caixa pelo lote, conferir a etiqueta, reunir as evidências e despachar.
+function caixa(lote){
+ if(lote!=='M17')return say('Etiqueta da caixa',{M15:'Lote M15 • polpa de goiaba. Destino: Mercado do Cais. Não é o pedido do Bento.',M19:'Lote M19 • polpa de caju. Aguardando a qualidade. Não é o pedido do Bento.'}[lote]);
+ if(game.stage>0||game.exp>0)return;
+ game.exp=1;save();draw();say('Caixa do lote M17','Achou! A etiqueta só diz “Maracujá do bairro”. Leve a caixa ao balcão da Clara.');
+}
+function documento(bit){
+ const ficha=bit===1;
+ if(game.stage>0||game.exp>=3)return say(ficha?'Ficha técnica • qualidade':'Tabela de nomenclatura',ficha?'Composição e processo de cada lote produzido aqui.':'Descrições e notas usadas para classificar as mercadorias.');
+ if(game.docs&bit)return say('Na sua mão',ficha?'A ficha técnica do M17 já está com você.':'Você já conferiu a tabela de nomenclatura.');
+ game.docs|=bit;save();draw();
+ say(ficha?'Ficha técnica • lote M17':'Tabela de nomenclatura',ficha?'Composição: polpa de maracujá, sem adição de açúcar. Processo: despolpa e congelamento. Você leva a ficha para a Clara.':'Você anota as descrições e as notas que correspondem à composição e ao processo da polpa. A Clara vai precisar disso.');
+}
+function clara(){
+ const quem='Clara • expedição';
+ if(game.stage>0)return say(quem,'A guia do lote M17 é sua. O produto segue do empório para a cozinha do Bento.');
+ if(game.exp===0)return say(quem,'O Bento pediu a polpa do lote M17. Antes da nota, preciso conferir a caixa. Ela está no pallet, entre outros lotes: traga a do M17.');
+ if(game.exp===3)return say(quem,'Etiqueta completa. Leve a caixa à doca de expedição, ali na frente.');
+ if(game.docs!==3){if(game.exp===1){game.exp=2;save();draw();}
+  return say(quem,game.docs===0?'Veja a etiqueta: só “Maracujá do bairro”. Marca não diz o que é o produto. Traga a ficha técnica do quadro na parede e confira a tabela de nomenclatura na mesa.':game.docs===1?'A ficha descreve o produto. Falta conferir a tabela de nomenclatura, na mesa.':'A tabela está conferida. Falta a ficha técnica, no quadro da parede.');}
+ game.exp=3;game.docs=0;save();draw();
+ say(quem,'Com a ficha técnica e as notas da nomenclatura, conferi a NCM e completei a etiqueta: lote, composição e processo. Leve a caixa à doca de expedição.');
+}
+function doca(){
+ if(game.stage>0)return say('Doca de expedição','O lote M17 já embarcou com a guia.');
+ if(game.exp<3)return say('Doca de expedição',game.exp===0?'A doca recebe caixas conferidas e etiquetadas. Nenhuma caixa sua por aqui ainda.':'A caixa só embarca com a etiqueta completa. Fale com a Clara.');
+ game.exp=4;advance(1);
+ say('Clara • expedição','Caixa na doca! Aqui está a guia do lote M17. Leve ao empório da Lia, bem ao lado. Ela vende dois tamanhos.');
+ etiqueta();
+}
+function mochilaExpedicao(){
+ if(game.exp===1)return 'Caixa do lote M17, com a etiqueta incompleta.';
+ if(game.exp===3)return 'Caixa M17 com a etiqueta completa, pronta para a doca.';
+ const d=[game.docs&1?'ficha técnica do M17':'',game.docs&2?'anotações da tabela de nomenclatura':''].filter(Boolean);
+ return ((game.exp===2?'A caixa M17 está no balcão da Clara. ':'Carteira com R$ 30. Bento deixou um pedido na fábrica. ')+(d.length?'Com você: '+d.join(' e ')+'.':'')).trim();
+}
 function choose(price){
  if(game.stage===0)return say('Lia • empório','O pedido do bistrô ficou com Clara na fábrica. Ela separa o número do lote para você.');
  if(game.stage>=3)return say('Lia • empório','Sua polpa já passou pelo caixa. O recibo está no caderno.');
@@ -57,10 +101,12 @@ function serve(){if(game.stage!==6)return say('Rosa • mesa da janela',game.sta
 function draw(){
  spots=[];$('objects').replaceChildren();const room=game.room;
  world.classList.toggle('inside',room!=='rua');world.style.backgroundImage='url("'+art[room]+'")';
- $('flag').textContent=names[scenes.indexOf(room)];$('quest').textContent=objectives[game.stage];$('cash').textContent=money(balance());player.src=art.player;$('carry').textContent=['','📋','🛍️','🛍️','','','🍹',''][game.stage];
+ $('flag').textContent=names[scenes.indexOf(room)];$('quest').textContent=objetivo();$('cash').textContent=money(balance());player.src=art.player;$('carry').textContent=game.stage===0?(game.exp===1||game.exp===3?'📦':game.docs?'📄':''):['','📋','🛍️','🛍️','','','🍹',''][game.stage];
  if(room==='rua')doors();
  else{exitDoor();
- if(room==='fabrica'){npc('worker',57,80);spot('worker','Clara • expedição',57,47,()=>{if(game.stage===0){advance(1);say('Clara • expedição','Bento pediu a polpa do lote M17. Leve esta guia ao empório da Lia, bem ao lado. Ela vende dois tamanhos.');}else say('Clara • expedição','A guia do lote M17 é sua. O produto segue do empório para a cozinha do Bento.');});spot('lote','Examinar lote',30,70,()=>say('Etiqueta da caixa','M17 • Polpa de maracujá. Origem: Fábrica da Ponte. Destino: Empório da Ponte.'),'📦');}
+ if(room==='fabrica'){npc('worker',28,80);spot('worker','Clara • expedição',28,47,clara);spot('doca','Doca de expedição',40,86,doca,game.stage>0?'🚚📦':'🚚');
+  spot('m15','Lote M15',46,60,()=>caixa('M15'),'📦');if(game.stage===0&&game.exp===0)spot('m17','Lote M17',60,72,()=>caixa('M17'),'📦');spot('m19','Lote M19',74,60,()=>caixa('M19'),'📦');
+  spot('ficha','Ficha técnica',84,40,()=>documento(1),'📋');spot('tabela','Tabela NCM',88,76,()=>documento(2),'📘');}
  if(room==='loja'){npc('grocer',78,78);spot('small','500 g • R$ 12',23,59,()=>choose(12),'🛍️');spot('large','1 kg • R$ 20',49,71,()=>choose(20),'📦');spot('cash','Lia • caixa',80,48,checkout,'🧾');}
  if(room==='bistro'){npc('chef',52,79);spot('chef','Bento',51,45,()=>say('Bento • cozinha',game.stage>=6?'Leve a jarra à mesa da janela.':'O pedido é um suco feito aqui. Usamos a polpa da Lia, água fresca e o liquidificador na bancada.'));spot('blend',game.stage===4?'Bater • '+drink+'/3':game.stage===5?'Pegar jarra':'Bancada',25,65,blend,game.stage>=5?'🍹':'🥤');spot('mesa','Mesa da janela',79,69,serve,'🛎️');}}
  for(const s of spots){const b=document.createElement('button');b.className='target';b.textContent=s.label;b.style.left=s.at+'%';b.style.top=s.top+'%';b.onclick=e=>{e.stopPropagation();walkTo(s);};$('objects').append(b);if(s.prop){const p=document.createElement('span');p.className='prop';p.textContent=s.prop;p.style.left=s.at+'%';p.style.top=(s.top+11)+'%';$('objects').append(p);}}
@@ -80,12 +126,14 @@ window.addEventListener('keydown',e=>{if($('modal').open)return;if(keys[e.key]){
 window.addEventListener('keyup',e=>held.delete(keys[e.key]));window.addEventListener('blur',()=>held.clear());
 for(const dir of ['left','right']){const b=$(dir);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.add(dir);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>held.delete(dir);}
 $('act').onclick=interact;
-const estudos={'DF-12':'Estudar o caso DF-12: o desconto no balcão','DF-13':'Estudar o caso DF-13: o suco da casa'};
-function panel(title,text,source=false,caso=''){held.clear();destination=pending=null;$('title').textContent=title;$('lines').textContent=nbsp(text);$('law').hidden=!source;const c=$('caso');c.hidden=!caso;if(caso){c.textContent=estudos[caso];c.href='casos.html#/caso/'+caso+'/maracuja';}$('again').hidden=game.stage!==7;if(!$('modal').open)$('modal').showModal();}
-function receipt(){panel('Nota do empório • M17','1 embalagem de polpa: '+money(game.pack)+'\nDesconto definitivo na nota: − R$ 2,00\nTotal pago: '+money(game.pack-2)+'\n\nNeste exemplo simplificado, sem outros ajustes, o desconto registrado na nota, independente de evento futuro, reduz a base da operação para '+money(game.pack-2)+'.',true,'DF-12');}
-$('law').href='https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm';
-$('book').onclick=()=>game.stage>=3?receipt():panel('Caderno de entregas','Pedido de Bento • lote M17\n\n'+objectives[game.stage]+'. O recibo aparece aqui depois da compra.');
-$('bag').onclick=()=>panel('Sua mochila',(['Carteira com R$ 30. Bento deixou um pedido na fábrica.','Guia de retirada do lote M17.', 'Guia M17 e polpa reservada para o caixa.','Polpa de maracujá paga • M17.','Guia M17. A polpa já está no liquidificador.','Guia M17. A jarra espera na bancada.','Jarra de suco fresco para a mesa da janela.','Comprovante da entrega à mesa da janela.'])[game.stage]+'\n\nCarteira: '+money(balance()));
+const estudos={'DF-11':'Estudar o caso DF-11: o lote de maracujá','DF-12':'Estudar o caso DF-12: o desconto no balcão','DF-13':'Estudar o caso DF-13: o suco da casa'};
+const LEI={href:'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm',texto:'Consultar a LC 214/2025 • art. 12 ↗'};
+const NCM={href:'https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias/download-ncm-nomenclatura-comum-do-mercosul',texto:'Consultar a NCM na Receita Federal ↗'};
+function panel(title,text,fonte=null,caso=''){held.clear();destination=pending=null;$('title').textContent=title;$('lines').textContent=nbsp(text);const l=$('law');l.hidden=!fonte;if(fonte){l.href=fonte.href;l.textContent=fonte.texto;}const c=$('caso');c.hidden=!caso;if(caso){c.textContent=estudos[caso];c.href='casos.html#/caso/'+caso+'/maracuja';}$('again').hidden=game.stage!==7;if(!$('modal').open)$('modal').showModal();}
+function receipt(){panel('Nota do empório • M17','1 embalagem de polpa: '+money(game.pack)+'\nDesconto definitivo na nota: − R$ 2,00\nTotal pago: '+money(game.pack-2)+'\n\nNeste exemplo simplificado, sem outros ajustes, o desconto registrado na nota, independente de evento futuro, reduz a base da operação para '+money(game.pack-2)+'.',LEI,'DF-12');}
+function etiqueta(){panel('Etiqueta do lote M17','Caixa M17 • polpa de maracujá congelada\n\nA etiqueta dizia só “Maracujá do bairro”. Para conferir a NCM antes da nota, a Clara usou a ficha técnica, com composição e processo, e as descrições e notas da nomenclatura. Marca, preço ou endereço do comprador não classificam a mercadoria.\n\nA caixa embarcou na doca e a guia M17 está na sua mochila.',NCM,'DF-11');}
+$('book').onclick=()=>game.stage>=3?receipt():game.stage>=1?etiqueta():panel('Caderno de entregas','Pedido de Bento • lote M17\n\n'+objetivo()+'. A etiqueta conferida e o recibo aparecem aqui.');
+$('bag').onclick=()=>panel('Sua mochila',([mochilaExpedicao(),'Guia de retirada do lote M17.', 'Guia M17 e polpa reservada para o caixa.','Polpa de maracujá paga • M17.','Guia M17. A polpa já está no liquidificador.','Guia M17. A jarra espera na bancada.','Jarra de suco fresco para a mesa da janela.','Comprovante da entrega à mesa da janela.'])[game.stage]+'\n\nCarteira: '+money(balance()));
 $('close').onclick=()=>$('modal').close();$('again').onclick=()=>{game=fresh();drink=0;$('modal').close();enter('rua');say('Bento • recado','Passe na fábrica e pegue a guia da minha encomenda. Hoje tem suco fresco no bistrô.');};
-draw();say('Bento • recado',game.stage===0?'Ei, você pode buscar minha encomenda? A Clara está na fábrica da esquerda. Passe lá primeiro.':objectives[game.stage]+'.');requestAnimationFrame(loop);
+draw();say('Bento • recado',game.stage===0&&game.exp===0?'Ei, você pode buscar minha encomenda? A Clara está na fábrica da esquerda. Passe lá primeiro.':objetivo()+'.');requestAnimationFrame(loop);
 </script></html>

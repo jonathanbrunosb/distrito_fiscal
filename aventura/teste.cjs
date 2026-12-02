@@ -28,13 +28,36 @@ function session(saved){
  }
  return {use,run,node};
 }
+// Missão da expedição: caixa pelo lote, etiqueta, evidências fora de ordem, retomada no meio e doca.
+{
+ const saved={};let g=session(saved);
+ for(const id of ['fabrica','doca','worker','m15','m17'])g.use(id);
+ assert.equal(g.run('game.exp'),1);assert.equal(g.run('game.stage'),0);
+ g.use('ficha');assert.equal(g.run('game.docs'),1);
+ g.use('worker');assert.equal(g.run('game.exp'),2);
+ g.use('doca');assert.equal(g.run('game.stage'),0);
+ g=session(saved);assert.equal(g.run('game.exp'),2);assert.equal(g.run('game.docs'),1);assert.equal(g.run('game.room'),'fabrica');
+ g.use('tabela');g.use('worker');assert.equal(g.run('game.exp'),3);
+ g.use('doca');assert.equal(g.run('game.stage'),1);assert.equal(g.run('game.exp'),4);assert.equal(g.node('modal').open,true);
+ assert.equal(g.run('balance()'),30);
+}
+// Save da versão anterior, sem os campos da missão, continua válido.
+{
+ const saved={'distrito-aventura-m17-v1':JSON.stringify({stage:0,pack:0,room:'fabrica'})};const g=session(saved);
+ assert.equal(g.run('game.exp'),0);assert.equal(g.run('game.room'),'fabrica');
+ const s3={'distrito-aventura-m17-v1':JSON.stringify({stage:3,pack:20,room:'loja'})};const h=session(s3);
+ assert.equal(h.run('game.exp'),4);assert.equal(h.run('balance()'),12);
+}
+const expedicao=['m17','worker','ficha','tabela','worker','doca'];
 for(const price of [12,20]){
  const saved={};let g=session(saved);
- for(const id of ['loja','cash','exit','fabrica','worker','exit','loja','small',price===12?'small':'large','cash'])g.use(id);
+ for(const id of ['loja','cash','exit','fabrica',...expedicao])g.use(id);
+ g.node('close').onclick();
+ for(const id of ['exit','loja','small',price===12?'small':'large','cash'])g.use(id);
  assert.equal(g.run('balance()'),32-price);
  g=session(saved);assert.equal(g.run('game.stage'),3);g.use('cash');assert.equal(g.run('balance()'),32-price);g.node('close').onclick();
  for(const id of ['exit','bistro','mesa','blend','blend','blend','blend','blend','mesa'])g.use(id);
  assert.equal(g.run('game.stage'),7);assert.equal(g.node('modal').open,true);
  g.node('again').onclick();assert.equal(g.run('balance()'),30);assert.equal(g.run('game.stage'),0);
 }
-console.log('OK: movimento, loja fora de ordem, duas embalagens, pagamento único, retomada, preparo, entrega e novo plantão.');
+console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, pagamento único, retomada, preparo, entrega e novo plantão.');

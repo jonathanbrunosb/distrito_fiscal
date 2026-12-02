@@ -9,10 +9,10 @@ A unidade de desenvolvimento é uma **atividade no mundo**, não uma pergunta. P
 | Campo | Exemplo do pedido atual |
 |---|---|
 | Quem precisa de ajuda | Bento, que encomendou polpa para o suco |
-| Objeto que muda de mãos | Guia do lote M17 → embalagem de polpa → jarra de suco |
-| O que o jogador faz com ele | Busca na fábrica, escolhe uma entre duas embalagens, paga no caixa, bate no liquidificador, serve |
+| Objeto que muda de mãos | Caixa do lote M17 → ficha técnica e tabela → guia M17 → embalagem de polpa → jarra de suco |
+| O que o jogador faz com ele | Acha a caixa pelo lote, reúne as evidências da etiqueta, despacha na doca, escolhe uma entre duas embalagens, paga, bate o suco, serve |
 | O que muda no mundo | Carteira (R$ 30 → R$ 20 ou R$ 12), mochila, objetivo, falas, recibo no caderno |
-| Consequência fiscal | Desconto definitivo registrado na nota reduz a base (DF-12); bebida preparada na casa (DF-13) |
+| Consequência fiscal | NCM conferida com ficha técnica e nomenclatura (DF-11); desconto definitivo registrado na nota reduz a base (DF-12); bebida preparada na casa (DF-13) |
 | Caso de estudo | Link do recibo ou da entrega para `casos.html#/caso/<ID>/...` |
 
 Regras da diretriz (`aventura/PROMPT_CLAUDE_CODE.md`):
@@ -23,12 +23,20 @@ Regras da diretriz (`aventura/PROMPT_CLAUDE_CODE.md`):
 - Renderizar valores e fontes pela interface. Revisar a regra na redação vigente **antes** de criar um efeito tributário novo.
 - Aprovar cada cena jogando-a, com testes de início, interação, saída, retorno e consequência visível (`verificar.py` e `aventura/teste.cjs`).
 
+### Missões implementadas
+
+| Missão | Quem precisa de ajuda | Atividade no mundo | Consequência | Caso |
+|---|---|---|---|---|
+| Lote na expedição (fábrica) | Clara, que precisa despachar a encomenda do Bento | Achar a caixa M17 entre M15 e M19, levar ao balcão, reunir a ficha técnica (quadro) e a tabela de nomenclatura (mesa) em qualquer ordem, levar a caixa etiquetada à doca | Etiqueta completa, caixa embarcada, guia M17 na mochila; painel com a fonte da NCM | DF-11 |
+| O primeiro pedido (empório e bistrô) | Bento e a cliente da mesa da janela | Escolher a embalagem, pagar com desconto, bater o suco, servir | Carteira, recibo, entrega | DF-12, DF-13 |
+
+A missão da expedição não cria regra tributária nova: reproduz o gabarito verificado de DF-11 (ficha técnica + descrições e notas da nomenclatura; marca, preço e endereço não classificam). Os dados da ficha (composição e processo) são fictícios e o jogo não exibe um código NCM.
+
 ### Próximas missões (backlog, não implementadas)
 
 | Missão | Atividade no mundo | Material do caderno | Pendência antes de implementar |
 |---|---|---|---|
 | Troca no empório | O jogador traz o produto ao balcão, Lia localiza a nota e o estorno aparece na carteira | Backlog "Devolução em loja"; DF-12 e DF-17 para contraste | Confirmar na redação vigente da LC 214/2025 o tratamento da devolução e o documento que a comprova |
-| Lote na expedição | O jogador identifica uma embalagem pelo lote, confere a etiqueta e leva a peça à expedição | DF-11 (ficha técnica e nomenclatura para a NCM) | Nenhuma regra nova: reutiliza o gabarito verificado de DF-11; definir a cena e os objetos |
 
 ## Contrato de um caso (`casos.json`)
 

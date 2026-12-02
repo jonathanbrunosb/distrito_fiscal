@@ -651,13 +651,46 @@ def aventura_pedido(ex: Execucao, largura, toque, preco):
     av_fala(p, "Preciso da polpa")
     assert av_estado(p)["stage"] == 0 and av_estado(p)["saldo"] == 30
     av_usar(p, "Rua")
-    # Fábrica: examinar o lote e receber a guia M17.
+    # Fábrica · missão da expedição: achar a caixa pelo lote, conferir a etiqueta,
+    # reunir ficha técnica e tabela de nomenclatura (em qualquer ordem) e despachar na doca.
     av_usar(p, "Fábrica")
-    av_usar(p, "Examinar lote")
-    av_fala(p, "M17")
     av_usar(p, "Clara")
-    av_fala(p, "lote M17")
+    av_fala(p, "traga a do M17")
+    av_usar(p, "Doca")
+    av_fala(p, "Nenhuma caixa sua")
+    av_usar(p, "Lote M15")
+    av_fala(p, "Não é o pedido do Bento")
+    assert av_estado(p)["stage"] == 0
+    av_usar(p, "Lote M17")
+    expect(p.locator("#quest")).to_have_text("Leve a caixa M17 ao balcão da Clara")
+    expect(p.locator("button.target", has_text="Lote M17")).to_have_count(0)
+    expect(p.locator("#carry")).to_have_text("📦")
+    av_usar(p, "Ficha técnica")
+    av_fala(p, "Composição")
+    av_usar(p, "Clara")
+    av_fala(p, "Falta conferir a tabela de nomenclatura")
+    expect(p.locator("#quest")).to_have_text("Traga a ficha técnica e a tabela de nomenclatura (1/2)")
+    av_usar(p, "Doca")
+    av_fala(p, "etiqueta completa")
+    p.reload()  # retomada no meio da missão
+    expect(p.locator("#flag")).to_have_text("Fábrica de polpas")
+    expect(p.locator("#quest")).to_have_text("Traga a ficha técnica e a tabela de nomenclatura (1/2)")
+    av_usar(p, "Tabela NCM")
+    expect(p.locator("#quest")).to_have_text("Traga a ficha técnica e a tabela de nomenclatura (2/2)")
+    av_usar(p, "Clara")
+    av_fala(p, "completei a etiqueta")
+    expect(p.locator("#quest")).to_have_text("Leve a caixa etiquetada à doca de expedição")
+    av_usar(p, "Doca")
+    expect(p.locator("#title")).to_have_text("Etiqueta do lote M17")
+    expect(p.locator("#lines")).to_contain_text("ficha técnica")
+    assert "receitafederal" in p.locator("#law").get_attribute("href")
+    expect(p.locator("#caso")).to_have_attribute("href", "casos.html#/caso/DF-11/maracuja")
+    clicar(p, p.locator("#close"))
     expect(p.locator("#quest")).to_have_text("Escolha a polpa no empório")
+    av_carteira(p, "30,00")
+    clicar(p, p.locator("#book"))  # o caderno guarda a etiqueta conferida
+    expect(p.locator("#title")).to_have_text("Etiqueta do lote M17")
+    clicar(p, p.locator("#close"))
     av_usar(p, "Rua")
     # Empório: trocar de embalagem antes de pagar é permitido.
     av_usar(p, "Empório")
@@ -739,18 +772,18 @@ def aventura_controles(ex: Execucao):
     p.wait_for_timeout(500)
     p.keyboard.up("ArrowRight")
     assert av_estado(p)["x"] > x0 + 3, "seta para a direita não moveu o personagem"
-    p.keyboard.press("e")  # perto do lote: E examina a etiqueta
+    p.keyboard.press("e")  # perto da Clara: E conversa com ela
     p.wait_for_function("destination === null && pending === null")
-    expect(p.locator("#speaker")).to_have_text("Etiqueta da caixa")
+    expect(p.locator("#speaker")).to_have_text("Clara • expedição")
     p.keyboard.down("ArrowRight")
-    p.wait_for_function("x > 50")
+    p.wait_for_function("x > 57")
     p.keyboard.up("ArrowRight")
-    p.keyboard.press("e")  # perto de Clara: E recebe a guia
+    p.keyboard.press("e")  # perto da caixa M17: E pega a caixa
     p.wait_for_function("destination === null && pending === null")
-    assert av_estado(p)["stage"] == 1, "E não entregou a guia com Clara"
+    assert p.evaluate("game.exp") == 1, "E não pegou a caixa do lote M17"
     # Mochila e caderno abrem e fecham com Esc.
     clicar(p, p.locator("#bag"))
-    expect(p.locator("#lines")).to_contain_text("Guia de retirada do lote M17")
+    expect(p.locator("#lines")).to_contain_text("Caixa do lote M17")
     p.keyboard.press("Escape")
     expect(p.locator("#modal")).to_be_hidden()
     sem_erros(p)
@@ -781,8 +814,9 @@ def aventura_armazenamento(ex: Execucao):
         configurable: true, get() { throw new DOMException('bloqueado', 'SecurityError'); } });""")
     av_abrir(p, ex.aventura)
     av_usar(p, "Fábrica")
+    av_usar(p, "Lote M17")
     av_usar(p, "Clara")
-    assert av_estado(p)["stage"] == 1
+    assert p.evaluate("game.exp") == 2
     sem_erros(p)
     ctx.close()
 
@@ -794,6 +828,11 @@ def aventura_armazenamento(ex: Execucao):
         p.reload()
         expect(p.locator("#quest")).to_have_text("Busque a encomenda na fábrica")
         assert av_estado(p)["saldo"] == 30, bruto
+    # Save da versão anterior (sem campos da missão) segue válido.
+    p.evaluate("([k, v]) => localStorage.setItem(k, v)", [CHAVE_AVENTURA, '{"stage":0,"pack":0,"room":"fabrica"}'])
+    p.reload()
+    expect(p.locator("#flag")).to_have_text("Fábrica de polpas")
+    assert p.evaluate("game.exp") == 0
     p.evaluate("([k, v]) => localStorage.setItem(k, v)", [CHAVE_AVENTURA, '{"stage":3,"pack":20,"room":"bistro"}'])
     p.reload()
     expect(p.locator("#flag")).to_have_text("Bistrô do Cais")
@@ -862,7 +901,7 @@ def main() -> int:
         print(f"Testando {pasta} com Chromium {browser.version}")
         try:
             print("— Aventura (index.html)")
-            ex.cenario("aventura: pedido completo no celular, embalagem de R$ 12, fora de ordem e retomada", lambda: aventura_pedido(ex, 390, True, 12))
+            ex.cenario("aventura: missão da expedição e pedido completo no celular, embalagem de R$ 12, fora de ordem e retomada", lambda: aventura_pedido(ex, 390, True, 12))
             ex.cenario("aventura: pedido completo no computador, embalagem de R$ 20 e novo plantão", lambda: aventura_pedido(ex, 1280, False, 20))
             ex.cenario("aventura: teclado (Tab, Enter, setas, E) e toque no chão", lambda: aventura_controles(ex))
             ex.cenario("aventura: armazenamento bloqueado ou inválido", lambda: aventura_armazenamento(ex))

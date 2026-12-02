@@ -9,11 +9,11 @@ O site tem duas páginas com identidades próximas: a **aventura** (`index.html`
 | Ativo | Arquivo | Uso |
 |---|---|---|
 | Rua da Ponte | `aventura/assets/rua.webp` (1672×941) | Fachadas da Fábrica, Empório e Bistrô; portas clicáveis |
-| Fábrica de polpas | `fabrica.webp` (724×724) | Clara, lote M17 |
+| Fábrica de polpas | `fabrica.webp` (724×724) | Clara, pallet com os lotes M15, M17 e M19, ficha técnica (quadro), tabela de nomenclatura (mesa), doca de expedição |
 | Empório da Ponte | `loja.webp` (724×724) | Lia, prateleira com duas embalagens, caixa |
 | Bistrô do Cais | `bistro.webp` (724×724) | Bento, liquidificador, mesa da janela |
 | Jogador (entregador) | `player.webp` | Controlado por toque, mouse e teclado |
-| Clara · expedição | `worker.webp` | Entrega a guia do lote M17 |
+| Clara · expedição | `worker.webp` | Confere a caixa M17, completa a etiqueta e entrega a guia |
 | Lia · empório | `grocer.webp` | Vende a polpa e aplica o desconto no caixa |
 | Bento · cozinha | `chef.webp` | Recebe a polpa e prepara o suco |
 | Rosa · mesa da janela | (sem sprite) | Cliente final; aparece só no diálogo |
@@ -24,8 +24,11 @@ Os personagens foram recortados da folha de personagens original. Todas as falas
 
 | Etapa | Objetivo exibido | O que muda |
 |---|---|---|
-| 0 | Busque a encomenda na fábrica | Carteira R$ 30,00 |
-| 1 | Escolha a polpa no empório | Guia M17 na mochila (Clara) |
+| 0 · expedição 0 | Busque a encomenda na fábrica | Carteira R$ 30,00; caixas M15, M17 e M19 no pallet |
+| 0 · expedição 1 | Leve a caixa M17 ao balcão da Clara | Caixa M17 na mão; etiqueta só diz "Maracujá do bairro" |
+| 0 · expedição 2 | Traga a ficha técnica e a tabela de nomenclatura (n/2) | Caixa no balcão; documentos podem ser reunidos em qualquer ordem, até antes de falar com a Clara |
+| 0 · expedição 3 | Leve a caixa etiquetada à doca de expedição | Etiqueta completa (lote, composição, processo, NCM conferida) |
+| 1 | Escolha a polpa no empório | Caixa embarcada na doca; guia M17 na mochila; painel "Etiqueta do lote M17" |
 | 2 | Leve sua compra ao caixa | Embalagem escolhida (R$ 12 ou R$ 20); pode trocar |
 | 3 | Leve a polpa até o liquidificador do bistrô | Pagamento único com R$ 2 de desconto na nota; recibo no caderno |
 | 4 | Bata o suco no liquidificador | Polpa na jarra; três pulsos |
@@ -33,10 +36,11 @@ Os personagens foram recortados da folha de personagens original. Todas as falas
 | 6 | Sirva o suco na mesa da janela | Jarra na mão |
 | 7 | Plantão concluído • recibo no caderno | Entrega; "Novo plantão" reinicia |
 
-Progresso em `localStorage`, chave `distrito-aventura-m17-v1`, formato `{stage, pack, room}`. Valores inválidos ou incoerentes reiniciam o pedido sem erro.
+Progresso em `localStorage`, chave `distrito-aventura-m17-v1`, formato `{stage, pack, room, exp, docs}`. `exp` é a etapa da expedição (0–3; 4 = despachada) e `docs` marca os documentos (1 ficha, 2 tabela). Saves da versão anterior, sem `exp`/`docs`, continuam válidos. Valores inválidos ou incoerentes reiniciam o pedido sem erro.
 
 ### Consequência fiscal e estudo
 
+- **Etiqueta do lote M17 (doca):** a NCM se confere com a ficha técnica (composição e processo) e com as descrições e notas da nomenclatura; marca, preço e endereço não classificam. Link para a página da NCM na Receita Federal (fonte 19 do catálogo) e "Estudar o caso DF-11".
 - **Recibo do empório:** preço, desconto definitivo na nota, total pago e link para a LC 214/2025 (art. 12). Link "Estudar o caso DF-12" abre `casos.html#/caso/DF-12/maracuja`.
 - **Entrega:** a polpa virou bebida preparada na casa. Link "Estudar o caso DF-13".
 
