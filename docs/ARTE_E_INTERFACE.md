@@ -31,16 +31,20 @@ Os personagens foram recortados da folha de personagens original. Todas as falas
 | 1 | Escolha a polpa no empório | Caixa embarcada na doca; guia M17 na mochila; painel "Etiqueta do lote M17" |
 | 2 | Leve sua compra ao caixa | Embalagem escolhida (R$ 12 ou R$ 20); pode trocar |
 | 3 | Leve a polpa até o liquidificador do bistrô | Pagamento único com R$ 2 de desconto na nota; recibo no caderno |
+| 3 · troca 1 | Leve as duas embalagens ao caixa da Lia | Outra embalagem na mão (opcional); sair da loja a devolve à prateleira |
+| 3 · troca 2 | Entregue à Lia a nota da compra (está no caderno) | A nota aberta no caderno mostra o botão "Entregar esta nota à Lia" |
+| 3 · troca 4 | Leve a polpa até o liquidificador do bistrô | Estorno da venda original e nova venda; carteira ajustada pela diferença; troca única |
 | 4 | Bata o suco no liquidificador | Polpa na jarra; três pulsos |
 | 5 | Pegue o suco preparado | Suco pronto |
 | 6 | Sirva o suco na mesa da janela | Jarra na mão |
 | 7 | Plantão concluído • recibo no caderno | Entrega; "Novo plantão" reinicia |
 
-Progresso em `localStorage`, chave `distrito-aventura-m17-v1`, formato `{stage, pack, room, exp, docs}`. `exp` é a etapa da expedição (0–3; 4 = despachada) e `docs` marca os documentos (1 ficha, 2 tabela). Saves da versão anterior, sem `exp`/`docs`, continuam válidos. Valores inválidos ou incoerentes reiniciam o pedido sem erro.
+Progresso em `localStorage`, chave `distrito-aventura-m17-v1`, formato `{stage, pack, room, exp, docs, tr}`. `exp` é a etapa da expedição (0–3; 4 = despachada), `docs` marca os documentos (1 ficha, 2 tabela) e `tr` a troca no empório (0, 1, 2; 4 = registrada). Saves de versões anteriores, sem esses campos, continuam válidos. Valores inválidos ou incoerentes reiniciam o pedido sem erro.
 
 ### Consequência fiscal e estudo
 
 - **Etiqueta do lote M17 (doca):** a NCM se confere com a ficha técnica (composição e processo) e com as descrições e notas da nomenclatura; marca, preço e endereço não classificam. Link para a página da NCM na Receita Federal (fonte 19 do catálogo) e "Estudar o caso DF-11".
+- **Troca no empório:** devolução localizada pela nota, estorno do valor da venda original (já com desconto), nova venda e diferença; LC 214/2025, arts. 12, § 7º, 17 e 47, § 8º. Link "Estudar o caso DF-12".
 - **Recibo do empório:** preço, desconto definitivo na nota, total pago e link para a LC 214/2025 (art. 12). Link "Estudar o caso DF-12" abre `casos.html#/caso/DF-12/maracuja`.
 - **Entrega:** a polpa virou bebida preparada na casa. Link "Estudar o caso DF-13".
 

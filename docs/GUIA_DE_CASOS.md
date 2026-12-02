@@ -29,14 +29,27 @@ Regras da diretriz (`aventura/PROMPT_CLAUDE_CODE.md`):
 |---|---|---|---|---|
 | Lote na expedição (fábrica) | Clara, que precisa despachar a encomenda do Bento | Achar a caixa M17 entre M15 e M19, levar ao balcão, reunir a ficha técnica (quadro) e a tabela de nomenclatura (mesa) em qualquer ordem, levar a caixa etiquetada à doca | Etiqueta completa, caixa embarcada, guia M17 na mochila; painel com a fonte da NCM | DF-11 |
 | O primeiro pedido (empório e bistrô) | Bento e a cliente da mesa da janela | Escolher a embalagem, pagar com desconto, bater o suco, servir | Carteira, recibo, entrega | DF-12, DF-13 |
+| Troca no empório (opcional) | O próprio jogador, que mudou de ideia sobre o tamanho | Depois de pagar, pegar a outra embalagem na prateleira, levar as duas ao caixa, localizar a nota da compra no caderno e entregá-la à Lia | Estorno do valor da venda original na carteira, nova venda com o mesmo desconto, diferença paga ou devolvida; painel "Troca no empório" no caderno | DF-12 |
 
 A missão da expedição não cria regra tributária nova: reproduz o gabarito verificado de DF-11 (ficha técnica + descrições e notas da nomenclatura; marca, preço e endereço não classificam). Os dados da ficha (composição e processo) são fictícios e o jogo não exibe um código NCM.
+
+#### Fundamento da troca: conferência na redação vigente
+
+Conferido em 02/12/2026 no texto compilado da LC 214/2025 no Planalto (fonte 0 do catálogo), arts. 1º a 59:
+
+| Dispositivo | Texto (literal) | Uso no jogo |
+|---|---|---|
+| Art. 12, § 7º | "A base de cálculo relativa à devolução ou ao cancelamento será a mesma utilizada na operação original." | A devolução usa a base da venda original já com o desconto (R$ 10 ou R$ 18), não o preço da etiqueta |
+| Art. 17 | "A alíquota aplicada para fins de devolução ou cancelamento da operação será a mesma cobrada na operação original." | Citado sem valor de alíquota |
+| Art. 47, § 8º (redação da LC 227/2026) | Na devolução em que o adquirente não é contribuinte do regime regular, "o fornecedor sujeito ao regime regular poderá apropriar créditos ou estornar débitos", com base nos débitos da operação devolvida | O jogador compra como consumidor; o empório da Lia é declarado no regime regular na própria cena |
+
+Fora do escopo da cena, por não terem sido conferidos: regras do documento fiscal da devolução (arts. 60 em diante e regulamento) e o caso de adquirente no regime regular (art. 47, § 12, que remete ao regulamento). O jogo não afirma tipo de documento nem prazo. Reconferir antes de ampliar a cena.
 
 ### Próximas missões (backlog, não implementadas)
 
 | Missão | Atividade no mundo | Material do caderno | Pendência antes de implementar |
 |---|---|---|---|
-| Troca no empório | O jogador traz o produto ao balcão, Lia localiza a nota e o estorno aparece na carteira | Backlog "Devolução em loja"; DF-12 e DF-17 para contraste | Confirmar na redação vigente da LC 214/2025 o tratamento da devolução e o documento que a comprova |
+| Troca para empresa do regime regular | O bistrô devolve uma caixa comprada para revenda | DF-12, DF-14 | Art. 47, § 12 remete ao regulamento: conferir o procedimento antes de criar efeito |
 
 ## Contrato de um caso (`casos.json`)
 

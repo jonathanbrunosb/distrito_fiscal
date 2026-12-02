@@ -753,6 +753,91 @@ def aventura_pedido(ex: Execucao, largura, toque, preco):
     ctx.close()
 
 
+def aventura_troca(ex: Execucao):
+    """Troca no empório: produto ao balcão, nota localizada no caderno, estorno e nova venda."""
+    ctx, p = ex.contexto(390, toque=True)
+    av_abrir(p, ex.aventura)
+    p.evaluate("([k, v]) => localStorage.setItem(k, v)",
+               [CHAVE_AVENTURA, '{"stage":3,"pack":12,"room":"loja","exp":4,"docs":0,"tr":0}'])
+    p.reload()
+    expect(p.locator("#flag")).to_have_text("Empório da Ponte")
+    av_carteira(p, "20,00")
+    av_usar(p, "500 g")
+    av_fala(p, "Você já tem uma embalagem de 500 g paga")
+    # Pegar a outra embalagem e sair da loja: ela volta à prateleira, nada é cobrado.
+    av_usar(p, "1 kg")
+    expect(p.locator("#quest")).to_have_text("Leve as duas embalagens ao caixa da Lia")
+    av_usar(p, "Rua")
+    av_fala(p, "devolveu a outra embalagem à prateleira")
+    assert p.evaluate("game.tr") == 0
+    av_carteira(p, "20,00")
+    av_usar(p, "Empório")
+    av_usar(p, "1 kg")
+    av_usar(p, "Lia")
+    av_fala(p, "Preciso da nota da compra")
+    expect(p.locator("#quest")).to_have_text("Entregue à Lia a nota da compra (está no caderno)")
+    av_carteira(p, "20,00")
+    p.reload()  # retomada com a troca em andamento
+    expect(p.locator("#quest")).to_have_text("Entregue à Lia a nota da compra (está no caderno)")
+    # A nota está no caderno; dali o jogador a entrega.
+    clicar(p, p.locator("#book"))
+    expect(p.locator("#title")).to_have_text("Nota do empório • M17")
+    entregar = p.locator("#entregar")
+    expect(entregar).to_be_visible()
+    clicar(p, entregar)
+    expect(p.locator("#title")).to_have_text("Troca no empório • M17")
+    linhas = p.locator("#lines")
+    expect(linhas).to_contain_text("Estorno na carteira: + R$ 10,00")
+    expect(linhas).to_contain_text("R$ 20,00 − R$ 2,00 de desconto = R$ 18,00")
+    expect(linhas).to_contain_text("art. 12, § 7º")
+    expect(linhas).to_contain_text("art. 47, § 8º")
+    expect(p.locator("#law")).to_contain_text("arts. 12, 17 e 47")
+    expect(entregar).to_be_hidden()
+    clicar(p, p.locator("#close"))
+    av_carteira(p, "12,00")
+    av_fala(p, "Você pagou a diferença de R$ 8,00")
+    # Pagamento único e troca única: voltar ao caixa mostra a nota, sem nova cobrança.
+    av_usar(p, "Lia")
+    expect(p.locator("#title")).to_have_text("Troca no empório • M17")
+    clicar(p, p.locator("#close"))
+    av_carteira(p, "12,00")
+    av_usar(p, "500 g")
+    av_fala(p, "A troca já está registrada")
+    p.reload()
+    av_carteira(p, "12,00")
+    assert p.evaluate("[game.pack, game.tr]") == [20, 4]
+    # O pedido segue normalmente até a entrega.
+    av_usar(p, "Rua")
+    av_usar(p, "Bistrô")
+    av_usar(p, "Bancada")
+    for _ in range(3):
+        av_usar(p, "Bater")
+    av_usar(p, "Pegar jarra")
+    av_usar(p, "Mesa")
+    expect(p.locator("#lines")).to_contain_text("Seu saldo final: R$ 12,00")
+    sem_rolagem_horizontal(p, "troca")
+    sem_erros(p)
+    ctx.close()
+
+    # Sentido inverso (1 kg → 500 g): a diferença volta para a carteira.
+    ctx, p = ex.contexto(1280)
+    av_abrir(p, ex.aventura)
+    p.evaluate("([k, v]) => localStorage.setItem(k, v)",
+               [CHAVE_AVENTURA, '{"stage":3,"pack":20,"room":"loja","exp":4,"docs":0,"tr":0}'])
+    p.reload()
+    av_carteira(p, "12,00")
+    av_usar(p, "500 g")
+    av_usar(p, "Lia")
+    clicar(p, p.locator("#book"))
+    clicar(p, p.locator("#entregar"))
+    expect(p.locator("#lines")).to_contain_text("Estorno na carteira: + R$ 18,00")
+    clicar(p, p.locator("#close"))
+    av_carteira(p, "20,00")
+    av_fala(p, "Devolvi a diferença de R$ 8,00")
+    sem_erros(p)
+    ctx.close()
+
+
 def aventura_controles(ex: Execucao):
     ctx, p = ex.contexto(1280)
     av_abrir(p, ex.aventura)
@@ -904,6 +989,7 @@ def main() -> int:
             print("— Aventura (index.html)")
             ex.cenario("aventura: missão da expedição e pedido completo no celular, embalagem de R$ 12, fora de ordem e retomada", lambda: aventura_pedido(ex, 390, True, 12))
             ex.cenario("aventura: pedido completo no computador, embalagem de R$ 20 e novo plantão", lambda: aventura_pedido(ex, 1280, False, 20))
+            ex.cenario("aventura: troca no empório nos dois sentidos, nota no caderno, estorno e retomada", lambda: aventura_troca(ex))
             ex.cenario("aventura: teclado (Tab, Enter, setas, E) e toque no chão", lambda: aventura_controles(ex))
             ex.cenario("aventura: armazenamento bloqueado ou inválido", lambda: aventura_armazenamento(ex))
             ex.cenario("aventura: sem rede, larguras 320–1280 px, alvos de toque e movimento reduzido", lambda: aventura_telas(ex))

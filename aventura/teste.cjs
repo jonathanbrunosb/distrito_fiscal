@@ -48,6 +48,22 @@ function session(saved){
  const s3={'distrito-aventura-m17-v1':JSON.stringify({stage:3,pack:20,room:'loja'})};const h=session(s3);
  assert.equal(h.run('game.exp'),4);assert.equal(h.run('balance()'),12);
 }
+// Troca no empório: outra embalagem ao caixa, nota localizada no caderno, estorno e nova venda.
+for(const [de,para] of [[12,20],[20,12]]){
+ const k='distrito-aventura-m17-v1';
+ const saved={[k]:JSON.stringify({stage:3,pack:de,room:'loja',exp:4,docs:0,tr:0})};let g=session(saved);
+ assert.equal(g.run('balance()'),32-de);
+ g.use(de===12?'large':'small');assert.equal(g.run('game.tr'),1);
+ g.use('exit');assert.equal(g.run('game.tr'),0);assert.equal(g.run('game.pack'),de);
+ g.use('loja');g.use(de===12?'large':'small');g.use('cash');assert.equal(g.run('game.tr'),2);
+ g.use('cash');assert.equal(g.run('game.tr'),2);
+ g=session(saved);assert.equal(g.run('game.tr'),2);
+ g.node('book').onclick();assert.equal(g.node('entregar').hidden,false);g.node('entregar').onclick();
+ assert.equal(g.run('game.tr'),4);assert.equal(g.run('game.pack'),para);assert.equal(g.run('balance()'),32-para);
+ g.node('close').onclick();g.use('cash');assert.equal(g.node('modal').open,true);assert.equal(g.run('balance()'),32-para);g.node('close').onclick();
+ g.use(de===12?'small':'large');assert.equal(g.run('game.tr'),4);
+ for(const id of ['exit','bistro','blend'])g.use(id);assert.equal(g.run('game.stage'),4);assert.equal(g.run('balance()'),32-para);
+}
 const expedicao=['m17','worker','ficha','tabela','worker','doca'];
 for(const price of [12,20]){
  const saved={};let g=session(saved);
@@ -60,4 +76,4 @@ for(const price of [12,20]){
  assert.equal(g.run('game.stage'),7);assert.equal(g.node('modal').open,true);
  g.node('again').onclick();assert.equal(g.run('balance()'),30);assert.equal(g.run('game.stage'),0);
 }
-console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, pagamento único, retomada, preparo, entrega e novo plantão.');
+console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, troca no empório, pagamento único, retomada, preparo, entrega e novo plantão.');
