@@ -64,6 +64,22 @@ for(const [de,para] of [[12,20],[20,12]]){
  g.use(de===12?'small':'large');assert.equal(g.run('game.tr'),4);
  for(const id of ['exit','bistro','blend'])g.use(id);assert.equal(g.run('game.stage'),4);assert.equal(g.run('balance()'),32-para);
 }
+// Devolução entre empresas: empório (regime regular) devolve à fábrica a caixa avariada do lote M14.
+{
+ const k='distrito-aventura-m17-v1';
+ const antes=session({[k]:JSON.stringify({stage:0,pack:0,room:'loja',exp:2,docs:1,tr:0,dev:2})});
+ assert.equal(antes.run('game.dev'),0);assert.equal(antes.run("spots.some(s=>s.id==='avaria')"),false);
+ const saved={[k]:JSON.stringify({stage:1,pack:0,room:'loja',exp:4,docs:0,tr:0,dev:0})};let g=session(saved);
+ g.use('avaria');assert.equal(g.run('game.dev'),1);assert.equal(g.run("spots.some(s=>s.id==='avaria')"),false);
+ g.use('cash');assert.equal(g.run('game.dev'),1);
+ g.use('exit');g.use('fabrica');g.use('worker');assert.equal(g.run('game.dev'),2);assert.equal(g.node('modal').open,true);
+ g.node('close').onclick();
+ g=session(saved);assert.equal(g.run('game.dev'),2);assert.equal(g.run('game.room'),'fabrica');
+ g.use('exit');g.use('loja');g.use('cash');assert.equal(g.run('game.dev'),3);
+ assert.equal(g.run('game.stage'),1);assert.equal(g.run('balance()'),30);
+ g.node('book').onclick();assert.equal(g.node('outra').hidden,false);g.node('outra').onclick();
+ g.node('close').onclick();g.use('small');assert.equal(g.run('game.stage'),2);
+}
 const expedicao=['m17','worker','ficha','tabela','worker','doca'];
 for(const price of [12,20]){
  const saved={};let g=session(saved);
@@ -76,4 +92,4 @@ for(const price of [12,20]){
  assert.equal(g.run('game.stage'),7);assert.equal(g.node('modal').open,true);
  g.node('again').onclick();assert.equal(g.run('balance()'),30);assert.equal(g.run('game.stage'),0);
 }
-console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, troca no empório, pagamento único, retomada, preparo, entrega e novo plantão.');
+console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, troca no empório, devolução à fábrica, pagamento único, retomada, preparo, entrega e novo plantão.');

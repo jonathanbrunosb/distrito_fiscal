@@ -838,6 +838,68 @@ def aventura_troca(ex: Execucao):
     ctx.close()
 
 
+def aventura_devolucao(ex: Execucao):
+    """Devolução entre empresas: o empório devolve à fábrica a caixa avariada do lote M14."""
+    ctx, p = ex.contexto(390, toque=True)
+    av_abrir(p, ex.aventura)
+    # Antes de pegar a guia, a caixa avariada não aparece.
+    av_usar(p, "Empório")
+    expect(p.locator("button.target", has_text="Caixa avariada")).to_have_count(0)
+    p.evaluate("([k, v]) => localStorage.setItem(k, v)",
+               [CHAVE_AVENTURA, '{"stage":1,"pack":0,"room":"rua","exp":4,"docs":0,"tr":0,"dev":0}'])
+    p.reload()
+    av_usar(p, "Empório")
+    av_fala(p, "uma caixa da fábrica chegou avariada")
+    av_usar(p, "Caixa avariada")
+    av_fala(p, "lote M14")
+    expect(p.locator("#carry")).to_contain_text("📦")
+    expect(p.locator("button.target", has_text="Caixa avariada")).to_have_count(0)
+    av_usar(p, "Lia")
+    av_fala(p, "volta para a Clara")
+    clicar(p, p.locator("#bag"))
+    expect(p.locator("#lines")).to_contain_text("Caixa avariada do lote M14")
+    clicar(p, p.locator("#close"))
+    av_usar(p, "Rua")
+    av_usar(p, "Fábrica")
+    av_usar(p, "Clara")
+    expect(p.locator("#title")).to_have_text("Devolução ao fornecedor • M14")
+    linhas = p.locator("#lines")
+    expect(linhas).to_contain_text("Base da devolução: R$ 80,00, a mesma da venda")
+    expect(linhas).to_contain_text("art. 47, § 12")
+    expect(linhas).to_contain_text("com consumidor, só o fornecedor ajusta (art. 47, § 8º)")
+    expect(p.locator("#law")).to_contain_text("arts. 12 e 47")
+    expect(p.locator("#caso")).to_have_attribute("href", "casos.html#/caso/DF-14/fabrica")
+    clicar(p, p.locator("#close"))
+    av_fala(p, "Leve este comprovante para a Lia")
+    p.reload()  # retomada com o comprovante na mão
+    expect(p.locator("#flag")).to_have_text("Fábrica de polpas")
+    assert p.evaluate("game.dev") == 2
+    av_usar(p, "Rua")
+    av_usar(p, "Empório")
+    av_usar(p, "Lia")
+    av_fala(p, "a contabilidade do empório ajusta o lado do comprador")
+    assert p.evaluate("[game.dev, game.stage]") == [3, 1]
+    av_carteira(p, "30,00")  # o dinheiro é do empório, não do jogador
+    # O caderno guarda a etiqueta e dá acesso à devolução.
+    clicar(p, p.locator("#book"))
+    expect(p.locator("#title")).to_have_text("Etiqueta do lote M17")
+    clicar(p, p.locator("#outra"))
+    expect(p.locator("#title")).to_have_text("Devolução ao fornecedor • M14")
+    expect(p.locator("#outra")).to_be_hidden()
+    clicar(p, p.locator("#caso"))
+    expect(p.locator("main h1")).to_have_text(POR_ID["DF-14"]["titulo"])
+    p.go_back()
+    p.wait_for_function("typeof game === 'object' && game.dev === 3")
+    # O pedido principal continua: compra no mesmo empório.
+    av_usar(p, "500 g")
+    expect(p.locator("#quest")).to_have_text("Leve sua compra ao caixa")
+    av_usar(p, "Lia")
+    av_carteira(p, "20,00")
+    sem_rolagem_horizontal(p, "devolução")
+    sem_erros(p)
+    ctx.close()
+
+
 def aventura_controles(ex: Execucao):
     ctx, p = ex.contexto(1280)
     av_abrir(p, ex.aventura)
@@ -990,6 +1052,7 @@ def main() -> int:
             ex.cenario("aventura: missão da expedição e pedido completo no celular, embalagem de R$ 12, fora de ordem e retomada", lambda: aventura_pedido(ex, 390, True, 12))
             ex.cenario("aventura: pedido completo no computador, embalagem de R$ 20 e novo plantão", lambda: aventura_pedido(ex, 1280, False, 20))
             ex.cenario("aventura: troca no empório nos dois sentidos, nota no caderno, estorno e retomada", lambda: aventura_troca(ex))
+            ex.cenario("aventura: devolução do empório à fábrica (empresa do regime regular), comprovante e retomada", lambda: aventura_devolucao(ex))
             ex.cenario("aventura: teclado (Tab, Enter, setas, E) e toque no chão", lambda: aventura_controles(ex))
             ex.cenario("aventura: armazenamento bloqueado ou inválido", lambda: aventura_armazenamento(ex))
             ex.cenario("aventura: sem rede, larguras 320–1280 px, alvos de toque e movimento reduzido", lambda: aventura_telas(ex))

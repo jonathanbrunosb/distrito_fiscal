@@ -39,11 +39,12 @@ Os personagens foram recortados da folha de personagens original. Todas as falas
 | 6 | Sirva o suco na mesa da janela | Jarra na mão |
 | 7 | Plantão concluído • recibo no caderno | Entrega; "Novo plantão" reinicia |
 
-Progresso em `localStorage`, chave `distrito-aventura-m17-v1`, formato `{stage, pack, room, exp, docs, tr}`. `exp` é a etapa da expedição (0–3; 4 = despachada), `docs` marca os documentos (1 ficha, 2 tabela) e `tr` a troca no empório (0, 1, 2; 4 = registrada). Saves de versões anteriores, sem esses campos, continuam válidos. Valores inválidos ou incoerentes reiniciam o pedido sem erro.
+Progresso em `localStorage`, chave `distrito-aventura-m17-v1`, formato `{stage, pack, room, exp, docs, tr, dev}`. `exp` é a etapa da expedição (0–3; 4 = despachada), `docs` marca os documentos (1 ficha, 2 tabela) `tr` a troca no empório (0, 1, 2; 4 = registrada) e `dev` a devolução à fábrica (0 caixa no empório, 1 na mão, 2 comprovante, 3 concluída; só a partir da guia M17). Saves de versões anteriores, sem esses campos, continuam válidos. Valores inválidos ou incoerentes reiniciam o pedido sem erro.
 
 ### Consequência fiscal e estudo
 
 - **Etiqueta do lote M17 (doca):** a NCM se confere com a ficha técnica (composição e processo) e com as descrições e notas da nomenclatura; marca, preço e endereço não classificam. Link para a página da NCM na Receita Federal (fonte 19 do catálogo) e "Estudar o caso DF-11".
+- **Devolução ao fornecedor (M14):** base igual à da venda original; para empresa do regime regular, o regulamento pode exigir ajuste dos dois lados (LC 214/2025, art. 47, § 12), em contraste com o § 8º. Link "Estudar o caso DF-14". O caderno dá acesso pelo botão "Ver a devolução do lote M14".
 - **Troca no empório:** devolução localizada pela nota, estorno do valor da venda original (já com desconto), nova venda e diferença; LC 214/2025, arts. 12, § 7º, 17 e 47, § 8º. Link "Estudar o caso DF-12".
 - **Recibo do empório:** preço, desconto definitivo na nota, total pago e link para a LC 214/2025 (art. 12). Link "Estudar o caso DF-12" abre `casos.html#/caso/DF-12/maracuja`.
 - **Entrega:** a polpa virou bebida preparada na casa. Link "Estudar o caso DF-13".

@@ -30,6 +30,7 @@ Regras da diretriz (`aventura/PROMPT_CLAUDE_CODE.md`):
 | Lote na expedição (fábrica) | Clara, que precisa despachar a encomenda do Bento | Achar a caixa M17 entre M15 e M19, levar ao balcão, reunir a ficha técnica (quadro) e a tabela de nomenclatura (mesa) em qualquer ordem, levar a caixa etiquetada à doca | Etiqueta completa, caixa embarcada, guia M17 na mochila; painel com a fonte da NCM | DF-11 |
 | O primeiro pedido (empório e bistrô) | Bento e a cliente da mesa da janela | Escolher a embalagem, pagar com desconto, bater o suco, servir | Carteira, recibo, entrega | DF-12, DF-13 |
 | Troca no empório (opcional) | O próprio jogador, que mudou de ideia sobre o tamanho | Depois de pagar, pegar a outra embalagem na prateleira, levar as duas ao caixa, localizar a nota da compra no caderno e entregá-la à Lia | Estorno do valor da venda original na carteira, nova venda com o mesmo desconto, diferença paga ou devolvida; painel "Troca no empório" no caderno | DF-12 |
+| Devolução ao fornecedor (opcional) | Lia, que recebeu da fábrica uma caixa do lote M14 avariada | Depois de ter a guia M17, pegar a caixa avariada no empório, levá-la à Clara na fábrica, que localiza a venda pela nota, e entregar o comprovante à Lia | Comprovante e painel "Devolução ao fornecedor • M14" no caderno; a carteira do jogador não muda (o dinheiro é do empório) | DF-14 |
 
 A missão da expedição não cria regra tributária nova: reproduz o gabarito verificado de DF-11 (ficha técnica + descrições e notas da nomenclatura; marca, preço e endereço não classificam). Os dados da ficha (composição e processo) são fictícios e o jogo não exibe um código NCM.
 
@@ -45,11 +46,24 @@ Conferido em 02/12/2026 no texto compilado da LC 214/2025 no Planalto (fonte 0 d
 
 Fora do escopo da cena, por não terem sido conferidos: regras do documento fiscal da devolução (arts. 60 em diante e regulamento) e o caso de adquirente no regime regular (art. 47, § 12, que remete ao regulamento). O jogo não afirma tipo de documento nem prazo. Reconferir antes de ampliar a cena.
 
+#### Fundamento da devolução entre empresas
+
+Conferido em 02/12/2026 no Planalto:
+
+| Dispositivo | Texto (literal) | Uso no jogo |
+|---|---|---|
+| LC 214/2025, art. 47, § 12 (incluído pela LC 227/2026) | Quando o adquirente é contribuinte do regime regular, "o regulamento disciplinará os procedimentos e requisitos a serem observados, que poderão consistir em": I "para o adquirente, constituição de débito ou estorno de crédito"; II "para o fornecedor, apropriação de crédito ou estorno de débito" | O painel diz que o regulamento **pode exigir** ajuste dos dois lados e contrasta com o § 8º (consumidor: só o fornecedor ajusta) |
+| Decreto nº 12.955/2026 (regulamento da CBS), art. 13, § 6º | "A base de cálculo relativa à devolução ou ao cancelamento será a mesma utilizada na operação original." | Confirma no regulamento a base da devolução (R$ 80,00) já tirada da LC 214, art. 12, § 7º |
+
+**Não conferido literalmente** (a leitura do Decreto nº 12.955/2026 retornou só um resumo da seção "Da devolução e do cancelamento", art. 57): quem emite o documento da devolução, requisitos, prazos e a forma concreta do ajuste de cada lado. O jogo não representa esses pontos. Reconferir o art. 57 do Decreto e a regulamentação do IBS antes de detalhar a cena.
+
+Escolha de personagens: o comprador é o empório (regime regular, já apresentado na troca). O bistrô não foi usado como comprador porque bares e restaurantes têm regime específico (LC 214/2025, art. 273), e a combinação com as regras de devolução não foi conferida.
+
 ### Próximas missões (backlog, não implementadas)
 
 | Missão | Atividade no mundo | Material do caderno | Pendência antes de implementar |
 |---|---|---|---|
-| Troca para empresa do regime regular | O bistrô devolve uma caixa comprada para revenda | DF-12, DF-14 | Art. 47, § 12 remete ao regulamento: conferir o procedimento antes de criar efeito |
+| Detalhar a devolução entre empresas | Mostrar o documento da devolução e o ajuste efetivo de cada lado | DF-14, DF-15 | Conferir literalmente o art. 57 do Decreto nº 12.955/2026 e a regra equivalente do IBS |
 
 ## Contrato de um caso (`casos.json`)
 
