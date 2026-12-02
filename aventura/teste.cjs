@@ -86,6 +86,22 @@ for(const [de,para] of [[12,20],[20,12]]){
  g.node('book').onclick();assert.equal(g.node('outra').hidden,false);g.node('outra').onclick();g.node('close').onclick();
  g.use('small');assert.equal(g.run('game.stage'),2);
 }
+// Variante M16: crédito já usado vira débito no mesmo valor; fábrica recebe transferência (split payment).
+{
+ const k='distrito-aventura-m17-v1';
+ const semM14=session({[k]:JSON.stringify({stage:1,pack:0,room:'loja',exp:4,docs:0,tr:0,dv:3,du:2})});
+ assert.equal(semM14.run('game.du'),0);assert.equal(semM14.run("spots.some(s=>s.id==='avaria16')"),false);
+ const saved={[k]:JSON.stringify({stage:1,pack:0,room:'loja',exp:4,docs:0,tr:0,dv:5,du:0})};let g=session(saved);
+ assert.equal(g.run("spots.some(s=>s.id==='avaria16')"),true);
+ g.use('avaria16');assert.equal(g.run('game.du'),1);assert.match(g.node('speech').textContent,/crédito já foi usado/);
+ g.use('cash');assert.equal(g.run('game.du'),2);assert.match(g.node('lines').textContent,/R\$\s120,00/);g.node('close').onclick();
+ g.use('exit');g.use('fabrica');g.use('worker');assert.equal(g.run('game.du'),3);assert.match(g.node('lines').textContent,/split payment/);g.node('close').onclick();
+ g=session(saved);assert.equal(g.run('game.du'),3);
+ g.use('exit');g.use('loja');g.use('cash');assert.equal(g.run('game.du'),4);assert.match(g.node('speech').textContent,/débito no mesmo valor/);
+ g.use('arquivo');assert.equal(g.run('game.du'),5);assert.match(g.node('lines').textContent,/Compare com o M14/);g.node('close').onclick();
+ assert.equal(g.run('devAtiva()'),null);assert.equal(g.run('balance()'),30);
+ g.node('book').onclick();assert.equal(g.node('outra2').hidden,false);g.node('close').onclick();
+}
 const expedicao=['m17','worker','ficha','tabela','worker','doca'];
 for(const price of [12,20]){
  const saved={};let g=session(saved);
@@ -98,4 +114,4 @@ for(const price of [12,20]){
  assert.equal(g.run('game.stage'),7);assert.equal(g.node('modal').open,true);
  g.node('again').onclick();assert.equal(g.run('balance()'),30);assert.equal(g.run('game.stage'),0);
 }
-console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, troca no empório, devolução à fábrica, pagamento único, retomada, preparo, entrega e novo plantão.');
+console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, troca no empório, devolução à fábrica (M14 e M16), pagamento único, retomada, preparo, entrega e novo plantão.');
