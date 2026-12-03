@@ -7,7 +7,9 @@ const script=fs.readFileSync(path.join(__dirname,'jogo.js'),'utf8');
 function session(saved){
  const nodes={},listeners={};
  class Element{
-  constructor(){this.children=[];this.style={};this.clientWidth=720;this.classList={toggle(){}};}
+  constructor(){this.children=[];this.style={};this.clientWidth=720;this.attrs={};this.dataset={};this.classList={toggle(){},add(){},remove(){}};}
+  setAttribute(k,v){this.attrs[k]=String(v);}
+  getAttribute(k){return k in this.attrs?this.attrs[k]:null;}
   append(child){this.children.push(child);}
   replaceChildren(){this.children=[];}
   addEventListener(type,action){listeners[type]=action;}
@@ -26,7 +28,8 @@ function session(saved){
   run('walkTo(spots.find(s=>s.id==='+JSON.stringify(id)+'))');
   for(let i=0;i<180;i++)tick(time+=16.7);
  }
- return {use,run,node};
+ function passo(){run('seguir()');for(let i=0;i<900;i++)tick(time+=16.7);}
+ return {use,run,node,passo};
 }
 // Missão da expedição: caixa pelo lote, etiqueta, evidências fora de ordem, retomada no meio e doca.
 {
@@ -148,6 +151,24 @@ for(const [de,para] of [[12,20],[20,12]]){
  assert.equal(g.run('devAtiva()'),null);assert.equal(g.run('balance()'),30);
  g.node('book').onclick();assert.equal(g.node('outra5').hidden,false);g.node('close').onclick();
 }
+// Modo guiado: o jogo inteiro só com "Próximo passo" (mais a escolha da embalagem e o fechar dos painéis).
+{
+ const saved={};const g=session(saved);let toques=0;
+ const jogar=(ate,limite)=>{while(!ate()&&toques<limite){if(g.node('modal').open){g.node('close').onclick();toques++;continue;}
+  const a=g.run('alvo()');if(a.escolha&&g.run('game.room')==='loja'){g.use('small');toques++;continue;}g.passo();toques++;}};
+ jogar(()=>g.run('game.stage')===7,40);
+ assert.equal(g.run('game.stage'),7);assert.equal(g.run('balance()'),20);
+ assert.ok(toques<=17,'pedido principal com '+toques+' toques');
+ const principal=toques;
+ jogar(()=>g.run('alvo()').fim===true,200);
+ for(const k of ['dv','du','dw','dx','dy'])assert.equal(g.run('game.'+k),5,k);
+ assert.equal(g.run('colecao.size'),8);assert.equal(g.run("nivel(colecao.size)"),'Analista');
+ assert.ok(toques-principal<=45,'devoluções com '+(toques-principal)+' toques');
+ if(g.node('modal').open)g.node('close').onclick();
+ g.passo();assert.match(g.node('speech').textContent,/concluiu todas as missões/);
+ // A coleção de emblemas sobrevive a um novo plantão.
+ g.node('again').onclick();assert.equal(g.run('game.stage'),0);assert.equal(g.run('colecao.size'),8);
+}
 const expedicao=['m17','worker','ficha','tabela','worker','doca'];
 for(const price of [12,20]){
  const saved={};let g=session(saved);
@@ -160,4 +181,4 @@ for(const price of [12,20]){
  assert.equal(g.run('game.stage'),7);assert.equal(g.node('modal').open,true);
  g.node('again').onclick();assert.equal(g.run('balance()'),30);assert.equal(g.run('game.stage'),0);
 }
-console.log('OK: movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, troca no empório, devolução à fábrica (M14, M16, M18, M20 e M22), pagamento único, retomada, preparo, entrega e novo plantão.');
+console.log('OK: modo guiado (próximo passo, emblemas), movimento, missão da expedição (lote, etiqueta, evidências, doca), loja fora de ordem, duas embalagens, troca no empório, devolução à fábrica (M14, M16, M18, M20 e M22), pagamento único, retomada, preparo, entrega e novo plantão.');

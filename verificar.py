@@ -1127,6 +1127,78 @@ def aventura_devolucao_adquirente(ex: Execucao):
     ctx.close()
 
 
+def aventura_modo_guiado(ex: Execucao):
+    """Modo guiado: pedido inteiro com "Próximo passo", marcador, seta, falas automáticas, emblemas e som."""
+    ctx, p = ex.contexto(390, toque=True)
+    av_abrir(p, ex.aventura)
+    guia = p.locator("#guia")
+    expect(guia).to_have_text("Próximo passo ▶")
+    expect(p.locator("#nivel")).to_contain_text("0/9")
+    # No celular, a porta da fábrica começa fora da vista: a seta aponta para ela.
+    expect(p.locator("#seta")).to_be_visible()
+    expect(p.locator("#seta")).to_contain_text("Fábrica")
+    expect(p.locator(".marcador")).to_have_count(1)
+    # Um toque atravessa a porta sozinho e vai até a caixa M17; no caminho, a Clara puxa conversa.
+    clicar(p, guia)
+    p.wait_for_function("document.getElementById('speaker').textContent.startsWith('Clara')", timeout=15000)
+    p.wait_for_function("destination === null && pending === null && game.exp === 1", timeout=15000)
+    expect(p.locator("#balao")).to_be_visible()
+    expect(p.locator("#balao")).to_contain_text("Achou!")
+    toques = 1
+    viu_escolha = viu_painel = False
+    while p.evaluate("game.stage") < 7 and toques < 25:
+        toques += 1
+        if p.evaluate("document.getElementById('modal').open"):
+            if not viu_painel:  # etiqueta da doca: fundamento recolhido, emblema e nível
+                viu_painel = True
+                expect(p.locator("#title")).to_have_text("Etiqueta do lote M17")
+                expect(p.locator("#lines")).to_have_class(re.compile("recolhido"))
+                mais = p.locator("#mais")
+                expect(mais).to_be_visible()
+                clicar(p, mais)
+                expect(mais).to_have_attribute("aria-expanded", "true")
+                expect(p.locator("#lines")).not_to_have_class(re.compile("recolhido"))
+                expect(p.locator("#toast")).to_contain_text("NCM conferida")
+                expect(p.locator("#nivel")).to_contain_text("1/9")
+            clicar(p, p.locator("#close"))
+            continue
+        if p.evaluate("alvo().escolha && game.room === 'loja'"):
+            viu_escolha = True
+            expect(p.locator(".marcador")).to_have_count(2)  # as duas embalagens marcadas
+            av_usar(p, "500 g")
+            continue
+        clicar(p, guia)
+        p.wait_for_function("destination === null && pending === null", timeout=15000)
+    assert viu_escolha and viu_painel
+    assert p.evaluate("game.stage") == 7, "pedido não concluído pelo modo guiado"
+    assert toques <= 17, f"pedido principal levou {toques} toques"
+    av_carteira(p, "20,00")
+    expect(p.locator("#nivel")).to_contain_text("3/9 · Assistente fiscal")
+    # Mochila lista os emblemas; a coleção sobrevive a um novo plantão.
+    clicar(p, p.locator("#close"))
+    clicar(p, p.locator("#bag"))
+    expect(p.locator("#lines")).to_contain_text("✓ Suco da casa")
+    clicar(p, p.locator("#close"))
+    p.evaluate("panel('Pedido entregue', 'reaberto')")
+    clicar(p, p.locator("#again"))
+    expect(p.locator("#nivel")).to_contain_text("3/9")
+    # Andar por conta própria cancela o guia.
+    clicar(p, guia)
+    caixa = p.locator("#field").bounding_box()
+    p.touchscreen.tap(caixa["x"] + caixa["width"] * 0.8, caixa["y"] + caixa["height"] * 0.9)
+    assert p.evaluate("guiando") is False
+    # Som: desliga, lembra depois de recarregar.
+    som = p.locator("#som")
+    expect(som).to_have_attribute("aria-pressed", "true")
+    clicar(p, som)
+    expect(som).to_have_attribute("aria-pressed", "false")
+    p.reload()
+    expect(p.locator("#som")).to_have_attribute("aria-label", "Som desligado")
+    sem_rolagem_horizontal(p, "modo guiado")
+    sem_erros(p)
+    ctx.close()
+
+
 def aventura_controles(ex: Execucao):
     ctx, p = ex.contexto(1280)
     av_abrir(p, ex.aventura)
@@ -1284,6 +1356,7 @@ def main() -> int:
             ex.cenario("aventura: devolução M18 com débito extinto por compensação (crédito restabelecido, data original)", lambda: aventura_devolucao_compensacao(ex))
             ex.cenario("aventura: devolução M20 com débito extinto por pagamento (fábrica apropria crédito)", lambda: aventura_devolucao_pagamento(ex))
             ex.cenario("aventura: devolução M22 com recolhimento pelo adquirente (crédito a apropriar, art. 487)", lambda: aventura_devolucao_adquirente(ex))
+            ex.cenario("aventura: modo guiado (próximo passo, marcador, seta, falas, emblemas, som)", lambda: aventura_modo_guiado(ex))
             ex.cenario("aventura: teclado (Tab, Enter, setas, E) e toque no chão", lambda: aventura_controles(ex))
             ex.cenario("aventura: armazenamento bloqueado ou inválido", lambda: aventura_armazenamento(ex))
             ex.cenario("aventura: sem rede, larguras 320–1280 px, alvos de toque e movimento reduzido", lambda: aventura_telas(ex))

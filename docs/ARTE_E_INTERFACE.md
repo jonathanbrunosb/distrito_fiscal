@@ -41,6 +41,20 @@ Os personagens foram recortados da folha de personagens original. Todas as falas
 
 Progresso em `localStorage`, chave `distrito-aventura-m17-v1`, formato `{stage, pack, room, exp, docs, tr, dv, du, dw, dx, dy}`. `exp` é a etapa da expedição (0–3; 4 = despachada), `docs` marca os documentos (1 ficha, 2 tabela) `tr` a troca no empório (0, 1, 2; 4 = registrada) e `dv` a devolução à fábrica (0 caixa no empório, 1 na mão, 2 com a nota de devolução, 3 comprovante da fábrica, 4 crédito estornado, 5 arquivada; só a partir da guia M17). `du`, `dw`, `dx` e `dy` repetem a sequência para as caixas M16, M18, M20 e M22, cada uma depois da anterior. Saves com o campo antigo `dev` (0–3) são migrados. Saves de versões anteriores, sem esses campos, continuam válidos. Valores inválidos ou incoerentes reiniciam o pedido sem erro.
 
+### Modo guiado
+
+| Recurso | Como funciona |
+|---|---|
+| Próximo passo | Botão principal. Resolve o próximo alvo do caminho (função `alvo()`), anda até ele e executa a ação. Ao passar por porta ou saída, continua sozinho até a próxima ação de verdade. Para na escolha da embalagem e abre o caderno quando a troca pede a nota. Depois da entrega, conduz as devoluções extras. Andar por conta própria (toque no chão, setas, objeto) cancela o guia. |
+| Marcador e seta | ▼ sobre o destino da sala atual (as duas embalagens na escolha). Seta na borda superior quando o destino está fora da vista. |
+| Falas automáticas | Clara, Lia, Bento e Rosa falam ao chegar perto, uma vez por visita à sala, com uma dica do momento. |
+| Balões | Toda fala aparece também num balão sobre quem fala (ou sobre o jogador), com até duas frases; some em 6 s. A fala completa continua na caixa de diálogo, anunciada por leitores de tela. |
+| Emblemas e nível | 9 emblemas: NCM conferida, Desconto na nota, Suco da casa, Troca com nota, Devolução entre empresas, Crédito usado vira débito, Débito compensado, Débito pago, Recolhido pelo comprador. Níveis: Aprendiz (0–2), Assistente fiscal (3–5), Analista (6–8), Especialista (9). Coleção em `localStorage`, chave `distrito-aventura-selos-v1`, que não é apagada pelo novo plantão. |
+| Som | Bipes curtos gerados pelo navegador (ação, moeda, emblema). Botão 🔊 com estado salvo em `distrito-aventura-som`. |
+| Fundamento recolhido | Painéis cujo texto não cabe mostram o início e o botão "Ver o fundamento completo". |
+
+Animações do marcador e do botão param com `prefers-reduced-motion`.
+
 ### Consequência fiscal e estudo
 
 - **Etiqueta do lote M17 (doca):** a NCM se confere com a ficha técnica (composição e processo) e com as descrições e notas da nomenclatura; marca, preço e endereço não classificam. Link para a página da NCM na Receita Federal (fonte 19 do catálogo) e "Estudar o caso DF-11".

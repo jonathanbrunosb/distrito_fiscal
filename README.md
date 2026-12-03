@@ -19,6 +19,7 @@ O site tem duas partes:
 
 **Controles da aventura**
 
+- **Próximo passo:** o botão grande leva o personagem até a próxima ação e a executa, atravessando portas sozinho. Um marcador ▼ mostra o destino e uma seta na borda aparece quando ele está fora da tela. O guia só para quando a decisão é sua (escolher a embalagem). Os personagens puxam conversa quando você chega perto, em balões. Cada conceito aprendido vale um emblema (9 no total, com níveis de Aprendiz a Especialista), e a coleção fica salva mesmo depois de um novo plantão. O botão 🔊 liga e desliga os sons.
 - **Toque ou mouse:** toque no chão para caminhar; toque num objeto ou pessoa para ir até lá e usar. Os botões ◀ ▶ andam enquanto pressionados.
 - **Teclado:** Tab até um objeto e Enter; ou setas/WASD para andar e E para usar o objeto mais próximo. Esc fecha a mochila, o caderno e o recibo.
 - Os locais podem ser visitados em qualquer ordem; os personagens indicam o próximo passo. O progresso, a embalagem escolhida e a carteira são retomados ao reabrir. O pagamento acontece uma única vez.
@@ -44,7 +45,7 @@ Testes de navegador e pasta pública (em outro terminal, ou depois de encerrar o
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m playwright install chromium
-python verificar.py                        # 22 cenários: aventura, caderno, HTTP em subdiretório, sem rede, larguras, teclado
+python verificar.py                        # 23 cenários: aventura, caderno, HTTP em subdiretório, sem rede, larguras, teclado
 python scripts/preparar_pages.py           # monta dist/ com index.html e casos.html
 python verificar.py --pasta dist           # testa exatamente o que será publicado
 ```

@@ -42,9 +42,9 @@ const objectives=['Busque a encomenda na fábrica','Escolha a polpa no empório'
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const balance=()=>30-(game.stage>=3?game.pack-2:0);
 function save(){try{localStorage.setItem(key,JSON.stringify(game));}catch{}}
-function say(who,line){$('speaker').textContent=who;$('speech').textContent=nbsp(line);}
+function say(who,line){$('speaker').textContent=who;$('speech').textContent=nbsp(line);balao(who,line);}
 function advance(n){game.stage=n;save();draw();}
-function enter(room,spawn=50){const largou=game.room==='loja'&&room!=='loja'&&(game.tr===1||game.tr===2);if(largou)game.tr=0;game.room=room;x=spawn;y=88;pending=destination=null;held.clear();save();draw();say(names[scenes.indexOf(room)],({rua:'A fábrica, o empório e o bistrô ficam nesta rua. Pode explorar.',fabrica:'Clara confere os lotes no balcão de expedição. O pallet tem caixas de vários lotes.',loja:'Lia arrumou as polpas na prateleira. Hoje cada embalagem sai com R$ 2 de desconto no caixa.'+(devAtiva()&&game[devAtiva()]===0?' Perto do balcão, uma caixa da fábrica chegou avariada.':''),bistro:'Bento aponta para a bancada. A mesa da janela já fez o pedido.'})[room]+(largou?' Antes de sair, você devolveu a outra embalagem à prateleira; a troca pode ser feita depois.':''));}
+function enter(room,spawn=50){saudados.clear();const largou=game.room==='loja'&&room!=='loja'&&(game.tr===1||game.tr===2);if(largou)game.tr=0;game.room=room;x=spawn;y=88;pending=destination=null;held.clear();save();draw();say(names[scenes.indexOf(room)],({rua:'A fábrica, o empório e o bistrô ficam nesta rua. Pode explorar.',fabrica:'Clara confere os lotes no balcão de expedição. O pallet tem caixas de vários lotes.',loja:'Lia arrumou as polpas na prateleira. Hoje cada embalagem sai com R$ 2 de desconto no caixa.'+(devAtiva()&&game[devAtiva()]===0?' Perto do balcão, uma caixa da fábrica chegou avariada.':''),bistro:'Bento aponta para a bancada. A mesa da janela já fez o pedido.'})[room]+(largou?' Antes de sair, você devolveu a outra embalagem à prateleira; a troca pode ser feita depois.':''));}
 function spot(id,label,at,top,action,prop=''){spots.push({id,label,at,top,action,prop});}
 function npc(asset,at,top){const img=document.createElement('img');img.className='sprite';img.alt='';img.src=art[asset];img.style.left=at+'%';img.style.top=top+'%';$('objects').append(img);}
 function doors(){[['fabrica','Fábrica',19],['loja','Empório',50],['bistro','Bistrô',83]].forEach(([room,label,at])=>spot(room,label,at,65,()=>enter(room,15)));}
@@ -169,7 +169,7 @@ function checkout(){
  if(game.stage===3&&game.tr===1){game.tr=2;save();draw();return say('Lia • caixa','Quer trocar a de '+tamanho(game.pack)+' pela de '+tamanho(32-game.pack)+'? Preciso da nota da compra para localizar a venda. Ela está no seu caderno.');}
  if(game.stage===3&&game.tr===2)return say('Lia • caixa','Abra o caderno e me entregue a nota da compra.');
  if(game.stage>=3)return receipt();
- advance(3);if(!calmo())$('cash').animate?.([{opacity:.3},{opacity:1}],550);say('Lia • caixa','Pronto! A etiqueta marcava '+money(game.pack)+'. Dei R$ 2 de desconto nesta venda e registrei na nota. Você pagou '+money(game.pack-2)+'. O bistrô fica à direita.');
+ advance(3);som('moeda');if(!calmo())$('cash').animate?.([{opacity:.3},{opacity:1}],550);say('Lia • caixa','Pronto! A etiqueta marcava '+money(game.pack)+'. Dei R$ 2 de desconto nesta venda e registrei na nota. Você pagou '+money(game.pack-2)+'. O bistrô fica à direita.');
 }
 function blend(){
  if(game.stage<3)return say('Bento • cozinha','A bancada está pronta. Preciso da polpa comprada no empório.');
@@ -190,29 +190,30 @@ function draw(){
   spot('ficha','Ficha técnica',84,40,()=>documento(1),'📋');spot('tabela','Tabela NCM',88,76,()=>documento(2),'📘');}
  if(room==='loja'){npc('grocer',78,78);spot('small','500 g • R$ 12',23,59,()=>choose(12),'🛍️');spot('large','1 kg • R$ 20',49,71,()=>choose(20),'📦');spot('cash','Lia • caixa',80,48,checkout,'🧾');{const k=devAtiva();if(k&&game[k]===0)spot(DEVOL[k].id,DEVOL[k].rotulo,64,86,pegarAvaria,'📦');if(k&&game[k]===4)spot('arquivo','Arquivo de notas',64,86,arquivar,'🗄️');}}
  if(room==='bistro'){npc('chef',52,79);spot('chef','Bento',51,45,()=>say('Bento • cozinha',game.stage>=6?'Leve a jarra à mesa da janela.':'O pedido é um suco feito aqui. Usamos a polpa da Lia, água fresca e o liquidificador na bancada.'));spot('blend',game.stage===4?'Bater • '+drink+'/3':game.stage===5?'Pegar jarra':'Bancada',25,65,blend,game.stage>=5?'🍹':'🥤');spot('mesa','Mesa da janela',79,69,serve,'🛎️');}}
- for(const s of spots){const b=document.createElement('button');b.className='target';b.textContent=s.label;b.style.left=s.at+'%';b.style.top=s.top+'%';b.onclick=e=>{e.stopPropagation();walkTo(s);};$('objects').append(b);if(s.prop){const p=document.createElement('span');p.className='prop';p.textContent=s.prop;p.style.left=s.at+'%';p.style.top=(s.top+11)+'%';$('objects').append(p);}}
+ for(const s of spots){const b=document.createElement('button');b.className='target';b.textContent=s.label;b.style.left=s.at+'%';b.style.top=s.top+'%';b.onclick=e=>{e.stopPropagation();guiando=false;walkTo(s);};$('objects').append(b);if(s.prop){const p=document.createElement('span');p.className='prop';p.textContent=s.prop;p.style.left=s.at+'%';p.style.top=(s.top+11)+'%';$('objects').append(p);}}
+ marcarAlvo();atualizarSelos();
  position();
 }
 function walkTo(s){pending=s;destination={x:s.at,y:84};}
-function position(){$('carry').style.left=(x+2.6*face)+'%';$('carry').style.top=(y-5)+'%';player.style.left=x+'%';player.style.top=y+'%';player.style.transform='translate(-50%,-100%) scaleX('+face+')';const w=world.clientWidth,v=field.clientWidth;const camera=w>v?-Math.max(0,Math.min(w-v,x*w/100-v/2)):(v-w)/2;world.style.transform='translateX('+camera+'px)';}
+function position(){$('carry').style.left=(x+2.6*face)+'%';$('carry').style.top=(y-5)+'%';player.style.left=x+'%';player.style.top=y+'%';player.style.transform='translate(-50%,-100%) scaleX('+face+')';const w=world.clientWidth,v=field.clientWidth;const camera=w>v?-Math.max(0,Math.min(w-v,x*w/100-v/2)):(v-w)/2;world.style.transform='translateX('+camera+'px)';posicionarGuia(camera,w,v);}
 function loop(time){const dt=Math.min((time-last)/1000,.06);last=time;let dx=0,dy=0;
  if(!$('modal').open){if(held.size){pending=destination=null;dx=Number(held.has('right'))-Number(held.has('left'));dy=Number(held.has('down'))-Number(held.has('up'));}
- else if(destination){const a=destination.x-x,b=destination.y-y;const len=Math.hypot(a,b);if(len<=Math.max(.4,dt*37)){x=destination.x;y=destination.y;const s=pending;destination=pending=null;if(s){s.action();if(game.stage===4)draw();}}else{dx=a/len;dy=b/len;}}
+ else if(destination){const a=destination.x-x,b=destination.y-y;const len=Math.hypot(a,b);if(len<=Math.max(.4,dt*37)){x=destination.x;y=destination.y;const s=pending;destination=pending=null;if(s){saudados.add(s.id);s.action();som('acao');if(game.stage===4)draw();aposAcao(s);}}else{dx=a/len;dy=b/len;}}
  if(dx||dy){const n=Math.max(1,Math.hypot(dx,dy));x=Math.max(5,Math.min(95,x+dx/n*dt*37));y=Math.max(72,Math.min(96,y+dy/n*dt*37));if(Math.abs(dx)>.03)face=dx>0?1:-1;}
- }player.classList.toggle('walk',!!(dx||dy));position();requestAnimationFrame(loop);}
-field.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=world.getBoundingClientRect();pending=null;destination={x:Math.max(5,Math.min(95,(e.clientX-r.left)/r.width*100)),y:Math.max(72,Math.min(96,(e.clientY-r.top)/r.height*100))};});
+ saudar();}temporizadores(time);player.classList.toggle('walk',!!(dx||dy));position();requestAnimationFrame(loop);}
+field.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;guiando=false;const r=world.getBoundingClientRect();pending=null;destination={x:Math.max(5,Math.min(95,(e.clientX-r.left)/r.width*100)),y:Math.max(72,Math.min(96,(e.clientY-r.top)/r.height*100))};});
 function interact(){if(!spots.length)return;const s=spots.reduce((a,b)=>Math.abs(a.at-x)<Math.abs(b.at-x)?a:b);walkTo(s);}
 const keys={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
-window.addEventListener('keydown',e=>{if($('modal').open)return;if(keys[e.key]){e.preventDefault();held.add(keys[e.key]);}if(e.key.toLowerCase()==='e'&&!e.repeat)interact();});
+window.addEventListener('keydown',e=>{if($('modal').open)return;if(keys[e.key]){e.preventDefault();guiando=false;held.add(keys[e.key]);}if(e.key.toLowerCase()==='e'&&!e.repeat)interact();});
 window.addEventListener('keyup',e=>held.delete(keys[e.key]));window.addEventListener('blur',()=>held.clear());
-for(const dir of ['left','right']){const b=$(dir);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.add(dir);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>held.delete(dir);}
-$('act').onclick=interact;
+for(const dir of ['left','right']){const b=$(dir);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);guiando=false;held.add(dir);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>held.delete(dir);}
+$('act').onclick=()=>{guiando=false;interact();};
 const estudos={'DF-04':'Estudar o caso DF-04: o extrato que não fecha','DF-15':'Estudar o caso DF-15: do débito ao saldo','DF-11':'Estudar o caso DF-11: o lote de maracujá','DF-14':'Estudar o caso DF-14: o insumo e o crédito','DF-12':'Estudar o caso DF-12: o desconto no balcão','DF-13':'Estudar o caso DF-13: o suco da casa'};
 const LEI={href:'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm',texto:'Consultar a LC 214/2025 • art. 12 ↗'};
 const CGIBS={href:'https://cgibs.gov.br/regulamentos',texto:'Consultar os regulamentos do IBS (CGIBS) ↗'};
 const LEI_TROCA={href:LEI.href,texto:'Consultar a LC 214/2025 • arts. 12, 17 e 47 ↗'};
 const NCM={href:'https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/classificacao-fiscal-de-mercadorias/download-ncm-nomenclatura-comum-do-mercosul',texto:'Consultar a NCM na Receita Federal ↗'};
-function panel(title,text,fonte=null,caso=''){held.clear();destination=pending=null;$('entregar').hidden=true;$('outra').hidden=true;$('outra2').hidden=true;$('outra3').hidden=true;$('outra4').hidden=true;$('outra5').hidden=true;$('title').textContent=title;$('lines').textContent=nbsp(text);const l=$('law');l.hidden=!fonte;if(fonte){l.href=fonte.href;l.textContent=fonte.texto;}const c=$('caso');c.hidden=!caso;if(caso){c.textContent=estudos[caso];c.href='casos.html#/caso/'+caso+'/'+({'DF-14':'fabrica','DF-15':'fabrica','DF-04':'financas-energia'}[caso]||'maracuja');}$('again').hidden=game.stage!==7;if(!$('modal').open)$('modal').showModal();}
+function panel(title,text,fonte=null,caso=''){held.clear();destination=pending=null;$('entregar').hidden=true;$('outra').hidden=true;$('outra2').hidden=true;$('outra3').hidden=true;$('outra4').hidden=true;$('outra5').hidden=true;$('title').textContent=title;$('lines').textContent=nbsp(text);{const longo=String(text).length>260;$('lines').classList.toggle('recolhido',longo);const m=$('mais');m.hidden=!longo;m.setAttribute('aria-expanded','false');}const l=$('law');l.hidden=!fonte;if(fonte){l.href=fonte.href;l.textContent=fonte.texto;}const c=$('caso');c.hidden=!caso;if(caso){c.textContent=estudos[caso];c.href='casos.html#/caso/'+caso+'/'+({'DF-14':'fabrica','DF-15':'fabrica','DF-04':'financas-energia'}[caso]||'maracuja');}$('again').hidden=game.stage!==7;if(!$('modal').open)$('modal').showModal();{const l=$('lines');if(l.classList.contains?.('recolhido')&&l.scrollHeight<=l.clientHeight+2){l.classList.remove('recolhido');$('mais').hidden=true;}}}
 function trocar(){
  if(game.stage!==3||game.tr!==2)return;
  const antes=game.pack,depois=32-antes;game.pack=depois;game.tr=4;save();draw();
@@ -224,11 +225,91 @@ function notaTroca(){const antes=32-game.pack,depois=game.pack;
  panel('Troca no empório • M17','Devolução: embalagem de '+tamanho(antes)+' (localizada pela nota da compra)\nVenda original: '+money(antes)+' − R$ 2,00 de desconto = '+money(antes-2)+'\nEstorno na carteira: + '+money(antes-2)+'\n\nNova venda: embalagem de '+tamanho(depois)+'\n'+money(depois)+' − R$ 2,00 de desconto = '+money(depois-2)+'\nCarteira agora: '+money(balance())+'\n\nNeste exemplo simplificado, a devolução usa a mesma base de cálculo da venda original, já com o desconto: '+money(antes-2)+', e não os '+money(antes)+' da etiqueta (LC 214/2025, art. 12, § 7º). A alíquota também é a da operação original (art. 17). Como você comprou como consumidor e o empório da Lia está no regime regular, ela pode estornar o débito com base nos débitos da venda devolvida (art. 47, § 8º).',LEI_TROCA,'DF-12');}
 function receipt(){if(game.tr===4)return notaTroca();const entregar=game.stage===3&&game.tr===2;panel('Nota do empório • M17','1 embalagem de polpa: '+money(game.pack)+'\nDesconto definitivo na nota: − R$ 2,00\nTotal pago: '+money(game.pack-2)+'\n\nNeste exemplo simplificado, sem outros ajustes, o desconto registrado na nota, independente de evento futuro, reduz a base da operação para '+money(game.pack-2)+'.',LEI,'DF-12');$('entregar').hidden=!entregar;}
 function etiqueta(){panel('Etiqueta do lote M17','Caixa M17 • polpa de maracujá congelada\n\nA etiqueta dizia só “Maracujá do bairro”. Para conferir a NCM antes da nota, a Clara usou a ficha técnica, com composição e processo, e as descrições e notas da nomenclatura. Marca, preço ou endereço do comprador não classificam a mercadoria.\n\nA caixa embarcou na doca e a guia M17 está na sua mochila.',NCM,'DF-11');}
+// ---------- Modo guiado: próximo passo, marcador, balões, falas automáticas, emblemas e som ----------
+let guiando=false,balaoAte=0,toastAte=0;const saudados=new Set();
+// Próximo alvo do caminho principal (e, depois da entrega, das missões extras de devolução).
+function alvo(){
+ const g=game;
+ if(g.stage===0){if(g.exp===0)return {room:'fabrica',id:'m17'};if(g.exp===1)return {room:'fabrica',id:'worker'};
+  if(g.exp===2)return {room:'fabrica',id:!(g.docs&1)?'ficha':!(g.docs&2)?'tabela':'worker'};return {room:'fabrica',id:'doca'};}
+ if(g.stage===1)return {room:'loja',id:'small',escolha:true};
+ if(g.stage===2||(g.stage===3&&g.tr===1))return {room:'loja',id:'cash'};
+ if(g.stage===3&&g.tr===2)return {room:'loja',caderno:true};
+ if(g.stage>=3&&g.stage<=5)return {room:'bistro',id:'blend'};
+ if(g.stage===6)return {room:'bistro',id:'mesa'};
+ const k=devAtiva();
+ if(k){const n=g[k];return n===0?{room:'loja',id:DEVOL[k].id,extra:true}:n===2?{room:'fabrica',id:'worker',extra:true}:n===4?{room:'loja',id:'arquivo',extra:true}:{room:'loja',id:'cash',extra:true};}
+ return {fim:true};
+}
+// Spot da sala atual que leva ao alvo: o próprio objeto, a porta certa na rua ou a saída.
+function rota(a){if(!a||!a.room||a.caderno&&game.room===a.room)return null;const id=a.room===game.room?a.id:game.room==='rua'?a.room:'exit';return spots.find(s=>s.id===id)||null;}
+function seguir(){
+ if($('modal').open)return;$('guia').classList.remove('pulsar');
+ const a=alvo();
+ if(a.fim){guiando=false;return say('Distrito Fiscal','Você concluiu todas as missões! Abra a Mochila para ver seus emblemas ou comece um novo plantão.');}
+ if(a.caderno&&game.room===a.room){guiando=false;return $('book').onclick();}
+ const s=rota(a);if(!s)return;
+ if(a.escolha&&s.id===a.id){guiando=false;return say('Lia • empório','Escolha uma das embalagens na prateleira: 500 g por R$ 12 ou 1 kg por R$ 20.');}
+ guiando=true;walkTo(s);
+}
+// Ao atravessar uma porta guiado, continua sozinho até a próxima ação de verdade.
+function aposAcao(s){if(!guiando)return;if(s.id==='exit'||scenes.includes(s.id))seguir();else guiando=false;}
+function marcarAlvo(){
+ const a=alvo();const ids=a.escolha&&game.room===a.room?['small','large']:[(rota(a)||{}).id];
+ for(const s of spots)if(ids.includes(s.id)){const m=document.createElement('span');m.className='marcador';m.textContent='▼';m.setAttribute('aria-hidden','true');m.style.left=s.at+'%';m.style.top=(s.top-11)+'%';$('objects').append(m);}
+}
+function posicionarGuia(camera,w,v){
+ const seta=$('seta'),s=rota(alvo());
+ if(!s||!w||!v){seta.hidden=true;}else{const sx=camera+s.at*w/100;const fora=sx<24?'esq':sx>v-24?'dir':'';seta.hidden=!fora;if(fora){seta.className=fora;seta.textContent=fora==='esq'?'◀ '+s.label:s.label+' ▶';}}
+ const b=$('balao');if(!b.hidden&&w&&v){const half=Math.min((b.offsetWidth||260)/2,v/2-6);const px=Math.max(half+6,Math.min(v-half-6,camera+balaoAt*w/100));b.style.left=((px-camera)/w*100)+'%';}
+}
+// Balão de fala sobre quem está falando (ou sobre o jogador).
+const falantes={Clara:'worker',Lia:'cash',Bento:'chef',Rosa:'mesa'};let balaoAt=50;
+function balao(who,line){
+ const b=$('balao');const sp=spots.find(s=>s.id===falantes[String(who).split(' ')[0]]);
+ const frases=String(line).match(/[^.!?]+[.!?]+/g)||[String(line)];let frase=frases[0].trim();if(frase.length<40&&frases[1])frase=(frase+' '+frases[1].trim());
+ b.replaceChildren?.();const nome=document.createElement('b');nome.textContent=who;b.append?.(nome,nbsp(frase.length>120?frase.slice(0,117)+'…':frase));
+ balaoAt=sp?sp.at:x;b.style.top=(sp?Math.max(8,sp.top-12):Math.max(8,y-34))+'%';b.hidden=false;balaoAte=last+6000;
+}
+// Personagens puxam conversa quando você chega perto (uma vez por visita à sala).
+function fala(id){
+ const g=game;
+ if(id==='worker'){if(devAtiva()&&(g[devAtiva()]===1||g[devAtiva()]===2))return ['Clara • expedição','Trouxe a caixa avariada? Preciso da nota de devolução que a Lia emite.'];
+  return ['Clara • expedição',g.stage>0?'Bom trabalho com o lote M17!':['Oi! Preciso da caixa do lote M17. Está no pallet, com os outros lotes.','Traz a caixa aqui no balcão!','Faltam a ficha técnica e a tabela de nomenclatura.','Agora é só levar a caixa à doca.'][g.exp]];}
+ if(id==='cash')return ['Lia • caixa',g.stage===0?'Oi! O pedido do Bento começa na fábrica, com a Clara.':g.stage===1?'Oi! Escolha uma das embalagens na prateleira.':g.stage===2?'Pode trazer aqui no caixa!':'Volte sempre! A nota fica no seu caderno.'];
+ if(id==='chef')return ['Bento • cozinha',g.stage<3?'Estou esperando a polpa do empório!':g.stage===3?'Trouxe a polpa? A bancada é ali!':g.stage===4?'Bate mais um pouco!':g.stage===5?'Pega a jarra na bancada!':g.stage===6?'A mesa da janela está esperando o suco.':'Obrigado pela ajuda hoje!'];
+ if(id==='mesa')return ['Rosa • mesa da janela',g.stage===6?'É o meu suco? Pode trazer!':g.stage===7?'Estava ótimo!':'Estou esperando um suco de maracujá.'];
+ return null;
+}
+function saudar(){
+ for(const s of spots){if(!falantes||saudados.has(s.id)||!['worker','cash','chef','mesa'].includes(s.id))continue;
+  if(Math.abs(s.at-x)<9){saudados.add(s.id);const f=fala(s.id);if(f)say(f[0],f[1]);}}
+}
+function temporizadores(time){if(balaoAte&&time>balaoAte){$('balao').hidden=true;balaoAte=0;}if(toastAte&&time>toastAte){$('toast').hidden=true;toastAte=0;}}
+// Emblemas: um por conceito; a coleção fica salva mesmo depois de um novo plantão.
+const SELOS=[['NCM conferida',()=>game.stage>=1],['Desconto na nota',()=>game.stage>=3],['Suco da casa',()=>game.stage>=7],['Troca com nota',()=>game.tr===4],['Devolução entre empresas',()=>game.dv===5],['Crédito usado vira débito',()=>game.du===5],['Débito compensado',()=>game.dw===5],['Débito pago',()=>game.dx===5],['Recolhido pelo comprador',()=>game.dy===5]];
+const chaveSelos='distrito-aventura-selos-v1';
+const colecao=new Set((()=>{try{const v=JSON.parse(localStorage.getItem(chaveSelos));return Array.isArray(v)?v.filter(n=>SELOS.some(s=>s[0]===n)):[];}catch{return [];}})());
+const nivel=n=>n>=9?'Especialista':n>=6?'Analista':n>=3?'Assistente fiscal':'Aprendiz';
+function atualizarSelos(){
+ const novos=SELOS.filter(([n,ok])=>ok()&&!colecao.has(n)).map(([n])=>n);
+ for(const n of novos)colecao.add(n);
+ if(novos.length){try{localStorage.setItem(chaveSelos,JSON.stringify([...colecao]));}catch{}const t=$('toast');t.textContent='🏅 '+novos.join(' · ')+' · '+nivel(colecao.size);t.hidden=false;toastAte=last+3500;som('selo');}
+ $('nivel').textContent='🏅 '+colecao.size+'/'+SELOS.length+' · '+nivel(colecao.size);
+}
+function textoSelos(){return 'Emblemas ('+colecao.size+'/'+SELOS.length+', nível '+nivel(colecao.size)+'):\n'+SELOS.map(([n])=>(colecao.has(n)?'✓ ':'○ ')+n).join('\n');}
+// Som curto gerado no próprio navegador; desligável e lembrado neste aparelho.
+let audio=null,somLigado=(()=>{try{return localStorage.getItem('distrito-aventura-som')!=='0';}catch{return true;}})();
+function som(tipo){if(!somLigado)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=audio||new AC();const notas={acao:[660],moeda:[880,1320],selo:[523,659,784,1047]}[tipo]||[660];notas.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.18);});}catch{}}
+function pintarSom(){const b=$('som');b.textContent=somLigado?'🔊':'🔇';b.setAttribute('aria-pressed',String(somLigado));b.setAttribute('aria-label',somLigado?'Som ligado':'Som desligado');}
+$('som').onclick=()=>{somLigado=!somLigado;try{localStorage.setItem('distrito-aventura-som',somLigado?'1':'0');}catch{}pintarSom();};pintarSom();
+$('guia').onclick=seguir;
+$('mais').onclick=()=>{const l=$('lines'),m=$('mais');const abrir=m.getAttribute('aria-expanded')!=='true';l.classList.toggle('recolhido',!abrir);m.setAttribute('aria-expanded',String(abrir));m.textContent=abrir?'Mostrar menos':'Ver o fundamento completo';};
 $('outra').onclick=()=>devolucao('dv');
 $('outra2').onclick=()=>devolucao('du');$('outra3').onclick=()=>devolucao('dw');$('outra4').onclick=()=>devolucao('dx');$('outra5').onclick=()=>devolucao('dy');
 $('book').onclick=()=>{caderno();if(game.dv>=2)$('outra').hidden=false;if(game.du>=2)$('outra2').hidden=false;if(game.dw>=2)$('outra3').hidden=false;if(game.dx>=2)$('outra4').hidden=false;if(game.dy>=2)$('outra5').hidden=false;};
 const caderno=()=>game.stage>=3?receipt():game.stage>=1?etiqueta():panel('Caderno de entregas','Pedido de Bento • lote M17\n\n'+objetivo()+'. A etiqueta conferida e o recibo aparecem aqui.');
-$('bag').onclick=()=>panel('Sua mochila',([mochilaExpedicao(),'Guia de retirada do lote M17.', 'Guia M17 e polpa reservada para o caixa.',(game.tr===1?'Polpa de '+tamanho(game.pack)+' paga e a embalagem de '+tamanho(32-game.pack)+' que você quer trocar.':game.tr===2?'Polpa de '+tamanho(game.pack)+' paga e a outra embalagem. A nota da compra está no caderno.':game.tr===4?'Polpa de '+tamanho(game.pack)+', trocada no empório • M17.':'Polpa de maracujá paga • M17.'),'Guia M17. A polpa já está no liquidificador.','Guia M17. A jarra espera na bancada.','Jarra de suco fresco para a mesa da janela.','Comprovante da entrega à mesa da janela.'])[game.stage]+(()=>{const k=devAtiva();if(!k)return '';const l=DEVOL[k].lote;return ['','\nCaixa avariada do lote '+l+': falta a nota de devolução, que a Lia emite.','\nCaixa avariada do '+l+' e a nota de devolução, para a Clara.','\nComprovante da fábrica ('+l+'), para a Lia ajustar o empório.','\nNota de devolução e comprovante do '+l+', para o arquivo de notas.',''][game[k]];})()+'\n\nCarteira: '+money(balance()));
+$('bag').onclick=()=>panel('Sua mochila',([mochilaExpedicao(),'Guia de retirada do lote M17.', 'Guia M17 e polpa reservada para o caixa.',(game.tr===1?'Polpa de '+tamanho(game.pack)+' paga e a embalagem de '+tamanho(32-game.pack)+' que você quer trocar.':game.tr===2?'Polpa de '+tamanho(game.pack)+' paga e a outra embalagem. A nota da compra está no caderno.':game.tr===4?'Polpa de '+tamanho(game.pack)+', trocada no empório • M17.':'Polpa de maracujá paga • M17.'),'Guia M17. A polpa já está no liquidificador.','Guia M17. A jarra espera na bancada.','Jarra de suco fresco para a mesa da janela.','Comprovante da entrega à mesa da janela.'])[game.stage]+(()=>{const k=devAtiva();if(!k)return '';const l=DEVOL[k].lote;return ['','\nCaixa avariada do lote '+l+': falta a nota de devolução, que a Lia emite.','\nCaixa avariada do '+l+' e a nota de devolução, para a Clara.','\nComprovante da fábrica ('+l+'), para a Lia ajustar o empório.','\nNota de devolução e comprovante do '+l+', para o arquivo de notas.',''][game[k]];})()+'\n\nCarteira: '+money(balance())+'\n\n'+textoSelos());
 $('entregar').onclick=trocar;
 $('close').onclick=()=>$('modal').close();$('again').onclick=()=>{game=fresh();drink=0;$('modal').close();enter('rua');say('Bento • recado','Passe na fábrica e pegue a guia da minha encomenda. Hoje tem suco fresco no bistrô.');};
 draw();say('Bento • recado',game.stage===0&&game.exp===0?'Ei, você pode buscar minha encomenda? A Clara está na fábrica da esquerda. Passe lá primeiro.':objetivo()+'.');requestAnimationFrame(loop);
