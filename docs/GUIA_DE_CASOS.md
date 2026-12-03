@@ -66,7 +66,7 @@ Conferido em 02/12/2026:
 | Resolução CGIBS nº 6/2026, art. 487, I | Débito extinto pelo adquirente: "a) a apropriação de crédito, na hipótese de estorno do crédito apropriado ainda não utilizado na apuração do adquirente; b) o registro de crédito a apropriar, cuja apropriação ocorrerá à medida que o débito gerado nos termos da alínea 'c' do inciso I do § 2º seja extinto, na hipótese de o crédito ter sido apropriado e utilizado na apuração do adquirente" | M22: alínea b (crédito já usado) |
 | Resolução CGIBS nº 6/2026, art. 54 | "O direito de utilização dos créditos extinguir-se-á após o prazo de 5 (cinco) anos, contado do primeiro dia do período subsequente ao de apuração em que tiver ocorrido a apropriação do crédito." | M18: por que preservar a data importa (sem prazo novo) |
 | Resolução CGIBS nº 6/2026, art. 26, III | Extinção do débito por "recolhimento na liquidação financeira da operação (split payment)" | Modalidade da M16, escolhida porque o art. 57, § 2º, II, c, 1 e o § 4º, II a tratam de forma expressa |
-| Decreto nº 12.955/2026 (regulamento da CBS), art. 57, Planalto | Mesma estrutura (caput, § 1º, § 2º, § 6º, § 10), conferida por trechos literais curtos | Citado como "mesma estrutura" |
+| Decreto nº 12.955/2026 (regulamento da CBS), art. 57, Planalto | Conferido dispositivo por dispositivo em 03/12/2026 (ver seção abaixo): mesmo conteúdo do art. 57 do IBS | Citado ao lado do regulamento do IBS nos resumos das devoluções |
 | Decreto nº 12.955/2026, art. 13, § 6º | "A base de cálculo relativa à devolução ou ao cancelamento será a mesma utilizada na operação original." | Base de R$ 80,00 |
 
 Hipóteses fictícias declaradas na cena: o empório emite documento fiscal; M14 com débito da fábrica não extinto e crédito do empório ainda a apropriar; M16 com débito extinto no split payment e crédito já apropriado e usado; M18 com débito extinto por compensação e crédito apropriado e ainda não usado; M20 com débito extinto por pagamento e crédito apropriado e ainda não usado; M22 com débito recolhido pelo próprio empório e crédito já apropriado e usado. Os arts. 36 e 487 foram lidos só no regulamento do IBS; os painéis da M22 citam apenas esse regulamento para eles. Não há valores de tributo, porque o jogo não fixa alíquota.
@@ -75,7 +75,23 @@ Hipóteses fictícias declaradas na cena: o empório emite documento fiscal; M14
 
 Nota: as polpas "descongelaram" e a caixa é devolvida ao fornecedor (desfazimento da operação, art. 57). O art. 48 do regulamento trata de bem que perece ou se deteriora com o adquirente, sem devolução; a cena não usa essa hipótese.
 
-Pendências: leitura literal completa do art. 57 do Decreto nº 12.955/2026 (CBS) e das regras da CBS equivalentes aos arts. 36 e 487 da Resolução CGIBS nº 6/2026.
+Pendência: conferir a regra da CBS equivalente ao art. 487 da Resolução CGIBS nº 6/2026. O art. 57 do decreto da CBS também remete a um "art. 487", mas o texto do Planalto só ficou legível até o art. 337. Até lá, a M22 cita apenas o regulamento do IBS para os arts. 26, 36 e 487.
+
+#### Conferência do art. 57 do Decreto nº 12.955/2026 (CBS) (03/12/2026)
+
+Método: o acesso direto ao Planalto é bloqueado neste ambiente, e a ferramenta de leitura limita citações longas. Por isso o art. 57 da CBS foi comparado, dispositivo por dispositivo (44 trechos, do caput ao § 10), com o art. 57 do IBS já lido na íntegra. A comparação foi feita contra o texto literal da página (https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm), sem resumos; os acentos vieram corrompidos na leitura e foram restaurados pelo contexto.
+
+| Resultado | Dispositivos |
+|---|---|
+| Idênticos | 23 de 44 |
+| Só forma de remissão ("art. 26, caput, inciso III" em vez de "inciso III do caput do art. 26"; idem art. 38) | § 2º, II, b, 1 a 4, e c, 1, 2 e 4; § 3º, II, a a d; § 8º, I; § 9º |
+| Só pontuação ou conjunção (vírgula; "-" em vez de ":"; "e" ou "ou" ao fim do inciso; "§ 2º e § 3º") | caput; § 1º, I e II; § 2º, I, c; § 6º, caput e I, a |
+| Diferenças próprias de cada tributo | § 4º: transferências em dinheiro "pela RFB" (CBS) em vez de "pelo CGIBS" (IBS), prazo "três dias úteis"; § 8º, II: "destaque da CBS" em vez de "do IBS" |
+| Dispositivos a mais na CBS | Nenhum. Sem nota de alteração no art. 57 |
+
+Também conferidos no decreto da CBS, por texto literal: art. 26 (incisos I a V com as mesmas modalidades de extinção, inclusive "IV - recolhimento pelo adquirente, nos termos do art. 36"), art. 36 (o adquirente do regime regular "poderá pagar a CBS") e art. 38 (restituição em pagamento indevido ou a maior).
+
+Impacto no jogo: nenhum texto muda. Os painéis não dizem quem faz a transferência em dinheiro; os resumos já citam o art. 57 dos dois regulamentos; a M22 cita apenas o regulamento do IBS para o art. 487.
 
 #### Conferência da Resolução CGIBS nº 13/2026 (03/12/2026)
 
@@ -96,7 +112,7 @@ Escolha de personagens: o comprador é o empório (regime regular, já apresenta
 
 | Missão | Atividade no mundo | Material do caderno | Pendência antes de implementar |
 |---|---|---|---|
-| Conferências pendentes | Nenhuma missão nova; revisar as existentes | — | Ler na íntegra o art. 57 do Decreto nº 12.955/2026 (CBS) e os equivalentes dos arts. 36 e 487; revisão profissional das cenas. Resolução CGIBS nº 13/2026: conferida em 03/12/2026, sem impacto |
+| Conferências pendentes | Nenhuma missão nova; revisar as existentes | — | Conferir a regra da CBS equivalente ao art. 487; revisão profissional das cenas. Concluídas em 03/12/2026: Resolução CGIBS nº 13/2026 (sem impacto) e art. 57 do decreto da CBS (mesmo conteúdo do IBS) |
 
 ## Contrato de um caso (`casos.json`)
 
