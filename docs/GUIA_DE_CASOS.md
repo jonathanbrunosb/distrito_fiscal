@@ -75,7 +75,20 @@ Hipóteses fictícias declaradas na cena: o empório emite documento fiscal; M14
 
 Nota: as polpas "descongelaram" e a caixa é devolvida ao fornecedor (desfazimento da operação, art. 57). O art. 48 do regulamento trata de bem que perece ou se deteriora com o adquirente, sem devolução; a cena não usa essa hipótese.
 
-Pendências: leitura literal completa do art. 57 do Decreto nº 12.955/2026 (CBS); conferir se a Resolução CGIBS nº 13/2026 alterou o art. 57 da Resolução nº 6; arts. 26 e 487 (modalidades de extinção), que a cena não representa.
+Pendências: leitura literal completa do art. 57 do Decreto nº 12.955/2026 (CBS) e das regras da CBS equivalentes aos arts. 36 e 487 da Resolução CGIBS nº 6/2026.
+
+#### Conferência da Resolução CGIBS nº 13/2026 (03/12/2026)
+
+Fonte: PDF oficial publicado no site do CGIBS em 22/07/2026 (https://cgibs.gov.br/upload/arquivos/202607/22121010-resolucao-cgibs-n-13-de-22-de-julho-de-2026.pdf), lido na íntegra. Em 03/12/2026, a página de regulamentos do CGIBS (fonte 30) lista apenas as Resoluções nº 6 e nº 13 e a Portaria Conjunta MF/CGIBS nº 7; não há alteração posterior.
+
+| Ponto | Resultado |
+|---|---|
+| O que a Resolução nº 13 altera | Somente o art. 617 do regulamento (vigência e produção de efeitos). Acrescenta o inciso IV: efeitos a partir de 1º/01/2027 "em relação às pessoas físicas a que se refere o caput do art. 105, bem como às pessoas físicas referidas nas alíneas 'b', 'c' e 'd' do inciso VI do § 3º do mesmo art. 105, e em relação às alíneas 'a', 'b' e 'c' do inciso VI do art. 115"; o inciso I passa a ressalvar esse inciso IV. Os incisos II e III mantêm o conteúdo. |
+| Artigos usados no jogo | Arts. 26, 36, 47, 48, 54 e 57 (Livro I, Título I, Capítulo II) e art. 487 (Livro II, Título V): nenhum foi alterado e nenhum está nas exceções do art. 617, antes ou depois da Resolução nº 13. Produzem efeitos desde a publicação do regulamento (30/04/2026). |
+| Cenas afetadas | Nenhuma. O inciso IV trata de pessoas físicas; as devoluções do jogo são entre empresas (empório e fábrica). A troca no balcão envolve consumidor pessoa física, mas usa a LC 214/2025, art. 47, § 8º, e não depende dos dispositivos adiados. |
+| Documento fiscal | O art. 112 (emissão de documento fiscal eletrônico) está entre as exceções do inciso I do art. 617 e remete a ato conjunto da RFB e do CGIBS para as datas de obrigatoriedade. O jogo não cita o art. 112 nem fixa data de obrigatoriedade; as notas de devolução seguem o art. 57, § 2º e § 6º. |
+
+Conclusão: nenhuma alteração de conteúdo no jogo.
 
 Escolha de personagens: o comprador é o empório (regime regular, já apresentado na troca). O bistrô não foi usado como comprador porque bares e restaurantes têm regime específico (LC 214/2025, art. 273), e a combinação com as regras de devolução não foi conferida.
 
@@ -83,7 +96,7 @@ Escolha de personagens: o comprador é o empório (regime regular, já apresenta
 
 | Missão | Atividade no mundo | Material do caderno | Pendência antes de implementar |
 |---|---|---|---|
-| Conferências pendentes | Nenhuma missão nova; revisar as existentes | — | Ler na íntegra o art. 57 do Decreto nº 12.955/2026 (CBS) e os equivalentes dos arts. 36 e 487; conferir se a Resolução CGIBS nº 13/2026 alterou os artigos usados; revisão profissional das cenas |
+| Conferências pendentes | Nenhuma missão nova; revisar as existentes | — | Ler na íntegra o art. 57 do Decreto nº 12.955/2026 (CBS) e os equivalentes dos arts. 36 e 487; revisão profissional das cenas. Resolução CGIBS nº 13/2026: conferida em 03/12/2026, sem impacto |
 
 ## Contrato de um caso (`casos.json`)
 
